@@ -2617,3 +2617,4 @@ Removing the MDPI section settings (bidi, line grid) took the LibreOffice page c
   (1-12) in detail, and an appendix with three small issues found in the TWS file: alt text above Fig. 12 says
   "Figure 11"; b_S / bs written inconsistently (Sec. 3.5, Table 6 caption, load paragraph); the discretisation is
   stated twice in Sec. 2.1.1.
+* 29 Nov, 13:55 (Aya): the three cosmetic manuscript fixes are postponed ("keep this in mind, we will do it later"); listed in STATUS. Guide equations to be rewritten as typeset LaTeX (Aya: "bad in equation i cant see well").
