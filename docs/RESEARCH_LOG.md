@@ -2609,3 +2609,11 @@ Removing the MDPI section settings (bidi, line grid) took the LibreOffice page c
   summary, introduction, GBT basics, cross-section analysis, periodic conditions, member analysis, mode
   decomposition, results figure by figure, limits, 14 likely questions with answers, glossary. All numbers taken
   from the manuscript; nothing new computed. Next (Aya): use it to decide how to make the paper easier to read.
+* 29 Nov, 13:10 (Aya: no need to open the manuscript beside it, add pages, miss no details; meeting tomorrow):
+  guide extended. All 35 manuscript pages added as images next to their sections (re-typeset of the final TWS text
+  with pandoc + xelatex, because LibreOffice drops the Word equations; layout differs, content complete). Added:
+  front and back matter (highlights, abstract sentence by sentence, CRediT, funding, data, AI declaration), every
+  equation 1-41 (incl. 28a, 28b, hierarchical and Bloch relations) explained in order, every table (1-8) and figure
+  (1-12) in detail, and an appendix with three small issues found in the TWS file: alt text above Fig. 12 says
+  "Figure 11"; b_S / bs written inconsistently (Sec. 3.5, Table 6 caption, load paragraph); the discretisation is
+  stated twice in Sec. 2.1.1.
