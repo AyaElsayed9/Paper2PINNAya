@@ -2618,3 +2618,4 @@ Removing the MDPI section settings (bidi, line grid) took the LibreOffice page c
   "Figure 11"; b_S / bs written inconsistently (Sec. 3.5, Table 6 caption, load paragraph); the discretisation is
   stated twice in Sec. 2.1.1.
 * 29 Nov, 13:55 (Aya): the three cosmetic manuscript fixes are postponed ("keep this in mind, we will do it later"); listed in STATUS. Guide equations to be rewritten as typeset LaTeX (Aya: "bad in equation i cant see well").
+* 29 Nov, 14:20: guide equations rewritten as typeset LaTeX blocks (Eqs. 1-40, Table 1-2 kept as tables), copied from the LaTeX that pandoc extracts from the final TWS docx (Eqs. 18-22, written as text runs in the docx, typed from the manuscript text); plain-text formulas removed.
