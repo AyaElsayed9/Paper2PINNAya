@@ -2601,3 +2601,11 @@ Removing the MDPI section settings (bidi, line grid) took the LibreOffice page c
   Beam Theory check for the buckling of stiffened composite panels" (abstract txt, paste file, PDF); report title
   "... with a GBT check for the buckling of stiffened composite panels", date 26 November. Report body keeps
   "residual-based check".
+
+### 29 Nov 2026 — first-author guide to the GBT paper
+* Aya: "give me the explanation ... as first author I need to understand everything" (GBT paper, full walkthrough).
+  Written as a Claude Doc "Understanding the periodic GBT paper — a first-author guide"
+  (https://claude.ai/artifact/L5tR5Na6JuJo9GpZQvtLie), from the TWS manuscript text (built from _5_2): one-page
+  summary, introduction, GBT basics, cross-section analysis, periodic conditions, member analysis, mode
+  decomposition, results figure by figure, limits, 14 likely questions with answers, glossary. All numbers taken
+  from the manuscript; nothing new computed. Next (Aya): use it to decide how to make the paper easier to read.
