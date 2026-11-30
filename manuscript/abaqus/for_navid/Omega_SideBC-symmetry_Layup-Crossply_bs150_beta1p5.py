@@ -1,17 +1,18 @@
 # -*- coding: utf-8 -*-
 # =============================================================================
-#  ONE CELL.  SIDE EDGES: PERIODIC boundary condition (*EQUATION, all 6 DOFs)
+#  ONE CELL.  SIDE EDGES: SYMMETRY boundary condition (U1 = UR2 = UR3 = 0)
 #  Omegastiffener_PBC_v2.py (the model of the paper) with ONLY the case selection
 #  fixed below (no environment variables needed). Model, mesh, loads and BCs are
 #  unchanged, line by line.
-#  LAY-UP: 'Unsym' = UNSYMMETRIC laminate (the word symmetry above is the side BC):
-#        skin     [0/30/60/90/0/30/60/90]  8 plies x 0.125 mm
-#        stringer [0/30/60/90/0/30/60]     7 plies x 0.125 mm
-#  Cell: b_s = 285.5 mm, beta = L/b_s = 0.75 (L = 214.125 mm),
-#        two pitches (width 571 mm), SS ends, 1 N/mm line load on every end edge.
-#  RUN:  abaqus cae noGUI=Omega_SideBC-periodic_Layup-Unsym_bs285p5_beta0p75.py
+#  LAY-UP: 'Cross-ply' (the word symmetry/periodic above is the side BC only):
+#        skin     [0/90/0/90/90/0/90/0]  8 plies x 0.125 mm
+#        stringer [0/90/0/90/0/90/0]     7 plies x 0.125 mm
+#  Cell: b_s = 150 mm, beta = L/b_s = 1.5 (L = 225 mm),
+#        two pitches (width 300 mm), SS ends, 1 N/mm line load on every end edge.
+#  RUN:  abaqus cae noGUI=Omega_SideBC-symmetry_Layup-Crossply_bs150_beta1p5.py
 #  Output (folder ~/Downloads, or PANEL_OUT): omega_validation_eigs*.csv, Ncr in N/mm.
-#  Paper: Abaqus N_cr = 6.775 N/mm, GBT 6.806 N/mm.
+#  Paper: Abaqus N_cr = 31.464 N/mm, GBT 31.243 N/mm.
+# =============================================================================
 # =============================================================================
 #  Omegastiffener_PBC_v2.py  --  periodic omega-stringer cells, SS or CC ends,
 #  any list of cells, buckling mode 1 exported for the GBT-Abaqus figures.
@@ -76,8 +77,8 @@ for bs in BS_VALS:
             TEST_POINTS.append((bs, beta, lname, mtype, skin_seq, stiff_seq))
 
 BC_LIST = ["SS"]                 # fixed for this file (v2: environment variable PANEL_BC)
-SIDES_LIST = ["PBC"]              # fixed for this file (v2: environment variable PANEL_SIDES)
-_cases = "285.5:0.75:Unsym"        # fixed for this file (v2: environment variable PANEL_CASES)
+SIDES_LIST = ["SYM"]              # fixed for this file (v2: environment variable PANEL_SIDES)
+_cases = "150:1.5:Cross-ply"        # fixed for this file (v2: environment variable PANEL_CASES)
 if _cases:
     _lay = dict((l[0], l) for l in LAYUPS)
     TEST_POINTS = []
