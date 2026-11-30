@@ -1,15 +1,17 @@
 # -*- coding: utf-8 -*-
 # =============================================================================
-#  ONE CELL, symmetry side edges (U1 = UR2 = UR3 = 0)
+#  ONE CELL.  SIDE EDGES: PERIODIC boundary condition (*EQUATION, all 6 DOFs)
 #  Omegastiffener_PBC_v2.py (the model of the paper) with ONLY the case selection
 #  fixed below (no environment variables needed). Model, mesh, loads and BCs are
 #  unchanged, line by line.
-#  Cell: b_s = 285.5 mm, beta = L/b_s = 0.75 (L = 214.125 mm), lay-up Unsym,
+#  LAY-UP: 'Unsym' = UNSYMMETRIC laminate (the word symmetry above is the side BC):
+#        skin     [0/30/60/90/0/30/60/90]  8 plies x 0.125 mm
+#        stringer [0/30/60/90/0/30/60]     7 plies x 0.125 mm
+#  Cell: b_s = 285.5 mm, beta = L/b_s = 0.75 (L = 214.125 mm),
 #        two pitches (width 571 mm), SS ends, 1 N/mm line load on every end edge.
-#  RUN:  abaqus cae noGUI=Omega_cell_SYMMETRY_bs285p5_beta0p75_Unsym.py
+#  RUN:  abaqus cae noGUI=Omega_SideBC-periodic_Layup-Unsym_bs285p5_beta0p75.py
 #  Output (folder ~/Downloads, or PANEL_OUT): omega_validation_eigs*.csv, Ncr in N/mm.
-#  Paper: Abaqus N_cr = 6.638 N/mm, GBT 6.672 N/mm.
-# =============================================================================
+#  Paper: Abaqus N_cr = 6.775 N/mm, GBT 6.806 N/mm.
 # =============================================================================
 #  Omegastiffener_PBC_v2.py  --  periodic omega-stringer cells, SS or CC ends,
 #  any list of cells, buckling mode 1 exported for the GBT-Abaqus figures.
@@ -74,7 +76,7 @@ for bs in BS_VALS:
             TEST_POINTS.append((bs, beta, lname, mtype, skin_seq, stiff_seq))
 
 BC_LIST = ["SS"]                 # fixed for this file (v2: environment variable PANEL_BC)
-SIDES_LIST = ["SYM"]              # fixed for this file (v2: environment variable PANEL_SIDES)
+SIDES_LIST = ["PBC"]              # fixed for this file (v2: environment variable PANEL_SIDES)
 _cases = "285.5:0.75:Unsym"        # fixed for this file (v2: environment variable PANEL_CASES)
 if _cases:
     _lay = dict((l[0], l) for l in LAYUPS)
