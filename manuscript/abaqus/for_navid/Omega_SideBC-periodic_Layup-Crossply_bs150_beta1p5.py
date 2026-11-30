@@ -3,7 +3,8 @@
 #  ONE CELL.  SIDE EDGES: PERIODIC boundary condition (*EQUATION, all 6 DOFs)
 #  Omegastiffener_PBC_v2.py (the model of the paper) with ONLY the case selection
 #  fixed below (no environment variables needed). Model, mesh, loads and BCs are
-#  unchanged, line by line.
+#  unchanged, line by line.  For Abaqus 2017-2021 the *TIE is also written with
+#  the old keywords master/slave (same tie; 2022+ renamed them main/secondary).
 #  LAY-UP: 'Cross-ply' (the word symmetry/periodic above is the side BC only):
 #        skin     [0/90/0/90/90/0/90/0]  8 plies x 0.125 mm
 #        stringer [0/90/0/90/0/90/0]     7 plies x 0.125 mm
@@ -255,7 +256,12 @@ def run_case(bs_val, beta_val, layup_name, mat_type, seq_skin, seq_stiff, out_di
     a.translate(instanceList=("Inst_Stiff", ), vector=(0.0, clearance, 0.0))
     s_main = a.Surface(side1Faces=i_skin.faces,  name="Surf_Main")
     s_sec  = a.Surface(side1Faces=i_stiff.faces, name="Surf_Sec")
-    m.Tie(name="Tie_Bond", main=s_main, secondary=s_sec, positionToleranceMethod=SPECIFIED, positionTolerance=1.5, adjust=ON, tieRotations=ON)
+    try:      # Abaqus 2022 and newer: main / secondary
+        m.Tie(name="Tie_Bond", main=s_main, secondary=s_sec, positionToleranceMethod=SPECIFIED, positionTolerance=1.5, adjust=ON, tieRotations=ON)
+    except Exception:   # Abaqus 2021 and older (e.g. 2017): the same tie, keywords master / slave
+        if "Tie_Bond" in m.constraints.keys():
+            del m.constraints["Tie_Bond"]
+        m.Tie(name="Tie_Bond", master=s_main, slave=s_sec, positionToleranceMethod=SPECIFIED, positionTolerance=1.5, adjust=ON, tieRotations=ON)
 
     # ----- buckling step ----------------------------------------------------
     m.BuckleStep(name="Step_Buckle", previous="Initial", numEigen=NUM_MODES, eigensolver=SUBSPACE, vectors=NUM_MODES * 2, maxIterations=1000)
