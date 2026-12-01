@@ -1,0 +1,9 @@
+CC           C: P_cr =   6880.819 N   dominant family L (96 %)   3.8 s
+CC           T: P_cr =    765.373 N   dominant family G (95 %)   2.7 s
+CC           I: P_cr =   4025.860 N   dominant family G (97 %)   6.1 s
+CC           Z: P_cr =   6857.781 N   dominant family G (65 %)   3.5 s
+CC         RHS: P_cr =  13124.671 N   dominant family L (83 %)   7.0 s
+CC           L: P_cr =    860.940 N   dominant family G (92 %)   1.7 s
+CC  Single hat: P_cr =   7541.813 N   dominant family L (96 %)   41.7 s
+CC  Double hat: P_cr =  15324.581 N   dominant family L (99 %)   219.2 s
+solver gbt families CSTMR method spline

@@ -24,7 +24,9 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 FORCE = "--force" in sys.argv
 
 # (folder, file prefix, job prefix, GBT SS [N], GBT CC [N])   -- Sym1, L = 500 mm
-# GBT values: frozen GBT code, computed on 1 Dec 2026 before any Abaqus run.
+# GBT values: GBT code, computed on 1 Dec 2026 (C ... L: frozen solver, before any Abaqus run;
+# hats: solver_variants/aya_gbt_v32_mfix.py, which removes spurious zero-energy Mindlin modes;
+# C ... L give the same values with both).
 CASES = [
     ("C_section",   "C_section",   "C",    2674.849,  6880.819),
     ("T_section",   "T_section",   "T",     385.748,   765.373),
@@ -32,8 +34,8 @@ CASES = [
     ("Z_section",   "Z_section",   "Z",    1752.375,  6857.781),
     ("RHS_section", "RHS_section", "RHS",  8552.453, 13124.671),
     ("L_section",   "L_section",   "L",     615.437,   860.940),
-    ("Single_hat",  "Single_hat",  "HAT",  6250.246,  7421.666),
-    ("Double_hat",  "Double_hat",  "DHAT", 10103.260, 12289.181),
+    ("Single_hat",  "Single_hat",  "HAT",  6365.479,  7541.813),   # GBT: aya_gbt_v32_mfix.py
+    ("Double_hat",  "Double_hat",  "DHAT", 12805.481, 15324.581),  # GBT: aya_gbt_v32_mfix.py
 ]
 BCS = ["SS", "CC"]
 JOB = "%s_Sym1_%s_L500"          # job name made by every script (default case)
