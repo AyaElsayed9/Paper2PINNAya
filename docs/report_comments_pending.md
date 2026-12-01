@@ -14,3 +14,4 @@
    on up to 120 GBT solutions; energy-whitened coordinates; natural gradient = one GBT eigen-step per design, then
    fit; number from early weights, modes from final weights); online loop (design -> network -> LOBPCG with K, G ->
    upper bound + residual eta -> eta <= tol? accept : next iteration -> after 40 iterations full GBT).
+   Aya: "detailed and organised" (clear blocks, every step shown, tidy layout).
