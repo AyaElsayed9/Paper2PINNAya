@@ -1,0 +1,110 @@
+Microsoft Windows [Version 10.0.26300.9974]
+(c) Microsoft Corporation. All rights reserved.
+
+C:\Users\Aya Elsayed>cd /d "C:\Users\Aya Elsayed\Downloads\Sections_for_Navid"
+
+C:\Users\Aya Elsayed\Downloads\Sections_for_Navid>abaqus python run_all_SS_CC.py
+>>> C_section    SS  running C_section_SS_Abaqus.py ...
+Abaqus License Manager checked out the following license:
+"cae" from Flexnet server localhost
+<9998 out of 9999 licenses remain available>.
+    Abaqus 2654.300 N   GBT 2674.849 N   GBT vs Abaqus +0.77 %
+>>> C_section    CC  running C_section_CC_Abaqus.py ...
+Abaqus License Manager checked out the following license:
+"cae" from Flexnet server localhost
+<9998 out of 9999 licenses remain available>.
+    Abaqus 6779.500 N   GBT 6880.819 N   GBT vs Abaqus +1.49 %
+>>> T_section    SS  running T_section_SS_Abaqus.py ...
+Abaqus License Manager checked out the following license:
+"cae" from Flexnet server localhost
+<9998 out of 9999 licenses remain available>.
+    Abaqus 381.740 N   GBT 385.748 N   GBT vs Abaqus +1.05 %
+>>> T_section    CC  running T_section_CC_Abaqus.py ...
+Abaqus License Manager checked out the following license:
+"cae" from Flexnet server localhost
+<9998 out of 9999 licenses remain available>.
+    Abaqus 757.300 N   GBT 765.373 N   GBT vs Abaqus +1.07 %
+>>> I_section    SS  running I_section_SS_Abaqus.py ...
+Abaqus License Manager checked out the following license:
+"cae" from Flexnet server localhost
+<9998 out of 9999 licenses remain available>.
+    Abaqus 994.810 N   GBT 1004.104 N   GBT vs Abaqus +0.93 %
+>>> I_section    CC  running I_section_CC_Abaqus.py ...
+Abaqus License Manager checked out the following license:
+"cae" from Flexnet server localhost
+<9998 out of 9999 licenses remain available>.
+    Abaqus 3977.800 N   GBT 4025.860 N   GBT vs Abaqus +1.21 %
+>>> Z_section    SS  running Z_section_SS_Abaqus.py ...
+Abaqus License Manager checked out the following license:
+"cae" from Flexnet server localhost
+<9998 out of 9999 licenses remain available>.
+    Abaqus 1725.700 N   GBT 1752.375 N   GBT vs Abaqus +1.55 %
+>>> Z_section    CC  running Z_section_CC_Abaqus.py ...
+Abaqus License Manager checked out the following license:
+"cae" from Flexnet server localhost
+<9998 out of 9999 licenses remain available>.
+    Abaqus 6772.500 N   GBT 6857.781 N   GBT vs Abaqus +1.26 %
+>>> RHS_section  SS  running RHS_section_SS_Abaqus.py ...
+Abaqus License Manager checked out the following license:
+"cae" from Flexnet server localhost
+<9998 out of 9999 licenses remain available>.
+    no result for RHS_Sym1_SS_L500 (see RHS_section\RHS_Sym1_SS_L500.msg)
+>>> RHS_section  CC  running RHS_section_CC_Abaqus.py ...
+Abaqus License Manager checked out the following license:
+"cae" from Flexnet server localhost
+<9998 out of 9999 licenses remain available>.
+    Abaqus 13053.000 N   GBT 13124.671 N   GBT vs Abaqus +0.55 %
+>>> L_section    SS  running L_section_SS_Abaqus.py ...
+Abaqus License Manager checked out the following license:
+"cae" from Flexnet server localhost
+<9998 out of 9999 licenses remain available>.
+    Abaqus 606.270 N   GBT 615.437 N   GBT vs Abaqus +1.51 %
+>>> L_section    CC  running L_section_CC_Abaqus.py ...
+Abaqus License Manager checked out the following license:
+"cae" from Flexnet server localhost
+<9998 out of 9999 licenses remain available>.
+    Abaqus 849.530 N   GBT 860.940 N   GBT vs Abaqus +1.34 %
+>>> Single_hat   SS  running Single_hat_SS_Abaqus.py ...
+Abaqus License Manager checked out the following license:
+"cae" from Flexnet server localhost
+<9998 out of 9999 licenses remain available>.
+    Abaqus 6346.000 N   GBT 6250.246 N   GBT vs Abaqus -1.51 %
+>>> Single_hat   CC  running Single_hat_CC_Abaqus.py ...
+Abaqus License Manager checked out the following license:
+"cae" from Flexnet server localhost
+<9998 out of 9999 licenses remain available>.
+    Abaqus 7559.800 N   GBT 7421.666 N   GBT vs Abaqus -1.83 %
+>>> Double_hat   SS  running Double_hat_SS_Abaqus.py ...
+Abaqus License Manager checked out the following license:
+"cae" from Flexnet server localhost
+<9998 out of 9999 licenses remain available>.
+    Abaqus 12840.000 N   GBT 10103.260 N   GBT vs Abaqus -21.31 %
+>>> Double_hat   CC  running Double_hat_CC_Abaqus.py ...
+Abaqus License Manager checked out the following license:
+"cae" from Flexnet server localhost
+<9998 out of 9999 licenses remain available>.
+    Abaqus 15431.000 N   GBT 12289.181 N   GBT vs Abaqus -20.36 %
+
+==========================================================================
+ section      BC      Abaqus [N]        GBT [N]   diff [%]
+--------------------------------------------------------------------------
+ C_section    SS        2654.300       2674.849      +0.77
+ C_section    CC        6779.500       6880.819      +1.49
+ T_section    SS         381.740        385.748      +1.05
+ T_section    CC         757.300        765.373      +1.07
+ I_section    SS         994.810       1004.104      +0.93
+ I_section    CC        3977.800       4025.860      +1.21
+ Z_section    SS        1725.700       1752.375      +1.55
+ Z_section    CC        6772.500       6857.781      +1.26
+ RHS_section  SS               -       8552.453          -
+ RHS_section  CC       13053.000      13124.671      +0.55
+ L_section    SS         606.270        615.437      +1.51
+ L_section    CC         849.530        860.940      +1.34
+ Single_hat   SS        6346.000       6250.246      -1.51
+ Single_hat   CC        7559.800       7421.666      -1.83
+ Double_hat   SS       12840.000      10103.260     -21.31
+ Double_hat   CC       15431.000      12289.181     -20.36
+==========================================================================
+ written: C:\Users\Aya Elsayed\Downloads\Sections_for_Navid\results_SS_CC.csv   (total 14 min)
+
+C:\Users\Aya Elsayed\Downloads\Sections_for_Navid>
