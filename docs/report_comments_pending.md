@@ -7,3 +7,10 @@
 2. Sec. 2 (first use, "a POD basis of 241 cross-section modes"): spell out at first use, "a proper orthogonal
    decomposition (POD) basis"; later uses keep "POD". At the end also check every other abbreviation for a
    first-use definition (e.g. LOBPCG, RBS, MLP, GP, SS/CC, CLPT).
+3. Sec. 2, Figure 2 (the tool): too simple, does not show the mechanism. Replace by a detailed flowchart in the
+   style of Paper 1, Fig. 3: inputs (b_s, beta) -> encoder 4 x 256 (SiLU) -> load head (instant N_cr) and function
+   decoder (code of each longitudinal function, 256 + 256 x 256 + linear) -> 8 candidate modes in the shared POD x
+   dictionary space; training loop (GBT operators K, G of each design; Rayleigh-quotient physics loss + label term
+   on up to 120 GBT solutions; energy-whitened coordinates; natural gradient = one GBT eigen-step per design, then
+   fit; number from early weights, modes from final weights); online loop (design -> network -> LOBPCG with K, G ->
+   upper bound + residual eta -> eta <= tol? accept : next iteration -> after 40 iterations full GBT).
