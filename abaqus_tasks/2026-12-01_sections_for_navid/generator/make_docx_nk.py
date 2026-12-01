@@ -76,14 +76,14 @@ LAY = "[45/−45/−45/45]"
 CFRP = [("E", "1", "171400 MPa"), ("E", "2", "9080 MPa"), ("G", "12", "5290 MPa"),
         ("G", "13", "5290 MPa"), ("G", "23", "2645 MPa"), ("ν", "12", "0.32")]
 COLS = dict(
-    C=("C-section column", [(("h",), "50 mm"), (("b",), "20 mm")], 1.9),
-    T=("T-section column", [(("h",), "50 mm"), (("b",), "20 mm")], 1.9),
-    I=("I-section column", [(("h",), "50 mm"), (("b",), "20 mm")], 1.9),
-    Z=("Z-section column", [(("h",), "50 mm"), (("b",), "20 mm")], 2.3),
-    RHS=("rectangular hollow section (RHS) column", [(("H",), "50 mm"), (("B",), "20 mm")], 1.8),
-    L=("L-section (angle) column", [(("a",), "20 mm"), (("b",), "50 mm")], 1.8),
-    HAT=("single top-hat stiffener on a base plate (column)", [(("a",), "50 mm"), (("b",), "100 mm"), (("a", "1"), "20 mm"), (("a", "2"), "30 mm")], 1.6),
-    DHAT=("double top-hat stiffener on a base plate (column)", [(("a",), "50 mm"), (("b",), "100 mm"), (("a", "1"), "20 mm"), (("a", "2"), "30 mm")], 2.9),
+    C=("C-section column", [(("h",), "50 mm"), (("b",), "20 mm")], 6.2),
+    T=("T-section column", [(("h",), "50 mm"), (("b",), "20 mm")], 6.2),
+    I=("I-section column", [(("h",), "50 mm"), (("b",), "20 mm")], 6.2),
+    Z=("Z-section column", [(("h",), "50 mm"), (("b",), "20 mm")], 6.2),
+    RHS=("rectangular hollow section (RHS) column", [(("H",), "50 mm"), (("B",), "20 mm")], 6.2),
+    L=("L-section (angle) column", [(("a",), "20 mm"), (("b",), "50 mm")], 6.2),
+    HAT=("single top-hat stiffener on a base plate (column)", [(("a",), "50 mm"), (("b",), "100 mm"), (("a", "1"), "20 mm"), (("a", "2"), "30 mm")], 6.2),
+    DHAT=("double top-hat stiffener on a base plate (column)", [(("a",), "50 mm"), (("b",), "100 mm"), (("a", "1"), "20 mm"), (("a", "2"), "30 mm")], 6.2),
 )
 FILES = dict(C="C_section", T="T_section", I="I_section", Z="Z_section", RHS="RHS_section",
              L="L_section", HAT="Single_hat", DHAT="Double_hat")
@@ -127,7 +127,7 @@ for key, (name, geo, width_in) in COLS.items():
     prompt = ("The attached Python files model a thin-walled %s in ABAQUS 2017, one file for each end condition "
               "(SS, CC and CS). Assume the material is Isotropic/Orthotropic and update the geometry and material "
               "properties regarding the attached WORD file. At the end return the updated Python files to me." % name)
-    body = (image_para(os.path.join(HERE, "figs_nk", key + ".png"), width_in) + geo_tbl + empty() + ortho_tbl + empty()
+    body = (image_para(os.path.join(HERE, "figs_pro", key + ".png"), width_in) + geo_tbl + empty() + ortho_tbl + empty()
             + iso_tbl + empty() + empty()
             + '<w:p><w:pPr><w:tabs><w:tab w:val="left" w:pos="1431"/></w:tabs><w:jc w:val="both"/></w:pPr>%s</w:p>' % text(prompt)
             + sect)
@@ -139,7 +139,7 @@ for key, (name, geo, width_in) in COLS.items():
             if it.filename == "word/document.xml":
                 z.writestr(it.filename, xml)
             elif it.filename == "word/media/image1.png":
-                z.write(os.path.join(HERE, "figs_nk", key + ".png"), it.filename)
+                z.write(os.path.join(HERE, "figs_pro", key + ".png"), it.filename)
             else:
                 z.writestr(it.filename, tpl.read(it.filename))
     print("written", os.path.basename(out))
