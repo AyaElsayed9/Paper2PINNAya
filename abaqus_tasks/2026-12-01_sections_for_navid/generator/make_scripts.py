@@ -106,6 +106,10 @@ for key, src, oname, out, prefix, call in OLD:
     assert len(m) == 1, src
     body = s[:i_main]
     body = body[:m[0].end()] + "\n" + CASE_BLOCK + body[m[0].end():]
+    # noGUI runs need the CAE modules (step, load, interaction, job ...); in the GUI they were already loaded
+    assert body.count("from abaqusConstants import *\n") == 1, src
+    body = body.replace("from abaqusConstants import *\n",
+                        "from abaqusConstants import *\nfrom caeModules import *   # needed when run with  abaqus cae noGUI=...\n")
     body = body.rstrip() + "\n\n\n" + READ_EIG + "\n\n\n"
     head = "# -*- coding: utf-8 -*-\n" + HEADER_OLD % (oname, out)
     body = head + body[len("# -*- coding: utf-8 -*-\n"):]

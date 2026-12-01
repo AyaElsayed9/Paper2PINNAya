@@ -22,6 +22,7 @@ Adapted from the I-section script.  Key differences for a CLOSED RHS:
 
 from abaqus import *
 from abaqusConstants import *
+from caeModules import *   # needed when run with  abaqus cae noGUI=...
 import mesh
 import regionToolset
 import re

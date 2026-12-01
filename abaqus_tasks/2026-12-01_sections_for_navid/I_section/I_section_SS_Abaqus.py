@@ -16,6 +16,7 @@ across different lengths and boundary conditions (SS, CC, CS).
 
 from abaqus import *
 from abaqusConstants import *
+from caeModules import *   # needed when run with  abaqus cae noGUI=...
 import mesh
 import regionToolset
 import re

@@ -23,6 +23,7 @@ Units: N, mm, MPa.  Total axial load 1 N, so the first eigenvalue = P_cr [N].
 
 from abaqus import *
 from abaqusConstants import *
+from caeModules import *   # needed when run with  abaqus cae noGUI=...
 import mesh
 import regionToolset
 import re

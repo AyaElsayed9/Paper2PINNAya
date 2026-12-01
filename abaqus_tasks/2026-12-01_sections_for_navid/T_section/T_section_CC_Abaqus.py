@@ -25,6 +25,7 @@ layup logic).  Units: N, mm, MPa.
 
 from abaqus import *
 from abaqusConstants import *
+from caeModules import *   # needed when run with  abaqus cae noGUI=...
 import mesh
 import regionToolset
 import re
