@@ -1,18 +1,21 @@
 # -*- coding: utf-8 -*-
 """
-Linear (eigenvalue) buckling of a thin-walled SINGLE TOP-HAT STIFFENER ON A BASE PLATE composite/isotropic
+Linear (eigenvalue) buckling of a thin-walled DOUBLE TOP-HAT STIFFENER ON A BASE PLATE composite/isotropic
 column in ABAQUS (2017 or newer), one case per run.
+RUN:  abaqus cae noGUI=Double_hat_SS_Abaqus.py
 
 NEW SCRIPT (1 Dec 2026), NOT YET VALIDATED: written from the validated C-section
 script (same element, mesh rule, material orientation, boundary conditions and
 loads).  Run it once and compare with GBT before using its results.
 
-Single top-hat stiffener on a flat base plate (GBT code shape 'hat'):
-  - base plate: horizontal, width a, centred at x = 0 (Y = 0)
-  - two legs from the leg feet (+-a2/2, 0) to the top corners (+-a1/2, b)
-  - top: horizontal, width a1, at Y = b
-  - feet (base outside the legs, |x| > a2/2) = base + stiffener flange,
-    one wall with the stacked lay-up (thickness tb + ts); inner base = base only
+Double top-hat: two identical hats side by side on one base plate (GBT code
+shape 'dhat'):
+  - base plate: horizontal, width 2a, from x = -a to x = +a (Y = 0)
+  - hat centres at x = -a/2 and x = +a/2; each hat: legs from (cx +- a2/2, 0)
+    to (cx +- a1/2, b), top width a1 at Y = b
+  - feet (base outside the legs of each hat) = base + stiffener flange, one wall
+    with the stacked lay-up (tb + ts); the two middle feet meet at x = 0 and are
+    one wall here; inner bases = base only
 All walls are modelled at their mid-lines (no offsets), as in the GBT code, so
 the two models describe the same idealised cross-section.
 Units: N, mm, MPa.  Total axial load 1 N, so the first eigenvalue = P_cr [N].
@@ -29,7 +32,7 @@ import os
 #  1. PARAMETERS  (change only this block; the values of the Word file)
 # ============================================================================
 
-BASE_A   = 50.0    # a  [mm], overall width of the base plate (of one hat)
+BASE_A   = 50.0    # a  [mm], overall width of the base plate (of ONE hat; total base = 2a)
 HEIGHT_B = 100.0   # b  [mm], height of the hat (base mid-line to top mid-line)
 TOP_A1   = 20.0    # a1 [mm], top width (between the two top corners)
 INNER_A2 = 30.0    # a2 [mm], inner base (between the two leg feet)
@@ -66,19 +69,23 @@ WORK_DIR         = None  # e.g. r'C:\AbaqusRuns'
 def section_walls():
     """List of walls (x0, y0, x1, y1, part); part selects the lay-up / thickness."""
     a, b, a1, a2 = BASE_A, HEIGHT_B, TOP_A1, INNER_A2
-    return [(-a / 2.0, 0.0, -a2 / 2.0, 0.0, 'foot'),
-            (-a2 / 2.0, 0.0, a2 / 2.0, 0.0, 'base'),
-            (a2 / 2.0, 0.0, a / 2.0, 0.0, 'foot'),
-            (-a2 / 2.0, 0.0, -a1 / 2.0, b, 'stiffener'),
-            (-a1 / 2.0, b, a1 / 2.0, b, 'stiffener'),
-            (a1 / 2.0, b, a2 / 2.0, 0.0, 'stiffener')]
+    w = []
+    for cx in (-a / 2.0, a / 2.0):
+        w += [(cx - a2 / 2.0, 0.0, cx + a2 / 2.0, 0.0, 'base'),
+              (cx - a2 / 2.0, 0.0, cx - a1 / 2.0, b, 'stiffener'),
+              (cx - a1 / 2.0, b, cx + a1 / 2.0, b, 'stiffener'),
+              (cx + a1 / 2.0, b, cx + a2 / 2.0, 0.0, 'stiffener')]
+    w += [(-a, 0.0, -a / 2.0 - a2 / 2.0, 0.0, 'foot'),               # outer left foot
+          (-a / 2.0 + a2 / 2.0, 0.0, a / 2.0 - a2 / 2.0, 0.0, 'foot'),  # middle feet (one wall)
+          (a / 2.0 + a2 / 2.0, 0.0, a, 0.0, 'foot')]                   # outer right foot
+    return w
 
 
 def anchor_vertex():
-    return (-INNER_A2 / 2.0, 0.0)   # left leg foot
+    return (-BASE_A / 2.0 - INNER_A2 / 2.0, 0.0)   # left leg foot of the left hat
 
 
-ORIENT_FLAT_WALLS = True        # base walls: normal towards the stiffener (+Y)
+ORIENT_FLAT_WALLS = True        # base walls: normal towards the stiffeners (+Y)
 
 
 def _mid(w):
@@ -378,7 +385,7 @@ if __name__ == '__main__':
     if WORK_DIR:
         os.chdir(WORK_DIR)
     name = CASE_NAME if MATERIAL_TYPE == 'composite' else 'Isotropic'
-    job_name = 'HAT_%s_%s_L%d' % (name, BC, int(LENGTH))
+    job_name = 'DHAT_%s_%s_L%d' % (name, BC, int(LENGTH))
     print("Building and running %s ..." % job_name)
     build_model(model_name=job_name, L=LENGTH, material_type=MATERIAL_TYPE, bc_type=BC)
     run_job(job_name)

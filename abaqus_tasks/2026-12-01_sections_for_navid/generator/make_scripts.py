@@ -110,7 +110,11 @@ for key, src, oname, out, prefix, call in OLD:
     head = "# -*- coding: utf-8 -*-\n" + HEADER_OLD % (oname, out)
     body = head + body[len("# -*- coding: utf-8 -*-\n"):]
     s_out = body + "if __name__ == '__main__':\n" + main_block(prefix, call)
-    open(os.path.join(OUT, out), "w", encoding="utf-8").write(s_out)
+    for bc in ("SS", "CC", "CS"):
+        o = out.replace("_Abaqus.py", "_%s_Abaqus.py" % bc)
+        t = s_out.replace("BC        = 'SS'", "BC        = '%s'" % bc, 1).replace("noGUI=" + out, "noGUI=" + o)
+        assert ("BC        = '%s'" % bc) in t and ("noGUI=" + o) in t
+        open(os.path.join(OUT, o), "w", encoding="utf-8").write(t)
 
 # ---------------------------------------------------------------- new scripts
 T = open(os.path.join(HERE, "new_template.py"), encoding="utf-8").read()
@@ -213,6 +217,10 @@ for key, d in NEW.items():
         assert k in s, (key, k)
         s = s.replace(k, v)
     assert "@@" not in s, key
-    s = s.replace("# ---- case to run ----\n", "# ---- case to run ----\n", 1)
-    open(os.path.join(OUT, d["out"]), "w", encoding="utf-8").write(s)
+    for bc in ("SS", "CC", "CS"):
+        o = d["out"].replace("_Abaqus.py", "_%s_Abaqus.py" % bc)
+        t = s.replace("BC            = 'SS'", "BC            = '%s'" % bc, 1)
+        t = t.replace('in ABAQUS (2017 or newer), one case per run.', 'in ABAQUS (2017 or newer), one case per run.\nRUN:  abaqus cae noGUI=%s' % o, 1)
+        assert ("BC            = '%s'" % bc) in t and ("noGUI=" + o) in t
+        open(os.path.join(OUT, o), "w", encoding="utf-8").write(t)
 print(sorted(os.listdir(OUT)))

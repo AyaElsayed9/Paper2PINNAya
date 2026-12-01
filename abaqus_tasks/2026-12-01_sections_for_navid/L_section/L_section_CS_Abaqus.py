@@ -1,26 +1,19 @@
 # -*- coding: utf-8 -*-
-# =============================================================================
-#  ONE-CASE VERSION (1 Dec 2026) of the validated parametric-study script
-#  "Parametric_Study_T_Section.py".  The model code (geometry, material, lay-up,
-#  mesh, boundary conditions, loads, job) is unchanged, line by line.  Changed:
-#  the study loop is replaced by ONE job, set in the block "case to run" below,
-#  and the eigenvalues are printed and written to <job>_eigenvalues.csv.
-#  RUN:  abaqus cae noGUI=T_section_Abaqus.py
-#  Total axial load 1 N, so the first eigenvalue = P_cr [N].
-# =============================================================================
 """
-Linear (eigenvalue) buckling of a thin-walled T-SECTION composite/isotropic
-column.  Parametric study (Isotropic, Sym1, Sym2, Unsym) x (SS, CC, CS) x
-lengths, printing the FIRST 10 EIGENVALUES per case so the true buckling mode
-(local / global / distortional) can be identified and end-effect modes skipped.
+Linear (eigenvalue) buckling of a thin-walled L-SECTION (ANGLE) composite/isotropic
+column in ABAQUS (2017 or newer), one case per run.
+RUN:  abaqus cae noGUI=L_section_CS_Abaqus.py
 
-T-section geometry (from the sketch):
-  - top flange : horizontal, width b, at the top
-  - web        : vertical, height h, hanging down from the flange mid-point
-There is NO bottom flange (that is what distinguishes T from I).
+NEW SCRIPT (1 Dec 2026), NOT YET VALIDATED: written from the validated C-section
+script (same element, mesh rule, material orientation, boundary conditions and
+loads).  Run it once and compare with GBT before using its results.
 
-Adapted from the validated I-section script (same BCs, same datum CSYS, same
-layup logic).  Units: N, mm, MPa.
+L-section (angle, equal wall thickness; GBT code shape 'l'):
+  - leg 1: horizontal, length a, from the corner (0, 0) to (a, 0)
+  - leg 2: vertical,   length b, from the corner (0, 0) to (0, b)
+All walls are modelled at their mid-lines (no offsets), as in the GBT code, so
+the two models describe the same idealised cross-section.
+Units: N, mm, MPa.  Total axial load 1 N, so the first eigenvalue = P_cr [N].
 """
 
 from abaqus import *
@@ -31,51 +24,92 @@ import re
 import os
 
 # ============================================================================
-#  1. GLOBAL PARAMETERS
+#  1. PARAMETERS  (change only this block; the values of the Word file)
 # ============================================================================
 
-WEB_HEIGHT   = 50.0     # h  [mm]  (vertical web, hangs from the flange)
-FLANGE_WIDTH = 20.0     # b  [mm]  (horizontal top flange)
-TOTAL_THICK  = 1.0      # t  [mm]
+LEG_A       = 20.0    # a [mm], horizontal leg
+LEG_B       = 50.0    # b [mm], vertical leg
+TOTAL_THICK = 1.0     # t [mm], wall thickness (isotropic case)
 
-CFRP_LAMINA  = (171400.0, 9080.0, 0.32, 5290.0, 5290.0, 2645.0)  # E1,E2,nu12,G12,G13,G23
-ISO_ELASTIC  = (200000.0, 0.3)
+# ---- material (orthotropic CFRP ply / isotropic) ----
+CFRP_LAMINA  = (171400.0, 9080.0, 0.32, 5290.0, 5290.0, 2645.0)  # E1,E2,nu12,G12,G13,G23 [MPa]
+ISO_ELASTIC  = (200000.0, 0.3)                                    # E [MPa], nu
 
+# ---- case to run ----
+MATERIAL_TYPE = 'composite'   # 'composite' (CFRP plies below) or 'isotropic'
+PLIES         = [(45, 0.25), (-45, 0.25), (-45, 0.25), (45, 0.25)]   # (angle [deg], ply thickness [mm]); 0 deg = along the column (Sym1)
+BC            = 'CS'          # 'SS' (both ends simply supported), 'CC' (both clamped), 'CS'
+LENGTH        = 500.0         # L [mm], column length (global Z)
+CASE_NAME     = 'Sym1'        # used in the job name only
+
+# ---- analysis ----
 TOTAL_AXIAL_LOAD = 1.0   # [N]
-N_MODES          = 10    # <-- extract the first 10 eigenvalues
+N_MODES          = 10    # eigenvalues requested
 ELEMENT_CODE     = S4R
 NUM_CPUS         = 1
 SUBMIT           = True
-WORK_DIR         = None  # e.g. r'C:\Aya\AbaqusRuns'
-
-# ---- case to run (one job; the values of the Word file) ----
-MATERIAL_TYPE = 'composite'   # 'composite' (CFRP plies below) or 'isotropic' (TOTAL_THICK)
-PLIES     = [(45, 0.25), (-45, 0.25), (-45, 0.25), (45, 0.25)]   # (angle [deg], ply thickness [mm]); 0 deg = along the column (Sym1)
-BC        = 'SS'      # 'SS' (both ends simply supported), 'CC' (both clamped), 'CS'
-LENGTH    = 500.0     # L [mm], column length (global Z)
-CASE_NAME = 'Sym1'    # used in the job name only
-
+WORK_DIR         = None  # e.g. r'C:\AbaqusRuns'
 
 
 # ============================================================================
-#  2. MODEL BUILD
+#  2. CROSS-SECTION (walls at their mid-lines)
 # ============================================================================
 
-def build_model(model_name, h, b, L, material_type, plies, bc_type):
+def section_walls():
+    """List of walls (x0, y0, x1, y1, part); part selects the lay-up / thickness."""
+    a, b = LEG_A, LEG_B
+    return [(a, 0.0, 0.0, 0.0, 'leg'), (0.0, 0.0, 0.0, b, 'leg')]
+
+
+def anchor_vertex():
+    return (0.0, 0.0)          # corner of the angle
+
+
+ORIENT_FLAT_WALLS = False      # as in the validated C-section script
+
+
+def _mid(w):
+    return (0.5 * (w[0] + w[2]), 0.5 * (w[1] + w[3]))
+
+
+def _vertices(walls):
+    pts = []
+    for w in walls:
+        for q in ((w[0], w[1]), (w[2], w[3])):
+            if not any(abs(q[0] - r[0]) < 1e-6 and abs(q[1] - r[1]) < 1e-6 for r in pts):
+                pts.append(q)
+    return pts
+
+
+def _part_plies(part):
+    """Ply list (angle, thickness) of a wall part (composite)."""
+    return list(PLIES)
+
+
+def _part_thick(part):
+    """Wall thickness of a wall part (isotropic)."""
+    return TOTAL_THICK
+
+
+# ============================================================================
+#  3. MODEL BUILD
+# ============================================================================
+
+def build_model(model_name, L, material_type, bc_type):
+    walls = section_walls()
     if model_name in mdb.models.keys():
         del mdb.models[model_name]
     mdl = mdb.Model(name=model_name, modelType=STANDARD_EXPLICIT)
 
-    # --- T profile: top flange + web (NO bottom flange) ---
-    s = mdl.ConstrainedSketch(name='__profile__', sheetSize=10.0 * max(h, b, L))
-    s.Line(point1=(-b / 2.0, h / 2.0), point2=(b / 2.0, h / 2.0))   # top flange
-    s.Line(point1=(0.0, h / 2.0), point2=(0.0, -h / 2.0))           # web (down)
-
+    size = max(max(abs(c) for w in walls for c in w[:4]), L)
+    s = mdl.ConstrainedSketch(name='__profile__', sheetSize=10.0 * size)
+    for w in walls:
+        s.Line(point1=(w[0], w[1]), point2=(w[2], w[3]))
     p = mdl.Part(name='Part-1', dimensionality=THREE_D, type=DEFORMABLE_BODY)
     p.BaseShellExtrude(sketch=s, depth=L)
     del mdl.sketches['__profile__']
 
-    geom = _pick_geometry(p, h, b, L)
+    geom = _pick_geometry(p, walls, L)
 
     # datum CSYS: axis-1 along the column length (global Z)
     csys = p.DatumCsysByThreePoints(name='Longitudinal_CSYS',
@@ -83,28 +117,37 @@ def build_model(model_name, h, b, L, material_type, plies, bc_type):
                                     point1=(0, 0, 1), point2=(1, 0, 0))
     csys_obj = p.datums[csys.id]
 
+    parts = []
+    for w in walls:
+        if w[4] not in parts:
+            parts.append(w[4])
+    if ORIENT_FLAT_WALLS:
+        _orient_flat_walls(p, walls, L)
     if material_type == 'composite':
         mdl.Material(name='CFRP')
         mdl.materials['CFRP'].Elastic(type=LAMINA, table=(CFRP_LAMINA,))
-        _create_layup(p, geom['faces'], plies, csys_obj, material='CFRP')
+        for k, part in enumerate(parts):
+            _create_layup(p, geom['faces_of'][part], _part_plies(part), csys_obj,
+                          name='Layup-%d-%s' % (k + 1, part), material='CFRP')
     else:
         mdl.Material(name='Isotropic')
         mdl.materials['Isotropic'].Elastic(table=(ISO_ELASTIC,))
-        mdl.HomogeneousShellSection(
-            name='Iso_Shell_Section', material='Isotropic',
-            thickness=TOTAL_THICK, thicknessType=UNIFORM,
-            integrationRule=SIMPSON, numIntPts=5,
-            idealization=NO_IDEALIZATION, poissonDefinition=DEFAULT,
-            preIntegrate=OFF, temperature=GRADIENT, useDensity=OFF)
-        p.Set(faces=geom['faces'], name='AllFaces')
-        p.SectionAssignment(region=p.sets['AllFaces'],
-                            sectionName='Iso_Shell_Section',
-                            offset=0.0, offsetType=MIDDLE_SURFACE)
-        p.MaterialOrientation(region=p.sets['AllFaces'], orientationType=SYSTEM,
-                              localCsys=csys_obj, axis=AXIS_3, angle=0.0)
+        for k, part in enumerate(parts):
+            sec = 'Iso_Shell_Section_%s' % part
+            mdl.HomogeneousShellSection(
+                name=sec, material='Isotropic',
+                thickness=_part_thick(part), thicknessType=UNIFORM,
+                integrationRule=SIMPSON, numIntPts=5,
+                idealization=NO_IDEALIZATION, poissonDefinition=DEFAULT,
+                preIntegrate=OFF, temperature=GRADIENT, useDensity=OFF)
+            p.Set(faces=geom['faces_of'][part], name='Faces_%s' % part)
+            p.SectionAssignment(region=p.sets['Faces_%s' % part], sectionName=sec,
+                                offset=0.0, offsetType=MIDDLE_SURFACE)
+            p.MaterialOrientation(region=p.sets['Faces_%s' % part], orientationType=SYSTEM,
+                                  localCsys=csys_obj, axis=AXIS_3, angle=0.0)
 
-    # --- meshing ---
-    seed_profile = 0.025 * h
+    # --- meshing (same rule as the validated scripts) ---
+    seed_profile = 0.025 * LEG_B
     seed_long    = 0.002 * L
     p.setMeshControls(regions=geom['faces'], elemShape=QUAD, technique=STRUCTURED)
     p.seedEdgeBySize(edges=geom['profile_edges'], size=seed_profile, constraint=FINER)
@@ -117,68 +160,87 @@ def build_model(model_name, h, b, L, material_type, plies, bc_type):
     a = mdl.rootAssembly
     a.DatumCsysByDefault(CARTESIAN)
     inst = a.Instance(name='Part-1-1', part=p, dependent=ON)
-    ageom = _pick_geometry(inst, h, b, L)
+    ageom = _pick_geometry(inst, walls, L)
 
     mdl.BuckleStep(name='Step-1', previous='Initial', numEigen=N_MODES,
                    eigensolver=LANCZOS)
     mdl.FieldOutputRequest(name='F-Output-1', createStepName='Step-1',
                            variables=('U',))
 
-    perimeter = h + b                    # T loaded perimeter = web + flange
-    _apply_bcs_and_loads(mdl, a, ageom, bc_type, L, perimeter)
+    perimeter = sum(((w[2] - w[0]) ** 2 + (w[3] - w[1]) ** 2) ** 0.5 for w in walls)
+    _apply_bcs_and_loads(mdl, a, ageom, bc_type, L, perimeter, walls)
     return mdl
 
 
-def _pick_geometry(obj, h, b, L):
-    hh, bh, Lh = h / 2.0, b / 2.0, L / 2.0
+def _pick_geometry(obj, walls, L):
     f, e, v = obj.faces, obj.edges, obj.vertices
-
-    # two flange halves + the web  (3 faces)
-    faces = (f.findAt(((bh / 2.0,  hh, Lh),)) +   # flange right half
-             f.findAt(((-bh / 2.0, hh, Lh),)) +   # flange left half
-             f.findAt(((0.0, 0.0, Lh),)))         # web
-
-    # longitudinal edges: 2 flange tips + web bottom tip (free edges) + the
-    # flange-web junction line
-    long_edges = (e.findAt(((bh,  hh, Lh),)) +     # flange right tip
-                  e.findAt(((-bh, hh, Lh),)) +     # flange left tip
-                  e.findAt(((0.0, -hh, Lh),)) +    # web bottom tip
-                  e.findAt(((0.0,  hh, Lh),)))     # flange-web junction
+    Lh = L / 2.0
+    faces = None
+    faces_of = {}
+    for w in walls:
+        mx, my = _mid(w)
+        fw = f.findAt(((mx, my, Lh),))
+        faces = fw if faces is None else faces + fw
+        faces_of[w[4]] = fw if w[4] not in faces_of else faces_of[w[4]] + fw
+    long_edges = None
+    for q in _vertices(walls):
+        ew = e.findAt(((q[0], q[1], Lh),))
+        long_edges = ew if long_edges is None else long_edges + ew
 
     def end_edges(z):
-        return (e.findAt(((bh / 2.0,  hh, z),)) +   # flange right
-                e.findAt(((-bh / 2.0, hh, z),)) +   # flange left
-                e.findAt(((0.0, 0.0, z),)))         # web
+        out = None
+        for w in walls:
+            mx, my = _mid(w)
+            ew = e.findAt(((mx, my, z),))
+            out = ew if out is None else out + ew
+        return out
 
     edges_bot = end_edges(0.0)
     edges_top = end_edges(L)
-
+    q0 = anchor_vertex()
     return {
-        'faces': faces, 'long_edges': long_edges,
+        'faces': faces, 'faces_of': faces_of, 'long_edges': long_edges,
         'profile_edges': edges_bot + edges_top,
         'edges_bot': edges_bot, 'edges_top': edges_top,
-        # anchor at a real vertex: the flange-web junction at z=0
-        'vertex_bot': v.findAt(((0.0, hh, 0.0),)),
+        'vertex_bot': v.findAt(((q0[0], q0[1], 0.0),)),
     }
 
 
-def _create_layup(p, faces, plies, csys_obj, material='CFRP'):
+def _orient_flat_walls(p, walls, L):
+    """Make the shell normal of every base wall (Y = 0) point to +Y (towards the
+    stiffener), so that the first ply of a lay-up is the lowest one, as in the
+    GBT code (foot = base plies first, then stiffener plies)."""
+    Lh = L / 2.0
+    for w in walls:
+        if abs(w[1]) > 1e-9 or abs(w[3]) > 1e-9:      # only the walls of the base (Y = 0)
+            continue
+        mx, my = _mid(w)
+        try:
+            face = p.faces.findAt(((mx, my, Lh),))[0]
+            n = face.getNormal()
+            if n[1] < 0.0:
+                p.flipNormal(regions=regionToolset.Region(faces=p.faces.findAt(((mx, my, Lh),))))
+        except Exception as exc:
+            print("  note: could not check the normal of wall %s (%s)" % (w[4], str(exc)))
+
+
+def _create_layup(p, faces, plies, csys_obj, name='Layup-1', material='CFRP'):
     region = regionToolset.Region(faces=faces)
-    layup = p.CompositeLayup(name='Layup-1', elementType=SHELL,
+    layup = p.CompositeLayup(name=name, elementType=SHELL,
                              offsetType=MIDDLE_SURFACE, symmetric=False)
     layup.Section(preIntegrate=ON, integrationRule=SIMPSON, thicknessType=UNIFORM)
     layup.ReferenceOrientation(orientationType=SYSTEM, localCsys=csys_obj,
                                additionalRotationType=ROTATION_NONE, angle=0.0,
                                axis=AXIS_3)
     for i, (angle, thickness) in enumerate(plies):
-        layup.CompositePly(suppressed=False, plyName='Ply-%d' % (i + 1),
+        layup.CompositePly(suppressed=False, plyName='%s-Ply-%d' % (name, i + 1),
                            region=region, material=material,
                            thicknessType=SPECIFY_THICKNESS, thickness=thickness,
                            orientationType=SPECIFY_ORIENT, orientationValue=angle,
                            axis=AXIS_3, angle=0.0, numIntPoints=3)
 
 
-def _apply_bcs_and_loads(mdl, a, ageom, bc_type, L, perimeter):
+def _apply_bcs_and_loads(mdl, a, ageom, bc_type, L, perimeter, walls):
     a.Set(edges=ageom['edges_bot'], name='EndBottom_Edges')
     a.Set(edges=ageom['edges_top'], name='EndTop_Edges')
     a.Surface(side1Edges=ageom['edges_bot'], name='EndBottom_Surf')
@@ -186,14 +248,22 @@ def _apply_bcs_and_loads(mdl, a, ageom, bc_type, L, perimeter):
     a.Set(vertices=ageom['vertex_bot'], name='AxialAnchor')
 
     P = abs(TOTAL_AXIAL_LOAD)
-    q_compressive = P / perimeter
+    q_compressive = P / perimeter           # uniform line load on all end edges
     cf_compressive = -P
 
-    Y_c = (WEB_HEIGHT * 0.0 + FLANGE_WIDTH * (WEB_HEIGHT / 2.0)) / (WEB_HEIGHT + FLANGE_WIDTH)
+    # centroid of the mid-lines (length x thickness weighted), for the end plates
+    sw = sx = sy = 0.0
+    for w in walls:
+        lw = ((w[2] - w[0]) ** 2 + (w[3] - w[1]) ** 2) ** 0.5
+        tw = (sum(t for _a, t in _part_plies(w[4])) if MATERIAL_TYPE == 'composite'
+              else _part_thick(w[4]))
+        mx, my = _mid(w)
+        sw += lw * tw; sx += lw * tw * mx; sy += lw * tw * my
+    X_c, Y_c = sx / sw, sy / sw
 
     # ==== BOTTOM END (z = 0) ====
     if bc_type in ('CC', 'CS'):
-        rp_bot = a.ReferencePoint(point=(0.0, Y_c, 0.0))  # <--- الموضع المصحح
+        rp_bot = a.ReferencePoint(point=(X_c, Y_c, 0.0))
         a.Set(referencePoints=(a.referencePoints[rp_bot.id],), name='RP_Bot')
         mdl.Coupling(name='Coupling-Bot', controlPoint=a.sets['RP_Bot'],
                      surface=a.surfaces['EndBottom_Surf'],
@@ -213,7 +283,7 @@ def _apply_bcs_and_loads(mdl, a, ageom, bc_type, L, perimeter):
 
     # ==== TOP END (z = L) ====
     if bc_type == 'CC':
-        rp_top = a.ReferencePoint(point=(0.0, Y_c, L))    # <--- الموضع المصحح
+        rp_top = a.ReferencePoint(point=(X_c, Y_c, L))
         a.Set(referencePoints=(a.referencePoints[rp_top.id],), name='RP_Top')
         mdl.Coupling(name='Coupling-Top', controlPoint=a.sets['RP_Top'],
                      surface=a.surfaces['EndTop_Surf'],
@@ -233,7 +303,7 @@ def _apply_bcs_and_loads(mdl, a, ageom, bc_type, L, perimeter):
 
 
 # ============================================================================
-#  3. JOB SUBMISSION  (results are read visually from Abaqus/CAE)
+#  4. JOB SUBMISSION AND RESULTS
 # ============================================================================
 
 def run_job(job_name):
@@ -244,11 +314,6 @@ def run_job(job_name):
     if SUBMIT:
         job.submit(consistencyChecking=OFF)
         job.waitForCompletion()
-
-
-# ============================================================================
-#  4. PARAMETRIC STUDY
-# ============================================================================
 
 
 def read_eigenvalues(job_name):
@@ -292,11 +357,9 @@ if __name__ == '__main__':
     if WORK_DIR:
         os.chdir(WORK_DIR)
     name = CASE_NAME if MATERIAL_TYPE == 'composite' else 'Isotropic'
-    job_name = 'T_%s_%s_L%d' % (name, BC, int(LENGTH))
+    job_name = 'L_%s_%s_L%d' % (name, BC, int(LENGTH))
     print("Building and running %s ..." % job_name)
-    build_model(model_name=job_name, h=WEB_HEIGHT, b=FLANGE_WIDTH, L=LENGTH,
-                material_type=MATERIAL_TYPE, plies=PLIES if MATERIAL_TYPE == 'composite' else None,
-                bc_type=BC)
+    build_model(model_name=job_name, L=LENGTH, material_type=MATERIAL_TYPE, bc_type=BC)
     run_job(job_name)
     if SUBMIT:
         report(job_name, read_eigenvalues(job_name))

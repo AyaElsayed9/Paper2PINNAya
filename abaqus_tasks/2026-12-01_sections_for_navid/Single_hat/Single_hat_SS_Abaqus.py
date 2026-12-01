@@ -1,15 +1,19 @@
 # -*- coding: utf-8 -*-
 """
-Linear (eigenvalue) buckling of a thin-walled L-SECTION (ANGLE) composite/isotropic
+Linear (eigenvalue) buckling of a thin-walled SINGLE TOP-HAT STIFFENER ON A BASE PLATE composite/isotropic
 column in ABAQUS (2017 or newer), one case per run.
+RUN:  abaqus cae noGUI=Single_hat_SS_Abaqus.py
 
 NEW SCRIPT (1 Dec 2026), NOT YET VALIDATED: written from the validated C-section
 script (same element, mesh rule, material orientation, boundary conditions and
 loads).  Run it once and compare with GBT before using its results.
 
-L-section (angle, equal wall thickness; GBT code shape 'l'):
-  - leg 1: horizontal, length a, from the corner (0, 0) to (a, 0)
-  - leg 2: vertical,   length b, from the corner (0, 0) to (0, b)
+Single top-hat stiffener on a flat base plate (GBT code shape 'hat'):
+  - base plate: horizontal, width a, centred at x = 0 (Y = 0)
+  - two legs from the leg feet (+-a2/2, 0) to the top corners (+-a1/2, b)
+  - top: horizontal, width a1, at Y = b
+  - feet (base outside the legs, |x| > a2/2) = base + stiffener flange,
+    one wall with the stacked lay-up (thickness tb + ts); inner base = base only
 All walls are modelled at their mid-lines (no offsets), as in the GBT code, so
 the two models describe the same idealised cross-section.
 Units: N, mm, MPa.  Total axial load 1 N, so the first eigenvalue = P_cr [N].
@@ -26,9 +30,12 @@ import os
 #  1. PARAMETERS  (change only this block; the values of the Word file)
 # ============================================================================
 
-LEG_A       = 20.0    # a [mm], horizontal leg
-LEG_B       = 50.0    # b [mm], vertical leg
-TOTAL_THICK = 1.0     # t [mm], wall thickness (isotropic case)
+BASE_A   = 50.0    # a  [mm], overall width of the base plate (of one hat)
+HEIGHT_B = 100.0   # b  [mm], height of the hat (base mid-line to top mid-line)
+TOP_A1   = 20.0    # a1 [mm], top width (between the two top corners)
+INNER_A2 = 30.0    # a2 [mm], inner base (between the two leg feet)
+T_BASE   = 1.0     # tb [mm], base plate thickness (isotropic case)
+T_STIFF  = 1.0     # ts [mm], hat stiffener thickness (isotropic case); feet = tb + ts
 
 # ---- material (orthotropic CFRP ply / isotropic) ----
 CFRP_LAMINA  = (171400.0, 9080.0, 0.32, 5290.0, 5290.0, 2645.0)  # E1,E2,nu12,G12,G13,G23 [MPa]
@@ -36,7 +43,10 @@ ISO_ELASTIC  = (200000.0, 0.3)                                    # E [MPa], nu
 
 # ---- case to run ----
 MATERIAL_TYPE = 'composite'   # 'composite' (CFRP plies below) or 'isotropic'
-PLIES         = [(45, 0.25), (-45, 0.25), (-45, 0.25), (45, 0.25)]   # (angle [deg], ply thickness [mm]); 0 deg = along the column (Sym1)
+PLIES_BASE    = [(45, 0.25), (-45, 0.25), (-45, 0.25), (45, 0.25)]   # base plate (Sym1)
+PLIES_STIFF   = [(45, 0.25), (-45, 0.25), (-45, 0.25), (45, 0.25)]   # hat stiffener (Sym1)
+# (angle [deg], ply thickness [mm]); 0 deg = along the column.
+# Feet = base plies first, then stiffener plies (the stiffener lies on the base).
 BC            = 'SS'          # 'SS' (both ends simply supported), 'CC' (both clamped), 'CS'
 LENGTH        = 500.0         # L [mm], column length (global Z)
 CASE_NAME     = 'Sym1'        # used in the job name only
@@ -56,15 +66,20 @@ WORK_DIR         = None  # e.g. r'C:\AbaqusRuns'
 
 def section_walls():
     """List of walls (x0, y0, x1, y1, part); part selects the lay-up / thickness."""
-    a, b = LEG_A, LEG_B
-    return [(a, 0.0, 0.0, 0.0, 'leg'), (0.0, 0.0, 0.0, b, 'leg')]
+    a, b, a1, a2 = BASE_A, HEIGHT_B, TOP_A1, INNER_A2
+    return [(-a / 2.0, 0.0, -a2 / 2.0, 0.0, 'foot'),
+            (-a2 / 2.0, 0.0, a2 / 2.0, 0.0, 'base'),
+            (a2 / 2.0, 0.0, a / 2.0, 0.0, 'foot'),
+            (-a2 / 2.0, 0.0, -a1 / 2.0, b, 'stiffener'),
+            (-a1 / 2.0, b, a1 / 2.0, b, 'stiffener'),
+            (a1 / 2.0, b, a2 / 2.0, 0.0, 'stiffener')]
 
 
 def anchor_vertex():
-    return (0.0, 0.0)          # corner of the angle
+    return (-INNER_A2 / 2.0, 0.0)   # left leg foot
 
 
-ORIENT_FLAT_WALLS = False      # as in the validated C-section script
+ORIENT_FLAT_WALLS = True        # base walls: normal towards the stiffener (+Y)
 
 
 def _mid(w):
@@ -82,12 +97,20 @@ def _vertices(walls):
 
 def _part_plies(part):
     """Ply list (angle, thickness) of a wall part (composite)."""
-    return list(PLIES)
+    if part == 'foot':
+        return list(PLIES_BASE) + list(PLIES_STIFF)
+    if part == 'base':
+        return list(PLIES_BASE)
+    return list(PLIES_STIFF)
 
 
 def _part_thick(part):
     """Wall thickness of a wall part (isotropic)."""
-    return TOTAL_THICK
+    if part == 'foot':
+        return T_BASE + T_STIFF
+    if part == 'base':
+        return T_BASE
+    return T_STIFF
 
 
 # ============================================================================
@@ -146,7 +169,7 @@ def build_model(model_name, L, material_type, bc_type):
                                   localCsys=csys_obj, axis=AXIS_3, angle=0.0)
 
     # --- meshing (same rule as the validated scripts) ---
-    seed_profile = 0.025 * LEG_B
+    seed_profile = 0.025 * HEIGHT_B
     seed_long    = 0.002 * L
     p.setMeshControls(regions=geom['faces'], elemShape=QUAD, technique=STRUCTURED)
     p.seedEdgeBySize(edges=geom['profile_edges'], size=seed_profile, constraint=FINER)
@@ -356,7 +379,7 @@ if __name__ == '__main__':
     if WORK_DIR:
         os.chdir(WORK_DIR)
     name = CASE_NAME if MATERIAL_TYPE == 'composite' else 'Isotropic'
-    job_name = 'L_%s_%s_L%d' % (name, BC, int(LENGTH))
+    job_name = 'HAT_%s_%s_L%d' % (name, BC, int(LENGTH))
     print("Building and running %s ..." % job_name)
     build_model(model_name=job_name, L=LENGTH, material_type=MATERIAL_TYPE, bc_type=BC)
     run_job(job_name)

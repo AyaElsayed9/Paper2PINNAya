@@ -1,22 +1,26 @@
 # -*- coding: utf-8 -*-
 # =============================================================================
 #  ONE-CASE VERSION (1 Dec 2026) of the validated parametric-study script
-#  "Parametric_Study_C_Section.py".  The model code (geometry, material, lay-up,
+#  "Parametric_Study_T_Section.py".  The model code (geometry, material, lay-up,
 #  mesh, boundary conditions, loads, job) is unchanged, line by line.  Changed:
 #  the study loop is replaced by ONE job, set in the block "case to run" below,
 #  and the eigenvalues are printed and written to <job>_eigenvalues.csv.
-#  RUN:  abaqus cae noGUI=C_section_Abaqus.py
+#  RUN:  abaqus cae noGUI=T_section_CS_Abaqus.py
 #  Total axial load 1 N, so the first eigenvalue = P_cr [N].
 # =============================================================================
 """
-Linear (eigenvalue) buckling of a thin-walled C-SECTION composite/isotropic
+Linear (eigenvalue) buckling of a thin-walled T-SECTION composite/isotropic
 column.  Parametric study (Isotropic, Sym1, Sym2, Unsym) x (SS, CC, CS) x
-lengths, printing the FIRST 10 EIGENVALUES per case.
+lengths, printing the FIRST 10 EIGENVALUES per case so the true buckling mode
+(local / global / distortional) can be identified and end-effect modes skipped.
 
-C-section geometry:
-  - top flange   : horizontal, width b, extending to the right from the top of the web
-  - web          : vertical, height h, centered on the Y-axis
-  - bottom flange: horizontal, width b, extending to the right from the bottom of the web
+T-section geometry (from the sketch):
+  - top flange : horizontal, width b, at the top
+  - web        : vertical, height h, hanging down from the flange mid-point
+There is NO bottom flange (that is what distinguishes T from I).
+
+Adapted from the validated I-section script (same BCs, same datum CSYS, same
+layup logic).  Units: N, mm, MPa.
 """
 
 from abaqus import *
@@ -30,8 +34,8 @@ import os
 #  1. GLOBAL PARAMETERS
 # ============================================================================
 
-WEB_HEIGHT   = 50.0     # h  [mm]  (vertical web)
-FLANGE_WIDTH = 20.0     # b  [mm]  (width of EACH flange)
+WEB_HEIGHT   = 50.0     # h  [mm]  (vertical web, hangs from the flange)
+FLANGE_WIDTH = 20.0     # b  [mm]  (horizontal top flange)
 TOTAL_THICK  = 1.0      # t  [mm]
 
 CFRP_LAMINA  = (171400.0, 9080.0, 0.32, 5290.0, 5290.0, 2645.0)  # E1,E2,nu12,G12,G13,G23
@@ -47,7 +51,7 @@ WORK_DIR         = None  # e.g. r'C:\Aya\AbaqusRuns'
 # ---- case to run (one job; the values of the Word file) ----
 MATERIAL_TYPE = 'composite'   # 'composite' (CFRP plies below) or 'isotropic' (TOTAL_THICK)
 PLIES     = [(45, 0.25), (-45, 0.25), (-45, 0.25), (45, 0.25)]   # (angle [deg], ply thickness [mm]); 0 deg = along the column (Sym1)
-BC        = 'SS'      # 'SS' (both ends simply supported), 'CC' (both clamped), 'CS'
+BC        = 'CS'      # 'SS' (both ends simply supported), 'CC' (both clamped), 'CS'
 LENGTH    = 500.0     # L [mm], column length (global Z)
 CASE_NAME = 'Sym1'    # used in the job name only
 
@@ -62,11 +66,10 @@ def build_model(model_name, h, b, L, material_type, plies, bc_type):
         del mdb.models[model_name]
     mdl = mdb.Model(name=model_name, modelType=STANDARD_EXPLICIT)
 
-    # --- C profile: top flange (right) + web (down) + bottom flange (right) ---
+    # --- T profile: top flange + web (NO bottom flange) ---
     s = mdl.ConstrainedSketch(name='__profile__', sheetSize=10.0 * max(h, b, L))
-    s.Line(point1=(0.0, h / 2.0), point2=(b, h / 2.0))      # top flange (extending right)
-    s.Line(point1=(0.0, h / 2.0), point2=(0.0, -h / 2.0))   # web
-    s.Line(point1=(0.0, -h / 2.0), point2=(b, -h / 2.0))    # bottom flange (extending right)
+    s.Line(point1=(-b / 2.0, h / 2.0), point2=(b / 2.0, h / 2.0))   # top flange
+    s.Line(point1=(0.0, h / 2.0), point2=(0.0, -h / 2.0))           # web (down)
 
     p = mdl.Part(name='Part-1', dimensionality=THREE_D, type=DEFORMABLE_BODY)
     p.BaseShellExtrude(sketch=s, depth=L)
@@ -121,8 +124,8 @@ def build_model(model_name, h, b, L, material_type, plies, bc_type):
     mdl.FieldOutputRequest(name='F-Output-1', createStepName='Step-1',
                            variables=('U',))
 
-    perimeter = h + 2.0 * b              # C loaded perimeter = web + 2 flanges
-    _apply_bcs_and_loads(mdl, a, ageom, bc_type, L, perimeter, h, b)
+    perimeter = h + b                    # T loaded perimeter = web + flange
+    _apply_bcs_and_loads(mdl, a, ageom, bc_type, L, perimeter)
     return mdl
 
 
@@ -130,21 +133,22 @@ def _pick_geometry(obj, h, b, L):
     hh, bh, Lh = h / 2.0, b / 2.0, L / 2.0
     f, e, v = obj.faces, obj.edges, obj.vertices
 
-    # 3 faces: top flange, web, bottom flange
-    faces = (f.findAt(((bh, hh, Lh),)) +        # top flange (right)
-             f.findAt(((0.0, 0.0, Lh),)) +      # web (center)
-             f.findAt(((bh, -hh, Lh),)))        # bottom flange (right)
+    # two flange halves + the web  (3 faces)
+    faces = (f.findAt(((bh / 2.0,  hh, Lh),)) +   # flange right half
+             f.findAt(((-bh / 2.0, hh, Lh),)) +   # flange left half
+             f.findAt(((0.0, 0.0, Lh),)))         # web
 
-    # 4 longitudinal edges
-    long_edges = (e.findAt(((b, hh, Lh),)) +      # top flange free tip
-                  e.findAt(((0.0, hh, Lh),)) +    # top junction
-                  e.findAt(((0.0, -hh, Lh),)) +   # bottom junction
-                  e.findAt(((b, -hh, Lh),)))      # bottom flange free tip
+    # longitudinal edges: 2 flange tips + web bottom tip (free edges) + the
+    # flange-web junction line
+    long_edges = (e.findAt(((bh,  hh, Lh),)) +     # flange right tip
+                  e.findAt(((-bh, hh, Lh),)) +     # flange left tip
+                  e.findAt(((0.0, -hh, Lh),)) +    # web bottom tip
+                  e.findAt(((0.0,  hh, Lh),)))     # flange-web junction
 
     def end_edges(z):
-        return (e.findAt(((bh, hh, z),)) +        # top flange
-                e.findAt(((0.0, 0.0, z),)) +      # web
-                e.findAt(((bh, -hh, z),)))        # bottom flange
+        return (e.findAt(((bh / 2.0,  hh, z),)) +   # flange right
+                e.findAt(((-bh / 2.0, hh, z),)) +   # flange left
+                e.findAt(((0.0, 0.0, z),)))         # web
 
     edges_bot = end_edges(0.0)
     edges_top = end_edges(L)
@@ -153,7 +157,7 @@ def _pick_geometry(obj, h, b, L):
         'faces': faces, 'long_edges': long_edges,
         'profile_edges': edges_bot + edges_top,
         'edges_bot': edges_bot, 'edges_top': edges_top,
-        # anchor at a real vertex: the top flange-web junction at z=0
+        # anchor at a real vertex: the flange-web junction at z=0
         'vertex_bot': v.findAt(((0.0, hh, 0.0),)),
     }
 
@@ -174,7 +178,7 @@ def _create_layup(p, faces, plies, csys_obj, material='CFRP'):
                            axis=AXIS_3, angle=0.0, numIntPoints=3)
 
 
-def _apply_bcs_and_loads(mdl, a, ageom, bc_type, L, perimeter, h, b):
+def _apply_bcs_and_loads(mdl, a, ageom, bc_type, L, perimeter):
     a.Set(edges=ageom['edges_bot'], name='EndBottom_Edges')
     a.Set(edges=ageom['edges_top'], name='EndTop_Edges')
     a.Surface(side1Edges=ageom['edges_bot'], name='EndBottom_Surf')
@@ -185,15 +189,11 @@ def _apply_bcs_and_loads(mdl, a, ageom, bc_type, L, perimeter, h, b):
     q_compressive = P / perimeter
     cf_compressive = -P
 
-    # Centroid of a C-section (shifted towards the flanges)
-    # Area = (h + 2b)*t. Moment of area about web = 2 * (b*t) * (b/2) = b^2 * t
-    # X_c = (b^2) / (h + 2b)
-    X_c = (b**2) / (h + 2.0 * b)
-    Y_c = 0.0
+    Y_c = (WEB_HEIGHT * 0.0 + FLANGE_WIDTH * (WEB_HEIGHT / 2.0)) / (WEB_HEIGHT + FLANGE_WIDTH)
 
     # ==== BOTTOM END (z = 0) ====
     if bc_type in ('CC', 'CS'):
-        rp_bot = a.ReferencePoint(point=(X_c, Y_c, 0.0))
+        rp_bot = a.ReferencePoint(point=(0.0, Y_c, 0.0))  # <--- الموضع المصحح
         a.Set(referencePoints=(a.referencePoints[rp_bot.id],), name='RP_Bot')
         mdl.Coupling(name='Coupling-Bot', controlPoint=a.sets['RP_Bot'],
                      surface=a.surfaces['EndBottom_Surf'],
@@ -213,7 +213,7 @@ def _apply_bcs_and_loads(mdl, a, ageom, bc_type, L, perimeter, h, b):
 
     # ==== TOP END (z = L) ====
     if bc_type == 'CC':
-        rp_top = a.ReferencePoint(point=(X_c, Y_c, L))
+        rp_top = a.ReferencePoint(point=(0.0, Y_c, L))    # <--- الموضع المصحح
         a.Set(referencePoints=(a.referencePoints[rp_top.id],), name='RP_Top')
         mdl.Coupling(name='Coupling-Top', controlPoint=a.sets['RP_Top'],
                      surface=a.surfaces['EndTop_Surf'],
@@ -233,7 +233,7 @@ def _apply_bcs_and_loads(mdl, a, ageom, bc_type, L, perimeter, h, b):
 
 
 # ============================================================================
-#  3. JOB SUBMISSION
+#  3. JOB SUBMISSION  (results are read visually from Abaqus/CAE)
 # ============================================================================
 
 def run_job(job_name):
@@ -292,7 +292,7 @@ if __name__ == '__main__':
     if WORK_DIR:
         os.chdir(WORK_DIR)
     name = CASE_NAME if MATERIAL_TYPE == 'composite' else 'Isotropic'
-    job_name = 'C_%s_%s_L%d' % (name, BC, int(LENGTH))
+    job_name = 'T_%s_%s_L%d' % (name, BC, int(LENGTH))
     print("Building and running %s ..." % job_name)
     build_model(model_name=job_name, h=WEB_HEIGHT, b=FLANGE_WIDTH, L=LENGTH,
                 material_type=MATERIAL_TYPE, plies=PLIES if MATERIAL_TYPE == 'composite' else None,

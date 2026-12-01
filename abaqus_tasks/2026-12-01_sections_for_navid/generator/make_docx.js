@@ -96,7 +96,9 @@ const SECTIONS = [
           ["Lay-up of the feet", "base plies, then stiffener plies (8 plies, 2.0 mm)", "(automatic)"]] },
 ];
 
-for (const S of SECTIONS) {
+for (const BCX of ["SS", "CC", "CS"]) for (const S of SECTIONS) {
+  const PY = S.py.replace("_Abaqus.py", "_" + BCX + "_Abaqus.py");
+  const ANA = ANALYSIS.map((r) => r[0] === "BC" ? [r[0], r[1], BCX, r[3]] : r);
   const figPath = path.join(HERE, "figs", S.fig + ".png");
   const { w, h } = sizeOf(figPath);
   const maxW = S.key === "DHAT" ? 520 : (S.key === "HAT" ? 330 : 280), maxH = 380;
@@ -105,8 +107,8 @@ for (const S of SECTIONS) {
     altText: { title: S.name, description: "Cross-section of the " + S.name + " with its parameters", name: S.key } });
 
   const children = [
-    new Paragraph({ heading: HeadingLevel.HEADING_1, spacing: { after: 120 }, children: [new TextRun({ text: S.name + " column: parameters for the Abaqus model", font: FONT })] }),
-    P("Linear buckling of a thin-walled column under axial compression. Python file: " + S.py + ".", { color: "4B5563" }),
+    new Paragraph({ heading: HeadingLevel.HEADING_1, spacing: { after: 120 }, children: [new TextRun({ text: S.name + " column (" + BCX + "): parameters for the Abaqus model", font: FONT })] }),
+    P("Linear buckling of a thin-walled column under axial compression, " + ({SS: "simply supported ends (SS)", CC: "clamped ends (CC)", CS: "clamped at Z = 0 and simply supported at Z = L (CS)"}[BCX]) + ". Python file: " + PY + ".", { color: "4B5563" }),
   ];
   if (S.isNew) children.push(P("Note: this Abaqus script is new (same rules as the validated C-section script) and has not yet been compared with GBT; check it once before using its results.", { italics: true, color: "9A3412" }));
   children.push(
@@ -121,7 +123,7 @@ for (const S of SECTIONS) {
     H("Material: isotropic"),
     table(["Symbol", "Meaning", "Value", "Name in the Python file"], ISO, W4),
     H("Analysis"),
-    table(["Symbol", "Meaning", "Value", "Name in the Python file"], ANALYSIS, W4),
+    table(["Symbol", "Meaning", "Value", "Name in the Python file"], ANA, W4),
     H("Prompt"),
     P("The attached Python file models a thin-walled " + S.name + " column in ABAQUS 2017 (linear buckling under axial compression). Assume the material is Isotropic/Orthotropic and update the geometry, material properties, lay-up, length and boundary condition regarding the attached WORD file. Change only the parameter block at the top of the file (the names are given in the tables) and keep the rest of the model unchanged. At the end return the updated Python file to me."),
   );
@@ -134,6 +136,6 @@ for (const S of SECTIONS) {
       ] },
     sections: [{ properties: { page: { size: { width: 11906, height: 16838 }, margin: { top: 1134, bottom: 1134, left: 1134, right: 1134 } } }, children }],
   });
-  const fname = S.py.replace("_Abaqus.py", "_parameters.docx");
+  const fname = PY.replace("_Abaqus.py", "_parameters.docx");
   Packer.toBuffer(doc).then((buf) => { fs.writeFileSync(path.join(OUT, fname), buf); console.log("written", fname); });
 }

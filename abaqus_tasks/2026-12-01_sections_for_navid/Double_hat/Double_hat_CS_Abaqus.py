@@ -2,6 +2,7 @@
 """
 Linear (eigenvalue) buckling of a thin-walled DOUBLE TOP-HAT STIFFENER ON A BASE PLATE composite/isotropic
 column in ABAQUS (2017 or newer), one case per run.
+RUN:  abaqus cae noGUI=Double_hat_CS_Abaqus.py
 
 NEW SCRIPT (1 Dec 2026), NOT YET VALIDATED: written from the validated C-section
 script (same element, mesh rule, material orientation, boundary conditions and
@@ -48,7 +49,7 @@ PLIES_BASE    = [(45, 0.25), (-45, 0.25), (-45, 0.25), (45, 0.25)]   # base plat
 PLIES_STIFF   = [(45, 0.25), (-45, 0.25), (-45, 0.25), (45, 0.25)]   # hat stiffener (Sym1)
 # (angle [deg], ply thickness [mm]); 0 deg = along the column.
 # Feet = base plies first, then stiffener plies (the stiffener lies on the base).
-BC            = 'SS'          # 'SS' (both ends simply supported), 'CC' (both clamped), 'CS'
+BC            = 'CS'          # 'SS' (both ends simply supported), 'CC' (both clamped), 'CS'
 LENGTH        = 500.0         # L [mm], column length (global Z)
 CASE_NAME     = 'Sym1'        # used in the job name only
 
