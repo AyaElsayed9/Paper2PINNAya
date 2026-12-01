@@ -1,0 +1,199 @@
+1
+
+   Abaqus 2024                                  Date 01-Dec-2026   Time 15:51:26
+   For use by Supplied by Team-SolidSQUAD under license from Dassault Systemes or its subsidiary.
+
+
+
+                         The Abaqus Software is a product of:
+
+                           Dassault Systemes SIMULIA Corp.
+                           1301 Atwood Avenue, Suite 101W
+                              Johnston, RI 02919, USA
+ 
+
+
+                   The Abaqus Software is available only under license
+                   from Dassault Systemes or its subsidiary and may be
+                   used or reproduced only in accordance with the terms
+                   of such license.
+ 
+                          On machine DESKTOP-UP8MK05 
+                          you are authorized to run
+                          Abaqus/Foundation until 31-Dec-2055
+
+                          Your site id is:  
+
+
+ 
+                    For assistance or any other information you may
+                    obtain contact information for your local office
+                    from the world wide web at:
+
+                      https://www.3ds.com/products-services/simulia/services-support/
+
+ 
+                * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * 
+                *                                                         * 
+                *                   *****************                     * 
+                *                   *  N O T I C E  *                     * 
+                *                   *****************                     * 
+                *                                                         * 
+                *                                                         * 
+                *                       Abaqus 2024                       * 
+                *                                                         * 
+                *       BUILD ID: 2023_09_21-14.55.25 RELr426 190762      * 
+                *                                                         * 
+                *                                                         * 
+                *  Please make sure you are using                         * 
+                *  release Abaqus 2024 manuals                            * 
+                *  plus the notes accompanying this release.              * 
+                *                                                         * 
+                *                                                         * 
+                *                                                         * 
+                *                                                         * 
+                * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * 
+
+
+ 
+
+
+
+     PROCESSING PART, INSTANCE, AND ASSEMBLY INFORMATION
+   *******************************************************
+
+
+ ***ERROR: in keyword *BOUNDARY, file "RHS_Sym1_SS_L500.inp", line 112215: 
+           Unknown assembly node set AXIALANCHOR
+ ***NOTE: DUE TO AN INPUT ERROR THE ANALYSIS PRE-PROCESSOR HAS BEEN UNABLE TO 
+          INTERPRET SOME DATA.  SUBSEQUENT ERRORS MAY BE CAUSED BY THIS OMISSION
+
+ ***ERROR: in keyword *BOUNDARY, file "RHS_Sym1_SS_L500.inp", line 112217: 
+           Unknown assembly node set AXIALANCHOR
+
+     END PROCESSING PART, INSTANCE, AND ASSEMBLY INFORMATION
+   ***********************************************************
+
+
+
+
+     OPTIONS BEING PROCESSED
+   ***************************
+
+
+  *Heading
+  *Element, type=S4R
+  *Elset, elset=ASSEMBLY_PART-1-1_LAYUP-1-1
+  *Elset, elset=ASSEMBLY_ENDBOTTOM_EDGES
+  *Elset, elset=ASSEMBLY_ENDTOP_EDGES
+  *Elset, elset=ASSEMBLY__ENDBOTTOM_SURF_E3
+  *Elset, elset=ASSEMBLY__ENDTOP_SURF_E1
+  *material, name=CFRP
+  *elastic, type=LAMINA
+  *shellgeneralsection, elset=ASSEMBLY_PART-1-1_LAYUP-1-1, layup=LAYUP-1, composite, orientation=ASSEMBLY_PART-1-1_ORI-1
+  *orientation, name=ASSEMBLY_PART-1-1_ORI-1
+  *shellgeneralsection, elset=ASSEMBLY_PART-1-1_LAYUP-1-1, layup=LAYUP-1, composite, orientation=ASSEMBLY_PART-1-1_ORI-1
+
+ ***NOTE: *SHELL GENERAL SECTION will use only the elastic part of the material 
+          definition to compute the shell stiffness to be used throughout the 
+          analysis.
+  *surface, type=ELEMENT, name=ASSEMBLY_ENDBOTTOM_SURF
+  *surface, type=ELEMENT, name=ASSEMBLY_ENDTOP_SURF
+  *surface, type=ELEMENT, name=ASSEMBLY_ENDBOTTOM_SURF
+  *surface, type=ELEMENT, name=ASSEMBLY_ENDTOP_SURF
+  *boundary, op=NEW, loadcase=1
+  *boundary, op=NEW, loadcase=2
+  *boundary, op=NEW, loadcase=1
+  *boundary, op=NEW, loadcase=2
+  *boundary, op=NEW, loadcase=1
+  *boundary, op=NEW, loadcase=2
+  *boundary, op=NEW, loadcase=1
+  *boundary, op=NEW, loadcase=2
+  *boundary, op=NEW, loadcase=1
+  *boundary, op=NEW, loadcase=2
+  *boundary, op=NEW, loadcase=1
+  *boundary, op=NEW, loadcase=2
+  *surface, type=ELEMENT, name=ASSEMBLY_ENDBOTTOM_SURF
+  *surface, type=ELEMENT, name=ASSEMBLY_ENDTOP_SURF
+  *output, field, variable=PRESELECT
+  *output, field, variable=PRESELECT
+  *output, field, variable=PRESELECT
+  *Step, name=Step-1, nlgeom=NO, perturbation
+  *output, field, variable=PRESELECT
+  *Step, name=Step-1, nlgeom=NO, perturbation
+
+ ***ERROR: NODE SET ASSEMBLY_AXIALANCHOR HAS NOT BEEN DEFINED
+
+ ***ERROR: NODE SET ASSEMBLY_AXIALANCHOR HAS NOT BEEN DEFINED
+
+ ***ERROR: NODE SET ASSEMBLY_AXIALANCHOR HAS NOT BEEN DEFINED
+
+ ***ERROR: NODE SET ASSEMBLY_AXIALANCHOR HAS NOT BEEN DEFINED
+  *Step, name=Step-1, nlgeom=NO, perturbation
+  *buckle, eigensolver=LANCZOS
+  *boundary, op=NEW, loadcase=1
+  *boundary, op=NEW, loadcase=2
+  *boundary, op=NEW, loadcase=1
+  *boundary, op=NEW, loadcase=2
+  *boundary, op=NEW, loadcase=1
+  *boundary, op=NEW, loadcase=2
+  *dsload
+  *dsload
+  *output, field, variable=PRESELECT
+  *endstep
+  *Step, name=Step-1, nlgeom=NO, perturbation
+  *buckle, eigensolver=LANCZOS
+  *buckle, eigensolver=LANCZOS
+  *boundary, op=NEW, loadcase=1
+
+ ***ERROR: A BOUNDARY CONDITION HAS BEEN SPECIFIED ON NODE SET 
+           ASSEMBLY_AXIALANCHOR BUT THIS NODE SET IS NOT ACTIVE IN THE MODEL
+  *boundary, op=NEW, loadcase=2
+
+ ***ERROR: A BOUNDARY CONDITION HAS BEEN SPECIFIED ON NODE SET 
+           ASSEMBLY_AXIALANCHOR BUT THIS NODE SET IS NOT ACTIVE IN THE MODEL
+  *boundary, op=NEW, loadcase=1
+  *boundary, op=NEW, loadcase=2
+  *boundary, op=NEW, loadcase=1
+  *boundary, op=NEW, loadcase=2
+  *endstep
+
+ ***ERROR: NODE SET ASSEMBLY_AXIALANCHOR HAS NOT BEEN DEFINED
+
+ ***ERROR: NODE SET ASSEMBLY_AXIALANCHOR HAS NOT BEEN DEFINED
+
+     - (RAMP) OR (STEP) - INDICATE USE OF DEFAULT AMPLITUDES ASSOCIATED WITH THE STEP
+
+     - (RAMP) OR (STEP) - INDICATE USE OF DEFAULT AMPLITUDES ASSOCIATED WITH THE STEP
+
+
+
+                            P R O B L E M   S I Z E
+
+
+          NUMBER OF ELEMENTS IS                                 56000
+          NUMBER OF NODES IS                                    56112
+          NUMBER OF NODES DEFINED BY THE USER                   56112
+          TOTAL NUMBER OF VARIABLES IN THE MODEL               336672
+          (DEGREES OF FREEDOM PLUS MAX NO. OF ANY LAGRANGE MULTIPLIER
+           VARIABLES. INCLUDE *PRINT,SOLVE=YES TO GET THE ACTUAL NUMBER.)
+
+
+
+
+
+          THE PROGRAM HAS DISCOVERED    10 FATAL ERRORS
+
+               ** EXECUTION IS TERMINATED **
+
+
+
+                              END OF USER INPUT PROCESSING
+
+
+
+     JOB TIME SUMMARY
+       USER TIME (SEC)      =      1.3    
+       SYSTEM TIME (SEC)    =     0.10    
+       TOTAL CPU TIME (SEC) =      1.4    
+       WALLCLOCK TIME (SEC) =            1

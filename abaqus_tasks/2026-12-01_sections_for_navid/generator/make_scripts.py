@@ -106,6 +106,12 @@ for key, src, oname, out, prefix, call in OLD:
     assert len(m) == 1, src
     body = s[:i_main]
     body = body[:m[0].end()] + "\n" + CASE_BLOCK + body[m[0].end():]
+    if key == "RHS":
+        # bug fix (1 Dec 2026): the SS axial anchor was picked at the middle of the top wall,
+        # which is not a vertex of the RHS, so the set AxialAnchor was empty and SS jobs failed
+        old_v = "        'vertex_bot': v.findAt(((0.0, hh, 0.0),)),   # a corner-ish node for anchor\n"
+        assert body.count(old_v) == 1
+        body = body.replace(old_v, "        'vertex_bot': v.findAt(((bh, hh, 0.0),)),    # top-right corner (bug fix: was (0, hh), not a vertex)\n")
     # noGUI runs need the CAE modules (step, load, interaction, job ...); in the GUI they were already loaded
     assert body.count("from abaqusConstants import *\n") == 1, src
     body = body.replace("from abaqusConstants import *\n",

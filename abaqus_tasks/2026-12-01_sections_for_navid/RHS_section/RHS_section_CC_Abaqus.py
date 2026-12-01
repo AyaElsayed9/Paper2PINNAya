@@ -165,7 +165,7 @@ def _pick_geometry(obj, H, B, L):
         'faces': faces, 'long_edges': long_edges,
         'profile_edges': edges_bot + edges_top,
         'edges_bot': edges_bot, 'edges_top': edges_top,
-        'vertex_bot': v.findAt(((0.0, hh, 0.0),)),   # a corner-ish node for anchor
+        'vertex_bot': v.findAt(((bh, hh, 0.0),)),    # top-right corner (bug fix: was (0, hh), not a vertex)
     }
 
 
