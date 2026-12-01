@@ -1,0 +1,13 @@
+Aya, 1 Dec 2026, run_all_SS_CC.py, Sym1, L = 500 mm (P_cr in N)
+section      BC   Abaqus     GBT        GBT vs Abaqus
+C            SS   2654.300   2674.849   +0.77 %
+C            CC   6779.500   6880.819   +1.49 %
+T            SS    381.740    385.748   +1.05 %
+T            CC    757.300    765.373   +1.07 %
+I            SS    994.810   1004.104   +0.93 %
+I            CC   3977.800   4025.860   +1.21 %
+Z            SS   1725.700   1752.375   +1.55 %
+Z            CC   6772.500   6857.781   +1.26 %
+RHS          SS   no result (job ran, no eigenvalues file; .msg/.dat requested)
+RHS          CC  13053.000  13124.671   +0.55 %
+L, single hat, double hat: script error (Abaqus' sum replaces Python's built-in sum) -> fixed, to be rerun

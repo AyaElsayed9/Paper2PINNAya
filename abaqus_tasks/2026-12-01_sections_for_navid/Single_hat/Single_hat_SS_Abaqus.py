@@ -83,6 +83,14 @@ def anchor_vertex():
 ORIENT_FLAT_WALLS = True        # base walls: normal towards the stiffener (+Y)
 
 
+def _total(values):
+    """Sum of a list (the Abaqus namespace replaces the built-in sum)."""
+    out = 0.0
+    for v in values:
+        out += v
+    return out
+
+
 def _mid(w):
     return (0.5 * (w[0] + w[2]), 0.5 * (w[1] + w[3]))
 
@@ -190,7 +198,7 @@ def build_model(model_name, L, material_type, bc_type):
     mdl.FieldOutputRequest(name='F-Output-1', createStepName='Step-1',
                            variables=('U',))
 
-    perimeter = sum(((w[2] - w[0]) ** 2 + (w[3] - w[1]) ** 2) ** 0.5 for w in walls)
+    perimeter = _total([((w[2] - w[0]) ** 2 + (w[3] - w[1]) ** 2) ** 0.5 for w in walls])
     _apply_bcs_and_loads(mdl, a, ageom, bc_type, L, perimeter, walls)
     return mdl
 
@@ -278,7 +286,7 @@ def _apply_bcs_and_loads(mdl, a, ageom, bc_type, L, perimeter, walls):
     sw = sx = sy = 0.0
     for w in walls:
         lw = ((w[2] - w[0]) ** 2 + (w[3] - w[1]) ** 2) ** 0.5
-        tw = (sum(t for _a, t in _part_plies(w[4])) if MATERIAL_TYPE == 'composite'
+        tw = (_total([t for _a, t in _part_plies(w[4])]) if MATERIAL_TYPE == 'composite'
               else _part_thick(w[4]))
         mx, my = _mid(w)
         sw += lw * tw; sx += lw * tw * mx; sy += lw * tw * my
