@@ -1,0 +1,5 @@
+Navid_files_2Dec2026.zip (sent to Aya 2 Dec 2026):
+ 1_Sections            = abaqus_tasks/2026-12-01_sections_for_navid package (8 folders: Word + SS/CC/CS Abaqus files, runner, README)
+ 2_GBT_code            = solver_variants/aya_gbt_v32_mfix.py + README
+ 3_Results             = results_SS_CC.csv + README (this folder)
+ 4_Omega_case_bs220    = manuscript/abaqus/navid_case/..._foot16.py + README_omega_case.txt
