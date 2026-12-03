@@ -23,3 +23,9 @@
    industrial lay-ups), "oracle" (reference solver that gives the correct answer), "labels" (GBT solutions used as
    training targets), "dictionary" (fixed set of longitudinal wave shapes), "head"/"instant answer" (the network's
    direct load prediction), "the check" (GBT eigen-iteration started from the network's modes), "window" (comment 1).
+5. Sec. 3 (25 Oct attempt), "an ensemble of five networks with split-conformal intervals": not clear. Explain in
+   plain words: five networks trained from different random starts; their spread, scaled by a factor fixed on a
+   separate set of designs not used for training (the "split"), gives an error band that should contain the true
+   value in 90 % (and 95 %) of new designs. Also correct "the intervals were honest": the coverage on the 32 test
+   designs was 84-88 %, BELOW the 90 / 95 % targets (scripts/train_net.py), so say "slightly below their target
+   and far too wide (+-46-81 %)".
