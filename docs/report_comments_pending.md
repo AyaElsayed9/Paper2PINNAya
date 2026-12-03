@@ -15,3 +15,11 @@
    fit; number from early weights, modes from final weights); online loop (design -> network -> LOBPCG with K, G ->
    upper bound + residual eta -> eta <= tol? accept : next iteration -> after 40 iterations full GBT).
    Aya: "detailed and organised" (clear blocks, every step shown, tidy layout).
+4. Our working names are not clear to a reader who does not know the project. "Expert" (Table 1 "Data per expert",
+   Sec. 4.2 "Lay-up experts and an industrial network", Sec. 4.3 "The eight experts", Fig. 6 caption, Table 6
+   caption, conclusions): replace by words that say what it is, e.g. "one small network for each lay-up and side
+   condition (eight networks)"; Table 1 row "Data per network". At the end go through the whole report for other
+   internal names and replace or define them at first use in plain words: "industrial network" (network for the
+   industrial lay-ups), "oracle" (reference solver that gives the correct answer), "labels" (GBT solutions used as
+   training targets), "dictionary" (fixed set of longitudinal wave shapes), "head"/"instant answer" (the network's
+   direct load prediction), "the check" (GBT eigen-iteration started from the network's modes), "window" (comment 1).
