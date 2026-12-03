@@ -41,3 +41,23 @@
    Abaqus, so part of the small check error vs Abaqus is cancellation (vs full GBT: 0.52 / 2.18 %); point
    (124.25, 0.72) is slightly outside the network range beta >= 0.75. The paragraph and caption change accordingly
    (the table is then about the PINNs; GBT vs Abaqus 0.54 % stays as one sentence).
+7. Fig. 4a: the thin line joins the open circle (instant answer, physics only, 0 labels) and the filled circle
+   (instant answer, 120 labels) of the same network = the gain from the labels; the TWO squares per row are the
+   12-step check started from the 0-label and from the 120-label network, but the legend shows only one "check"
+   symbol. Fix: two distinct check symbols (or one, if the two values are merged) and say in the caption what the
+   line means (make_figs.py lines 105-119).
+8. Figures missing compared with Paper 1 (Figs. 3-9, 22-24) and with similar PINN/surrogate buckling papers (loss
+   curves, parity plots, mode-shape comparisons with FE, error statistics): to add at the revision stage, from runs
+   that already exist where possible:
+   a. training convergence history: loss and validation error vs outer step (number and modes), physics-only and
+      hybrid, showing the early-stopping point (round 8-10) - like Paper 1 Fig. 4 / Fig. 23;
+   b. parity plot: instant N_cr and checked N_cr vs full GBT for the 320 test designs (+ the 22 Abaqus points) -
+      like Paper 1 Fig. 24a;
+   c. N_cr vs beta curves for a few b_s: full GBT, network, network + check, Paper 1 PINN and Abaqus at the Paper 1
+      points - like Paper 1 Fig. 6;
+   d. mode shapes: network mode vs checked mode vs GBT (and Abaqus for one cell), with MAC - standard in energy
+      PINN buckling papers;
+   e. error map over the design space (b_s, beta) for one network, instant and after the check;
+   f. histogram of the number of check iterations needed for eta <= 5 % (the counterpart of Paper 1 Fig. 5, the
+      decision logs);
+   g. network architecture sketch (part of the new flowchart, comment 3) - like Paper 1 Fig. 22.
