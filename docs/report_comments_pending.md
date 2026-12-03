@@ -29,3 +29,15 @@
    value in 90 % (and 95 %) of new designs. Also correct "the intervals were honest": the coverage on the 32 test
    designs was 84-88 %, BELOW the 90 / 95 % targets (scripts/train_net.py), so say "slightly below their target
    and far too wide (+-46-81 %)".
+6. Sec. 3.6, Table 3: Aya wants old PINN vs new PINN, not Paper 1 PINN vs GBT. Use the 26 Nov run at the 22 Abaqus
+   points of Paper 1 (scripts/pinn_at_paper1_points.py, results_p1/pinn_p1.jsonl; RESEARCH_LOG 26 Nov), error vs
+   Abaqus, mean / max (all 22; tight pitch 4; other 18):
+     Paper 1 PINN                    2.53 / 10.80   (8.08 / 10.80; 1.29 / 3.54)
+     new PINN instant (hybrid, 120)  1.78 / 6.44    (1.56 / 2.27;  1.83 / 6.44)
+     new PINN + check (eta <= 5 %)   0.38 / 1.19    (0.62 / 1.19;  0.33 / 0.64)
+     [physics-only: instant 14.26 / 36.59, + check 0.33 / 0.67 -> sentence in the text, not a column]
+     GBT (reference of the new PINN) 0.53 / 0.97    (0.89 / 0.97;  0.46 / 0.95) -> last column or one sentence
+   Keep the two honest notes in the text: the check result lies 0.25-0.9 % above full GBT and GBT 0.1-1.0 % below
+   Abaqus, so part of the small check error vs Abaqus is cancellation (vs full GBT: 0.52 / 2.18 %); point
+   (124.25, 0.72) is slightly outside the network range beta >= 0.75. The paragraph and caption change accordingly
+   (the table is then about the PINNs; GBT vs Abaqus 0.54 % stays as one sentence).
