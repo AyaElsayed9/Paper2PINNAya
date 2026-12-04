@@ -71,3 +71,11 @@
     Also say that labels (hybrid) are used only by the GP and by the network rows, and that the network start
     saves only about 0.5 s per design. Rename "Check, network, 0 labels" to "Check, network trained on physics
     only" so it is not mixed with the random start.
+11. Sec. 4 (scope and limitations):
+    a. Constant width: explain in one sentence WHY N_cr is lower with it (the side condition stops the Poisson
+       widening of the skin, so a transverse compression ~ (A12/A11) x the axial load appears before buckling;
+       small for cross-ply, large for +-45), and say where "this will be stated clearly" (in Paper 2, Sec. ...).
+    b. "63-76 %" comes from the level-2 network (6.4 s at 5 steps, 76 % at 12 steps), while Table 5 gives
+       7.3-7.9 s of 10.7 s = 68-74 % for the experts. Give one consistent range and say which set it is for.
+    c. "industrial set" and "no unseen lay-up": plain words (see comment 4): "the network for many industrial
+       lay-ups"; "we did not test a lay-up that none of the networks was trained on".

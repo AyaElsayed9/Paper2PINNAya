@@ -2647,3 +2647,4 @@ Removing the MDPI section settings (bidi, line grid) took the LibreOffice page c
 * 1 Dec, 21:40: final run of the 16 SS/CC section cases (`abaqus_results_final.txt`): all within 1.55 % of GBT (mean |diff| 0.94 %); RHS SS now runs (8578.1 N, GBT -0.30 %); hats compared with the mfix GBT values. The new L, single-hat and double-hat Abaqus scripts are thereby checked. Package for Navid: final.
 * 2 Dec, 10:40: bundle for Navid (Navid_files_2Dec2026.zip: sections package, GBT mfix code, 16-case results table, his b_s 220 omega case with the 16 mm foot); contents in abaqus_tasks/2026-12-02_navid_bundle/.
 - 2026-12-04: report comment 10 added (Sec. 3.12, 'without any labels' vs hybrid training; check needs no labels).
+- 2026-12-04: report comment 11 added (Sec. 4: why constant width lowers N_cr, 63-76 % vs Table 5 68-74 %, plain words).
