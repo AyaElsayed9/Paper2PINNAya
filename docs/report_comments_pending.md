@@ -61,3 +61,6 @@
    f. histogram of the number of check iterations needed for eta <= 5 % (the counterpart of Paper 1 Fig. 5, the
       decision logs);
    g. network architecture sketch (part of the new flowchart, comment 3) - like Paper 1 Fig. 22.
+9. Sec. 3.11, "a Kato-Temple lower bound was still 14 % wide": the name alone is not clear. Add half a sentence:
+   "a guaranteed lower bound from the residual and an estimate of the next eigenvalue (Kato-Temple inequality),
+   which becomes wide when the lowest eigenvalues are close", or cite it; otherwise drop the name.
