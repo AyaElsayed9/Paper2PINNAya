@@ -2674,3 +2674,30 @@ Aya finished reading ("now do the edits") and asked: next steps = paper and jour
 * References: 31, each checked (GBT refs from manuscript/refs.py; ML refs verified online).
 * Bug found and fixed while plotting: nodal in-plane displacements are interleaved (ux, uy per node); MAC values are
   unaffected (whole vector), only the plotting needed it.
+
+### 4 Dec 2026, afternoon — report rewritten for readers without prior knowledge; literature on GBT + ML; GUI
+
+Aya: scope vs Paper 1? literature search on GBT with ML; design/optimisation loop plan; GUI ("not AI-looking");
+report: floats in order, no star markers, publishable look, easy for a non-expert, all facts checked, all
+important ML figures.
+* Report (17 pages): new structure (introduction with "the idea in three steps", background in plain words with
+  Rayleigh quotient / GBT / PINN, terms table, method, development history with a lessons table, results,
+  discussion with literature, scope table Paper 1 vs Paper 2, limitations); floats kept in their section
+  (placeins); new design-space figure (train 120 / validation 32 / test 40 + Paper 1 points); training figure now
+  with the training-loss curve and open circles instead of star markers.
+* Facts re-checked against files: MAC means (net 0.391/0.400, nn10 0.233, nn120 0.290), GP sigma coverage
+  (cross-ply sym: 62.5 % / 60 % with 10/20 labels, 97.5 % with 40 and 120 - added), Spearman 0.06-0.47,
+  break-even 1871-4437 vs full GBT and 8939-25312 vs random. CORRECTION: the Kato-Temple value is an estimate,
+  not a guaranteed bound (needs an estimated second eigenvalue; 6 designs; 14.0 % wide after 5 steps, 2.9 % after
+  12; 5-30 s per design) - the old text called it "guaranteed"; fixed.
+* Literature (docs/LITERATURE_PLAN.md, topic 6): GBT + ML so far = GBT/GBT mode categories as data source
+  (Mojtabaei et al. 2023; elliptical tubes 2011), PCA cross-section modes (Shin & Kim 2020), ML for higher-order
+  beam variables (Petrolo et al. 2026), GP surrogates in stiffened-panel optimisation (Engelstad et al. 2025). No
+  GBT-in-the-loss network, no shared GBT space for learning, no GBT-iteration check found (search not exhaustive).
+* Scope vs Paper 1: wider (4 lay-ups + industrial, two side conditions, GBT instead of RBS + Abaqus), same SS ends,
+  narrower beta (0.75 vs 0.58), no post-buckling (Paper 1 had Riks).
+* GUI: tool/ (app.py stdlib server, engine.py, static page): instant answer + beta curve + all lay-ups, GBT check
+  with live convergence, mode views, optional full GBT, CSV batch. Tested: (150, 1.69) cross-ply sym head 30.865,
+  check 30.689 after 8 it., full GBT 30.601 (same as the report); matrices 3.4 s without full GBT.
+* Design loop plan: docs/DESIGN_LOOP_PLAN.md (screen with the network, certify finalists with the check, brute
+  force full GBT as reference). Not run yet.

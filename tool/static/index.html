@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Omega-panel buckling tool</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="/style.css">
+</head>
+<body>
+<header class="top">
+  <div>
+    <h1>Omega-panel buckling</h1>
+    <p class="sub">Local buckling of omega-stringer panels: instant answer from the trained networks, verified by the GBT check</p>
+  </div>
+  <nav class="tabs" role="tablist">
+    <button class="tab is-on" data-view="single" role="tab" aria-selected="true">One design</button>
+    <button class="tab" data-view="batch" role="tab" aria-selected="false">List of designs</button>
+  </nav>
+</header>
+
+<main id="view-single" class="layout">
+  <aside class="panel inputs">
+    <section>
+      <h2>Design</h2>
+      <label class="field">Skin lay-up
+        <select id="layup"></select>
+      </label>
+      <div class="field">Side condition
+        <div class="seg" id="side"></div>
+      </div>
+      <div class="field">
+        <div class="field-head"><span>Stringer pitch <i>b</i><sub>s</sub></span><span class="unit">mm</span></div>
+        <div class="pair"><input type="range" id="bs-r" step="0.25"><input type="number" id="bs" step="0.25"></div>
+      </div>
+      <div class="field">
+        <div class="field-head"><span>Aspect ratio <i>β</i> = <i>a</i>/<i>b</i><sub>s</sub></span></div>
+        <div class="pair"><input type="range" id="beta-r" step="0.01"><input type="number" id="beta" step="0.01"></div>
+      </div>
+      <p class="derived" id="derived"></p>
+      <p class="warn" id="range-warn" hidden>Outside the range the networks were trained on. The instant answer is an extrapolation; the GBT check is still valid.</p>
+    </section>
+
+    <section>
+      <h2>GBT check</h2>
+      <label class="field">Stop when the error estimate is below
+        <select id="tol">
+          <option value="0.05">5 %</option>
+          <option value="0.02">2 %</option>
+          <option value="0.01">1 %</option>
+        </select>
+      </label>
+      <div class="field">Start the iteration from
+        <div class="seg" id="start">
+          <button data-v="network" class="is-on">network modes</button>
+          <button data-v="random">random vectors</button>
+        </div>
+      </div>
+      <label class="check"><input type="checkbox" id="fullgbt"> Also solve full GBT for comparison (about 20 s more)</label>
+      <button class="run" id="run">Run GBT check</button>
+      <p class="status" id="status" aria-live="polite"></p>
+    </section>
+  </aside>
+
+  <section class="results">
+    <div class="numbers">
+      <div class="num net">
+        <span class="k">Instant answer</span>
+        <span class="v" id="n-inst">–</span>
+        <span class="d">network, 120 GBT labels</span>
+      </div>
+      <div class="num chk">
+        <span class="k">After the GBT check</span>
+        <span class="v" id="n-chk">–</span>
+        <span class="d" id="n-chk-d">upper bound of the reduced model</span>
+      </div>
+      <div class="num gbt">
+        <span class="k">Full GBT</span>
+        <span class="v" id="n-full">–</span>
+        <span class="d" id="n-full-d">tick the option to compute</span>
+      </div>
+    </div>
+
+    <div class="cards two">
+      <figure class="card">
+        <figcaption><b>N</b><sub>cr</sub> against <i>β</i> at the current pitch</figcaption>
+        <svg id="plot-beta" viewBox="0 0 520 300" role="img" aria-label="Critical load against aspect ratio"></svg>
+        <div class="legend">
+          <span class="lg net-line">network, 120 labels</span>
+          <span class="lg net-dash">network, physics only</span>
+          <span class="lg chk-pt">checked designs</span>
+        </div>
+      </figure>
+      <figure class="card">
+        <figcaption>Convergence of the check</figcaption>
+        <svg id="plot-conv" viewBox="0 0 520 300" role="img" aria-label="Load and error estimate per iteration"></svg>
+        <p class="note">Every iterate is an upper bound; the iteration stops when <i>η</i> drops below the tolerance.</p>
+      </figure>
+    </div>
+
+    <figure class="card mode">
+      <figcaption>
+        Buckling mode
+        <span class="seg small" id="mode-which">
+          <button data-v="check" class="is-on">after the check</button>
+          <button data-v="start">network mode</button>
+        </span>
+      </figcaption>
+      <div class="mode-grid">
+        <div>
+          <svg id="mode-section" viewBox="0 0 520 170" role="img" aria-label="Deformed cross-section"></svg>
+          <p class="note" id="mode-section-note">Run a check to see the mode.</p>
+        </div>
+        <div>
+          <canvas id="mode-skin" width="520" height="260" aria-label="Skin out-of-plane displacement"></canvas>
+          <div class="cbar"><span>−1</span><i></i><span>+1</span></div>
+          <p class="note">Out-of-plane displacement of the skin over the cell (scaled to 1); horizontal: across the cell, vertical: along the panel.</p>
+        </div>
+      </div>
+    </figure>
+
+    <figure class="card">
+      <figcaption>Instant answer for all four lay-ups at this design</figcaption>
+      <table class="compare" id="compare"></table>
+    </figure>
+  </section>
+</main>
+
+<main id="view-batch" class="layout single" hidden>
+  <section class="panel batch">
+    <h2>Instant answers for a list of designs</h2>
+    <p>Paste or load a CSV file with the columns <code>layup</code>, <code>side</code>, <code>bs</code> and <code>beta</code>.
+       Lay-up names: <code>crossply</code>, <code>quasiiso</code>, <code>zerorich</code>, <code>pm45</code>; sides: <code>symmetry</code>, <code>periodic</code>.
+       Thousands of designs take well under a second. Use the GBT check on the designs you keep.</p>
+    <textarea id="csv" rows="10" spellcheck="false">layup,side,bs,beta
+crossply,symmetry,150,1.69
+crossply,symmetry,124.25,2.53
+quasiiso,periodic,205,2.0
+pm45,symmetry,285.5,3.0</textarea>
+    <div class="row">
+      <input type="file" id="csv-file" accept=".csv,text/csv">
+      <button class="run inline" id="batch-run">Compute</button>
+      <a class="dl" id="batch-dl" hidden download="instant_answers.csv">Download results</a>
+    </div>
+    <table class="compare" id="batch-out"></table>
+  </section>
+</main>
+
+<footer class="foot">A. M. Elsayed, LSM, TU Darmstadt. Physics: periodic shear-deformable GBT; networks of Paper 2. Simply supported loaded ends, constant cell width.</footer>
+<script src="/app.js"></script>
+</body>
+</html>

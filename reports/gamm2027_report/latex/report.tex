@@ -15,6 +15,7 @@
 \usepackage[font=small,labelfont=bf,labelsep=period]{caption}
 \usepackage{titlesec}
 \usepackage{fancyhdr}
+\usepackage[section]{placeins}
 \usepackage[hidelinks]{hyperref}
 
 \definecolor{ink}{HTML}{1B2733}
@@ -25,12 +26,16 @@
 
 \titleformat{\section}{\normalfont\Large\bfseries\color{ink}}{\thesection}{0.8em}{}
 \titleformat{\subsection}{\normalfont\large\bfseries\color{ink}}{\thesubsection}{0.8em}{}
+\titleformat{\paragraph}[runin]{\normalfont\bfseries\color{ink}}{}{0pt}{}[.]
 \titlespacing*{\section}{0pt}{16pt}{6pt}
 \titlespacing*{\subsection}{0pt}{11pt}{4pt}
+\titlespacing*{\paragraph}{0pt}{6pt}{0.6em}
 \setlength{\parskip}{3pt}
 \widowpenalty=10000 \clubpenalty=10000
 \setlist{itemsep=1pt,topsep=3pt}
 \renewcommand{\arraystretch}{1.15}
+\setcounter{topnumber}{3}\setcounter{totalnumber}{4}
+\renewcommand{\topfraction}{0.9}\renewcommand{\textfraction}{0.08}\renewcommand{\floatpagefraction}{0.75}
 
 \pagestyle{fancy}\fancyhf{}
 \renewcommand{\headrulewidth}{0pt}
@@ -51,40 +56,72 @@
 
 \vspace{4pt}
 \begin{abstract}
-\noindent This report follows the machine-learning work on the second paper of my project, from the first physics-informed network on 22 October to the cost study of 23 November 2026, including every attempt that did not work. The physics is our periodic Generalized Beam Theory (GBT) code, which replaces both the plate model of Paper~1 and the Abaqus analyses that Paper~1 used to check suspicious answers. I built a shared reduced space in which every design has the same coordinates, found that a network trained on the GBT energy alone learns only after its numerical conditioning is fixed, compared physics, data and hybrid losses, tried one network for all lay-ups and then gave every lay-up and side condition its own small network, and finally compared the networks honestly with simple alternatives. The modes predicted by a network start a block eigen-iteration of GBT (the ``check''), whose relative residual gives an error estimate that needs no GBT solution. With 120 GBT solutions for training, the network's instant answer is 0.24--1.18\pc{} from full GBT on average and at most 4.92\pc{} on 320 unseen designs; the error estimate was never below the true error in 3800 checks, and the check meets a 5\pc{} target on every design even when it starts from random vectors, without any network or GBT solution. The network adds less than I expected; the main contribution is the residual-based GBT check.
+\noindent This report describes the machine-learning part of the second paper of my project, from the first physics-informed network on 22 October to the cost study of 23 November 2026, including the attempts that did not work. The physics is our periodic Generalized Beam Theory (GBT) code. It replaces both the plate model of Paper~1 and the Abaqus analyses that Paper~1 used to check suspicious answers. Every design is described in one shared reduced space, so that a single small network can learn many designs. For each lay-up and side condition a network predicts the critical buckling load and the buckling mode from the stringer pitch and the aspect ratio. The predicted modes then start a short GBT eigen-iteration, called the check, which returns an upper bound of the critical load together with an error estimate that needs no reference solution. With 120 GBT solutions for training, the network's direct answer is 0.24--1.18\pc{} from full GBT on average and at most 4.92\pc{} on 320 unseen designs. The error estimate was never smaller than the true error in 3800 checks, and the check reached a 5\pc{} target on every design, even when it started from random vectors. Compared honestly with simple alternatives, the network adds less than I expected: its main value is the instant answer, and the main contribution of the work is the residual-based GBT check.
 \end{abstract}
 
-\section{Starting point and aim}
+\section{Introduction}
 
-In Paper~1 \cite{p1} I predicted the local buckling of omega-stringer panels with a hybrid physics-informed neural network (PINN) \cite{raissi}. Two small one-dimensional networks described the skin and the foot strips with one sine wave along the panel, the plate energy used the reduced bending stiffness (RBS) approximation, and each panel was trained on its own. Every answer was then compared with the answer for the panel computed just before it in the sweep: if the load fell outside a band from $-15\pc$ to $+3\pc$ around that previous value (Paper~1, Eq.~16), the panel was flagged as suspicious and computed again in Abaqus. Below I call this band the \emph{window}. A plain feed-forward network, a multilayer perceptron (MLP), trained on the stringer pitch $b_s$ and the aspect ratio $\beta$, gave fast answers for one cross-ply lay-up.
+\subsection{Where Paper 1 ended}
+In Paper~1 \cite{p1} I predicted the local buckling of omega-stringer panels with a hybrid physics-informed neural network (PINN) \cite{raissi}. Two small one-dimensional networks described the skin and the foot strips with one sine wave along the panel, the plate energy used the reduced bending stiffness (RBS) approximation, and each panel was trained on its own. Every answer was compared with the answer for the panel computed just before it in the sweep. If the load fell outside a band from $-15\pc$ to $+3\pc$ around that previous value (Paper~1, Eq.~16), the panel was flagged as suspicious and computed again in Abaqus. I call this band the \emph{window} below. A plain feed-forward network, a multilayer perceptron (MLP), trained on the stringer pitch $b_s$ and the aspect ratio $\beta$, gave fast answers for one cross-ply lay-up.
 
-The paper worked, but it left four weak points. First, at the tight pitch $b_s = 124.25$\,mm the error against Abaqus grew to 10.30\pc{} on average and 14.54\pc{} at most in its $\beta$ sweep (Paper~1, Table~1) and to 10.80\pc{} in its independent Abaqus test (Table~2), because of the RBS approximation. Second, Abaqus as the reference for suspicious panels is expensive and lies outside the framework. Third, the window depends on the order in which the panels are computed: the same panel can be accepted after one neighbour and flagged after another, so the decision is not a property of the panel itself. Fourth, the tool covered one lay-up only. For Paper~2 I set five goals: (1)~GBT as the physics, (2)~the GBT code instead of Abaqus, (3)~a check that depends only on the design itself instead of the window, (4)~the lay-up as part of the tool, and (5)~a fast tool. Two rules were fixed from the start: the network must remain a PINN, with GBT solutions used only as support, and every answer may depend only on the design itself.
+The paper left four weak points. First, at the tight pitch $b_s = 124.25$\,mm the error against Abaqus grew to 10.30\pc{} on average and 14.54\pc{} at most in its $\beta$ sweep (Paper~1, Table~1) and to 10.80\pc{} in its independent Abaqus test (Table~2), because of the RBS approximation. Second, Abaqus is expensive and lies outside the framework. Third, the window depends on the order in which panels are computed: the same panel can be accepted after one neighbour and flagged after another, so the decision is not a property of the panel itself. Fourth, the tool covered one lay-up only.
 
-\begin{figure}[t]
+\subsection{Goals of Paper 2}
+I set five goals: (1)~GBT as the physics, (2)~the GBT code instead of Abaqus, (3)~a check that depends only on the design itself instead of the window, (4)~the lay-up as part of the tool, and (5)~a fast tool. Two rules were fixed from the start: the network must remain a PINN, with GBT solutions used only as support, and every answer may depend only on the design itself.
+
+\subsection{The idea in three steps}
+The tool works in three steps, shown in Figure~\ref{fig:tool}. (i)~A small network reads the design and returns, within a millisecond, an estimate of the critical load and eight candidate buckling shapes. (ii)~These shapes are inserted into the GBT model of the design. (iii)~A few GBT iterations improve them; each iteration gives a load that can only be too high, never too low, and a number $\eta$ that estimates how far it still is from the converged value. The iterations stop when $\eta$ is small enough. The network makes the answer fast; the GBT iterations make it trustworthy.
+
+\begin{figure}[tbp]
 \centering
-\includegraphics[width=0.78\textwidth]{panel_mode.png}
+\includegraphics[width=0.74\textwidth]{panel_mode.png}
 \caption{Periodic omega-stringer cell and its critical buckling mode from GBT (``Unsym'' cell of the GBT paper \cite{gbt}, $b_s=150$\,mm, $\beta=1.5$, simply supported ends, $\Ncr=32.26$\,N/mm). Modes of this kind are what the network has to predict.}
 \label{fig:panel}
 \end{figure}
 
-\section{The tool in brief}
+\section{Background in plain words}
 
-Figure~\ref{fig:tool} shows the tool as it stands now. The physics is the shear-deformable periodic GBT formulation of our GBT paper \cite{gbt}, written in the notation of Silvestre and Camotim \cite{sc,sc2,scshear} and following the GBT--Ritz works of Kharghani and Mittelstedt \cite{kh25,kh26}; GBT itself goes back to Schardt \cite{schardt89,schardt94}. It agrees with Abaqus within 0.57--0.64\pc{} on average and 1.52\pc{} at most in 60 periodic cases. Three words are used throughout. A \emph{label} is a full GBT solution of a design (its $\Ncr$ and lowest modes) used as a training target. The \emph{instant answer} is the value of $\Ncr$ that the network outputs directly. The \emph{check} is the GBT eigen-iteration started from the network's modes.
-
-Every design is described in one shared reduced space (Figure~\ref{fig:tool}, lane~A). Across the section it uses a proper orthogonal decomposition (POD) basis \cite{pod} of 241 cross-section modes; along the length it uses a fixed set of longitudinal shapes, sine and cosine waves of fixed wavelengths plus splines near the loaded ends, which I call the \emph{dictionary}. In this space the stiffness matrix $\mathbf K$ and the geometric matrix $\mathbf G$ of any design have the same size and meaning. A small network for each lay-up and side condition maps $(b_s,\beta)$ to eight candidate modes and an instant value of $\Ncr$ (lane~B). The modes then start a block iteration with the locally optimal block preconditioned conjugate gradient method (LOBPCG) \cite{lobpcg} in the reduced space of the design (lane~C). By the Rayleigh--Ritz principle \cite{parlett}, every iterate is an upper bound of the critical load of the reduced model, which is at most 0.49\pc{} from full GBT over 1064 designs. The iteration stops when the relative residual
+\subsection{Buckling as an eigenvalue problem}
+When a panel is compressed, it stays flat until the load reaches the critical load $\Ncr$; there it suddenly deflects into a wave pattern, the buckling mode (Figure~\ref{fig:panel}). In a numerical model the panel is described by a vector $\mathbf x$ of displacement amplitudes, a stiffness matrix $\mathbf K$ (the strain energy is $\tfrac12\mathbf x^{\mathsf T}\mathbf K\mathbf x$) and a geometric matrix $\mathbf G$, which describes how the compressive forces destabilise the panel. For any trial shape $\mathbf x$ the ratio
 \begin{equation}
-\eta=\frac{\lVert\mathbf G\mathbf x-\mu\mathbf K\mathbf x\rVert_{\mathbf M^{-1}}}{\mu},\qquad \lVert\mathbf r\rVert_{\mathbf M^{-1}}=\sqrt{\mathbf r^{\mathsf T}\mathbf M^{-1}\mathbf r},
+\mu(\mathbf x)=\frac{\mathbf x^{\mathsf T}\mathbf G\mathbf x}{\mathbf x^{\mathsf T}\mathbf K\mathbf x},\qquad N(\mathbf x)=\frac1{\mu(\mathbf x)},
+\label{eq:rq}
 \end{equation}
-falls below a chosen tolerance; here $\mu$ is the largest Rayleigh quotient of $\mathbf G$ with respect to $\mathbf K$ (so $\mu^{-1}$ is the load estimate), $\mathbf x$ its vector, and $\mathbf M\approx\mathbf K$ the energy metric of the whitened coordinates. If the tolerance were not reached after 40 iterations, the design would receive a full GBT solution. Table~\ref{tab:setup} gives the set-up of the final study.
+is the Rayleigh quotient. The critical load is the smallest value of $N(\mathbf x)$ over all shapes, and the shape that gives it is the buckling mode. Two facts follow and are used throughout. Any trial shape gives a load that is \emph{at least} the critical load, so every estimate built this way is an upper bound (the Rayleigh--Ritz principle \cite{parlett}). And the better the shape, the closer the load comes to $\Ncr$; a shape with an error of a few per cent gives a load error of only a fraction of that.
 
-\begin{figure}[t]
-\centering
-\makebox[\textwidth][c]{\input{flowchart.tex}}
-\caption{The tool. (A)~Offline, once per network: the shared reduced space, the training designs with their GBT operators, optional labels and the training loop. (B)~The network: an encoder of $(b_s,\beta)$, a load head for the instant answer and a function decoder that gives eight candidate modes in the shared space. (C)~Online, for every new design: the network's modes start the GBT check, which returns an upper bound of $\Ncr$ with the error estimate $\eta$. Orange arrows carry the trained network; blue boxes are GBT, orange boxes the network, green boxes the check.}
-\label{fig:tool}
-\end{figure}
+\subsection{Generalized Beam Theory}
+GBT describes a thin-walled member by a small number of cross-section deformation modes (bending, distortion, local plate modes, shear and warping modes), each multiplied by a function along the length. It is much cheaper than a shell finite element model and shows directly which modes take part in buckling. Our formulation is the shear-deformable periodic GBT of our GBT paper \cite{gbt}, written in the notation of Silvestre and Camotim \cite{sc,sc2,scshear} and following the GBT--Ritz works of Kharghani and Mittelstedt \cite{kh25,kh26}; GBT itself goes back to Schardt \cite{schardt89,schardt94}. It agrees with Abaqus within 0.57--0.64\pc{} on average and 1.52\pc{} at most in 60 periodic cases.
 
-\begin{table}[t]
+\subsection{Physics-informed networks}
+A neural network is a flexible function with many parameters that are adjusted (``trained'') to make a loss small. In a plain data model the loss compares the network's output with known answers. In a physics-informed network the loss contains the physics itself; here it is the Rayleigh quotient \eqref{eq:rq} of the shapes predicted by the network, so the network is pushed towards low-energy shapes without being told the answer. Known answers can be added as a second loss term. Table~\ref{tab:terms} lists the terms used in this report.
+
+\begin{table}[tbp]
+\centering\small
+\caption{Terms used in this report.}
+\label{tab:terms}
+\begin{tabularx}{\textwidth}{@{}lX@{}}
+\toprule
+Term & Meaning \\
+\midrule
+full GBT & the complete GBT solution of a design with the validated GBT code; the reference for all errors \\
+label & a full GBT solution of a design ($\Ncr$ and its lowest modes), used as a training target \\
+physics only / hybrid & a network trained with the Rayleigh-quotient loss alone / with this loss plus labels \\
+instant answer & the value of $\Ncr$ that the network outputs directly, in less than 1\,ms \\
+shared reduced space & a common set of cross-section modes and longitudinal shapes in which every design is described \\
+dictionary & the fixed set of longitudinal shapes: sine and cosine waves of fixed wavelengths and splines near the ends \\
+check & the GBT eigen-iteration (LOBPCG) in the shared space, started from the network's shapes \\
+$\eta$ & relative residual of the check; the error estimate used to stop it \\
+window & the $-15\pc/{+3}\pc$ band of Paper~1 around the previously computed panel \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\section{Method}
+
+\subsection{Panels and data}
+The panels are the omega-stringer panels of Paper~1 and the GBT paper (Table~\ref{tab:setup}). The two design inputs are the stringer pitch $b_s$ and the aspect ratio $\beta=a/b_s$, where $a$ is the panel length. For each of four skin lay-ups and two side conditions, 152 designs were drawn as scrambled Sobol points; 120 of them were used for training and 32 were kept apart for validation, that is for deciding which weights to keep. A separate set of 40 designs, never used in any decision, served as the unseen test set (Figure~\ref{fig:designs}). The 22 points at which Paper~1 had Abaqus results lie inside the same region, except one point at $\beta=0.72$.
+
+\begin{table}[tbp]
 \centering\small
 \caption{Set-up of the final study.}
 \label{tab:setup}
@@ -95,90 +132,90 @@ Design inputs & $b_s = 124.25$--$285.5$\,mm, $\beta = a/b_s = 0.75$--$3.5$ \\
 Lay-ups (skin) & cross-ply $[0/90/0/90]_s$, quasi-isotropic $[45/{-45}/0/90]_s$, $0^\circ$-rich $[45/0/{-45}/0]_s$, $\pm45^\circ$ $[45/{-45}/{-45}/45]_s$ \\
 Side conditions & symmetry line (half pitch) and periodic cell (two pitches) \\
 Networks & one per lay-up and side condition, eight in total \\
-Data per network & 152 training and validation designs (up to 120 of them with labels), 40 unseen test designs \\
-Reference & full GBT solution of every test design \\
+Data per network & 120 training designs (all with labels in the hybrid case), 32 validation designs, 40 unseen test designs \\
+Reference & full GBT solution of every validation and test design \\
 \bottomrule
 \end{tabularx}
 \end{table}
 
-\section{The machine-learning journey}
+\begin{figure}[tbp]
+\centering
+\includegraphics[width=0.8\textwidth]{fig_designs.pdf}
+\caption{Designs of the cross-ply network with symmetry sides: training, validation and unseen test designs, and the 22 Abaqus points of Paper~1. The dashed line marks the lower limit $\beta=0.75$ of the networks. The other seven networks use the same sampling.}
+\label{fig:designs}
+\end{figure}
 
-Figure~\ref{fig:history}a shows the phases of the work and Figure~\ref{fig:history}b how the error of the network developed from test to test. The mean error of the instant answer moved between 140\pc{} (on the training panels of the first try) and 0.24\pc, while the mean error of the checked answer stayed below 0.5\pc{} in every test shown in the figure. The subsections follow the order in which things happened.
+\subsection{One set of coordinates for every design}
+A network needs the same coordinates for every design, but GBT builds new cross-section modes on a new mesh for each one. I therefore built one shared reduced space (Figure~\ref{fig:tool}, lane~A). Across the section it uses a proper orthogonal decomposition (POD) \cite{pod} of the three lowest GBT modes of 64 panels on a fixed node layout, which gives 241 cross-section modes; a similar data-driven extraction of cross-section deformations from shell results was proposed by Shin and Kim \cite{shinkim}. Along the length it uses the dictionary: 11 half-waves of 25--1006\,mm (sine and cosine) and splines near the loaded ends \cite{deboor}, where the pre-buckling forces of this panel are up to five times larger than at mid-length. In this space the matrices $\mathbf K$ and $\mathbf G$ of every design have the same size and meaning. Over 1064 labelled designs the critical load of this reduced model is 0.061\pc{} from full GBT on average and at most 0.49\pc.
 
-\begin{figure}[t]
+\subsection{The network}
+Each network (Figure~\ref{fig:tool}, lane~B) has about 0.5 million parameters. An encoder of four layers with 256 neurons and SiLU activation turns the scaled inputs $(b_s,\beta)$ into a design code. A linear load head turns this code into the three lowest loads, of which the first is the instant answer. A function decoder, as in parameterised PINNs \cite{p2inn}, produces the cross-section part of eight candidate modes separately for every longitudinal function of the dictionary, using a short code of that function (its wavelength, sine or cosine, left or right end). I chose a decoder rather than a fixed output layer because the modes of an unseen design lie 15--24\pc{} (in energy) outside the span of the modes of 45 other designs, so no fixed output basis can follow them \cite{leecarlberg}.
+
+\begin{figure}[tbp]
+\centering
+\makebox[\textwidth][c]{\input{flowchart.tex}}
+\caption{The tool. (A)~Offline, once per network: the shared reduced space, the training designs with their GBT operators, optional labels and the training loop. (B)~The network: an encoder of $(b_s,\beta)$, a load head for the instant answer and a function decoder that gives eight candidate modes in the shared space. (C)~Online, for every new design: the network's modes start the GBT check, which returns an upper bound of $\Ncr$ with the error estimate $\eta$. Blue boxes are GBT, orange boxes the network, green boxes the check; orange arrows pass the trained network on.}
+\label{fig:tool}
+\end{figure}
+
+\subsection{Training}
+Training runs for 30 outer steps (Figure~\ref{fig:tool}, lane~A). In every outer step the network predicts eight modes for each training design; one GBT eigen-step improves these modes in energy-whitened coordinates, in which the strain energy is close to the squared length of the vector; and the network is then fitted to the improved modes. This is a natural-gradient method in the energy metric \cite{engd}. The physics loss is the sum of the three largest Rayleigh--Ritz values of the eight candidates, in the spirit of energy-based networks for eigenproblems \cite{deepritz,spin}. In the hybrid case a label term adds the GBT loads and modes of the training designs. A decaying learning rate, weight averaging \cite{swa} and the 32 validation designs decide which weights are kept: the number is taken from the step where it was best on validation, and the modes from the step where they were best.
+
+\subsection{The check and its error estimate}
+For a new design the network's eight modes start a block iteration with the locally optimal block preconditioned conjugate gradient method (LOBPCG) \cite{lobpcg} in the shared space of the design (Figure~\ref{fig:tool}, lane~C). By the Rayleigh--Ritz principle, the load of every iterate is an upper bound of the critical load of the reduced model. The iteration stops when the relative residual
+\begin{equation}
+\eta=\frac{\lVert\mathbf G\mathbf x-\mu\mathbf K\mathbf x\rVert_{\mathbf M^{-1}}}{\mu},\qquad \lVert\mathbf r\rVert_{\mathbf M^{-1}}=\sqrt{\mathbf r^{\mathsf T}\mathbf M^{-1}\mathbf r},
+\label{eq:eta}
+\end{equation}
+falls below a chosen tolerance. Here $\mathbf x$ is the current best mode, $\mu$ its Rayleigh quotient, and $\mathbf M\approx\mathbf K$ the energy metric of the whitened coordinates; $\eta$ is zero only when $\mathbf x$ is an exact mode. If the tolerance were not reached after 40 iterations, the design would receive a full GBT solution. The check needs only $\mathbf K$ and $\mathbf G$ of the design, never a reference solution.
+
+\section{How the method developed}
+
+The method above is the result of a month of attempts. Figure~\ref{fig:history} shows the phases and how the error developed from test to test, and Table~\ref{tab:lessons} summarises what each attempt showed. This section gives the details that a reader needs to judge the final choices.
+
+\begin{figure}[tbp]
 \centering
 \includegraphics[width=\textwidth]{fig_history.pdf}
 \caption{(a) Phases of the machine-learning work, 22 October to 23 November 2026 (in the gaps I worked on the GBT paper). (b) Mean error against full GBT of every network test, in the order in which it was run. All values are for unseen designs, except the first bar, which is the error on the 8--32 training panels themselves. Bars show the spread over designs or lay-ups.}
 \label{fig:history}
 \end{figure}
 
-\subsection{One set of coordinates for every design (22 October)}
-A network needs the same coordinates for every design, but GBT builds new cross-section modes on a new mesh for each one. My first idea, the modes of one quasi-isotropic reference panel, failed: on other lay-ups the load came out 20--130\pc{} too high, because the order of the modes changes with the laminate. An energy-weighted POD of the three lowest GBT modes of 64 panels on a fixed node layout worked; its 241 modes reproduce full GBT within 0.01--0.02\pc, whereas a panel's own 80 modes would give 1.6\pc{} on average.
-
-Along the length the problem was harder. The load enters through the eccentric foot, so the pre-buckling forces near the ends reach five times their mid-length value; many modes are concentrated at the ends (78\pc{} of one mode sat in the two end fifths) and the lowest loads are very close (16.02, 16.08 and 16.74\,N/mm in one example). A single wave with an envelope gave 1--13\pc{} error and one shape per wavenumber 4--55\pc. A Fourier series was accurate (within 0.1\pc) with 16--24 terms; the dictionary of fixed wavelengths plus end splines \cite{deboor} gave 0.05--0.27\pc{} and was the one I kept.
-
-\subsection{A first physics-only network that would not train (22 October)}
-With these coordinates I trained the first network on the GBT energy alone, by minimising the Rayleigh quotient of its predicted modes, in the spirit of energy-based networks for eigenproblems \cite{deepritz,spin}. For one panel it worked within a minute (0.2\pc), but for 8--32 panels the error was still 15--140\pc{} after 2000 steps of the Adam optimiser \cite{adam}. Network outputs used as eigen-iteration targets, a wavenumber preconditioner (about 150 iterations), GBT modes as a guide and the quasi-Newton method L-BFGS \cite{lbfgs} on free variables (7.8\pc{} after 300 iterations) were all slow. Only an exact stiffness solve converged quickly, in five iterations, which costs as much as a GBT solution. My conclusion at the time was that label-free training of one network for the whole family would cost about one GBT solution per design.
-
-\subsection{Learning from GBT solutions (25 October)}
-I therefore tried the opposite: a supervised network that learns the three lowest GBT loads and their mode subspace, with closed-form plate and column loads as extra inputs. As a replacement for the window I trained an ensemble of five such networks from different random starts \cite{deepens}. The spread of their five answers was scaled to an error band by split conformal prediction \cite{conformal}: the scaling factor is fixed on a separate set of designs that was not used in training (the ``split''), so that the band should contain the true value for 90\pc{} (or 95\pc) of new designs. With 160 training designs the network reached 10--16\pc{} on unseen designs, better than the closed-form estimate (20\pc{} mean, 91\pc{} maximum) but worse than a Gaussian process (GP) \cite{gp} (9.3\pc). Adding the GBT energy on 200 unlabelled designs, as in physics-reinforced reduced models \cite{prnn}, did not help (16.1\pc), and the error fell only slowly with more data (15\pc{} with 40 designs, 10\pc{} with 160). The bands were far too wide ($\pm$46--81\pc) and still slightly below their target: they contained the true value for 84--88\pc{} of the 32 test designs instead of 90 or 95\pc. I dropped this direction.
-
-\subsection{Fixing the conditioning (26 October)}
-Going back to the physics-only network, I looked for the reason of the slow training and found it in the numbers, not in the physics: in mode coordinates the condition number of $\mathbf K$ was between $10^{9}$ and $10^{19}$. Three changes solved it. First, energy-whitened coordinates, in which the strain energy is close to the squared length of the vector; an eigen-iteration then needs 7--13 steps instead of about 150, and fitting one design improved from 4.6\pc{} to 0.40\pc. Second, a function decoder instead of a linear output layer, as in parameterised PINNs \cite{p2inn}, because the modes of an unseen design lie 15--24\pc{} (in energy) outside the span of the modes of 45 other designs, so no fixed output basis can generalise \cite{leecarlberg}. Third, natural-gradient training in the energy metric \cite{engd}: in every outer step one physics eigen-step for every design, then a fit of the network to it. Table~\ref{tab:gen} shows how the error on unseen designs fell with these changes, first for clamped panels with symmetry sides.
-
-\begin{table}[h]
+\begin{table}[tbp]
 \centering\small
-\caption{Physics-only network, clamped ends, symmetry sides, industrial lay-ups: mean error on unseen designs (26 October).}
-\label{tab:gen}
-\begin{tabular}{@{}lrr@{}}
+\caption{Main attempts and what they showed (mean errors on unseen designs unless stated).}
+\label{tab:lessons}
+\begin{tabularx}{\textwidth}{@{}p{17mm}Xp{48mm}@{}}
 \toprule
-Network and training & Instant $\Ncr$ & Rayleigh quotient of modes \\
+Date & Attempt and result & What it showed \\
 \midrule
-19 training designs (training error 1\pc) & 10\pc & 42\pc \\
-259 designs, linear output layer & 9.4\pc & 10.6\pc \\
-259 designs, function decoder, Adam & 9.5\pc & 20.6\pc \\
-259 designs, function decoder, natural gradient & \textbf{5.0\pc} & 12.3\pc \\
-\midrule
-\multicolumn{3}{@{}l}{Check started from the last network: 2.8 / 1.9 / 1.1 / 0.54\pc{} after 3 / 5 / 8 / 12 steps} \\
+22 Oct & modes of one reference panel as coordinates: 20--130\pc{} too high on other lay-ups; POD of 64 panels: 0.01--0.02\pc & one panel's modes do not transfer; a shared POD basis does \\
+22 Oct & physics-only network with Adam: 15--140\pc{} on its own training panels after 2000 steps & training stalls; the reason was found four days later \\
+25 Oct & supervised network with an ensemble and conformal error bands: 10--16\pc, bands $\pm$46--81\pc & data alone with 160 designs is not enough \\
+26 Oct & whitened coordinates, function decoder, natural gradient: 5.0\pc{} instant, 0.54\pc{} after 12 check steps & the problem was numerical conditioning, not physics \\
+27 Oct & labels only for suspicious designs, as in Paper~1: no transfer to other designs & the limit was representing the modes \\
+3 Nov & full GBT at the 22 Abaqus points of Paper~1: 0.54\pc{} from Abaqus & GBT can replace Abaqus \\
+3--4 Nov & physics, data and hybrid losses compared & labels fix the number, physics gives the modes \\
+4--7 Nov & one network for random lay-ups, 1000 labels: stalls near 5\pc, as do a GP and gradient boosting & random lay-ups are hard for any model \\
+7--9 Nov & one network per lay-up and side condition & 0.24--1.18\pc{} instant with 120 labels \\
+9--17 Nov & network start against copied neighbour modes and random vectors & a copied neighbour is as good a start \\
+17--23 Nov & error estimate and cost of a 5\pc{} target & $\eta$ was always safe; the check meets the target without labels \\
 \bottomrule
-\end{tabular}
+\end{tabularx}
 \end{table}
 
-Here ``industrial lay-ups'' are stacking sequences that follow the usual design rules: symmetric, balanced, only $0^\circ$, $\pm45^\circ$ and $90^\circ$ plies, and at least 10\pc{} of the plies in each direction (24 skin and 12 stringer sequences). For the periodic cell with simply supported ends, the case of the GBT paper, the same network trained on 320 designs reached 3.65\pc{} on 32 unseen designs (9.77\pc{} maximum), and a 12-step check from its modes 0.22\pc.
+\paragraph{Coordinates} My first choice, the modes of one quasi-isotropic reference panel, failed on other lay-ups because the order of the modes changes with the laminate. The POD basis reproduces full GBT within 0.01--0.02\pc, whereas a panel's own 80 modes would give 1.6\pc{} on average. Along the length a single wave with an envelope gave 1--13\pc{} error and one shape per wavenumber 4--55\pc, because many modes of this panel are concentrated near the loaded ends (78\pc{} of one mode sat in the two end fifths) and the lowest loads are very close (16.02, 16.08 and 16.74\,N/mm in one example). A Fourier series of 16--24 terms was accurate within 0.1\pc; the dictionary gave 0.05--0.27\pc{} at first and was refined later.
 
-\subsection{Learning from the suspicious designs, as in Paper 1 (27 October)}
-In Paper~1, Abaqus labels were added only for suspicious panels. I tried the same with GBT as the reference: a data term on the 10\pc{} of the designs where the network's number and its Rayleigh quotient disagreed most. It corrected exactly those designs but did not transfer to unseen ones (3.65--8.3\pc). The error stayed at about 3.6\pc{} for the number and 10\pc{} for the modes even on the training designs, which told me that the limit was how well the network can represent the modes, not the amount of data or the optimiser.
+\paragraph{A network that would not train} The first physics-only network worked for one panel within a minute (0.2\pc), but for 8--32 panels the error was still 15--140\pc{} after 2000 steps of the Adam optimiser \cite{adam}. Eigen-iteration targets, a wavenumber preconditioner, GBT modes as a guide and the quasi-Newton method L-BFGS \cite{lbfgs} were all slow. The reason, found on 26 October, lay in the numbers: in mode coordinates the condition number of $\mathbf K$ was between $10^{9}$ and $10^{19}$. Energy-whitened coordinates reduced an eigen-iteration from about 150 to 7--13 steps; together with the function decoder and natural-gradient training, the instant error on unseen clamped panels with symmetry sides fell from 10\pc{} to 5.0\pc, and a 12-step check from its modes reached 0.54\pc. For the periodic cell with simply supported ends, the case of the GBT paper, the same network reached 3.65\pc{} instantly (9.77\pc{} at most) and 0.22\pc{} after 12 check steps.
 
-\subsection{Testing the plan against Paper 1 (3 November)}
-Before going further I tested the first goal directly: I ran the full GBT code at the 22 Abaqus points of Paper~1 (cross-ply, symmetry side, simply supported ends). GBT deviates from Abaqus by 0.54\pc{} on average and by less than 1\pc{} everywhere, also at the tight pitch where the RBS model failed, and it finds the Abaqus half-wave number at all 22 points (Paper~1: 20). From then on GBT was both the physics and the reference, and Abaqus was not used in Paper~2. Table~\ref{tab:abq} compares the Paper~1 PINN with the new PINN at the same 22 points; the new values come from the final cross-ply network with symmetry sides (Section~\ref{sec:nets}).
+\paragraph{Data instead of physics} In between, on 25 October, I tried the opposite: a supervised network trained on the three lowest GBT loads of 160 designs. As a replacement for the window I trained an ensemble of five such networks from different random starts \cite{deepens} and scaled the spread of their answers to an error band by split conformal prediction \cite{conformal}. In this method the scaling factor is fixed on a separate set of designs not used in training (the ``split''), so that the band should contain the true value for 90\pc{} (or 95\pc) of new designs. The network reached 10--16\pc, worse than a Gaussian process (GP) \cite{gp} (9.3\pc); adding the GBT energy of 200 unlabelled designs, as in physics-reinforced reduced models \cite{prnn}, did not help (16.1\pc). The bands were far too wide ($\pm$46--81\pc) and still slightly below their target: they contained the true value for 84--88\pc{} of the 32 test designs instead of 90 or 95\pc.
 
-\begin{table}[h]
+\paragraph{Labels for suspicious designs} As in Paper~1, I added a data term only for the 10\pc{} of the designs where the network's number and its Rayleigh quotient disagreed most. It corrected exactly those designs but did not transfer to unseen ones (3.65--8.3\pc), and the error stayed at about 3.6\pc{} even on the training designs. The limit was how well the network could represent the modes, not the amount of data.
+
+\paragraph{Physics, data or both} The best physics-only network was biased high: its number lay above GBT in 27 of 32 designs, $+3.13$\pc{} on average, because it learns the Rayleigh quotient of its own imperfect modes, which is always too high. A label costs about 13\,s per design, five times the physics data of a design (about 2.5\,s), so labels are cheap. I trained three networks with identical settings and a separate validation set (Table~\ref{tab:loss}). Labels removed the bias, the physics loss gave the best mode shapes, and with labels the number started to overfit after 8--10 outer steps while the modes kept improving; this is why the number and the modes are taken from different steps. An ensemble of the three numbers reached 1.61\pc, but its spread did not predict the error (correlation 0.02), as in Paper~1, so an ensemble could not serve as the check. I kept the hybrid loss.
+
+\begin{table}[tbp]
 \centering\small
-\caption{Paper 1 PINN against the new PINN at the 22 independent Abaqus points of Paper~1 (its Table~2): error against Abaqus, mean / maximum. New PINN: cross-ply network, symmetry side, 120 labels.}
-\label{tab:abq}
-\begin{tabular}{@{}lrrr@{}}
-\toprule
-Points & Paper 1 PINN & New PINN, instant & New PINN $+$ check \\
-\midrule
-All 22 & 2.53 / 10.80\pc & 1.78 / 6.44\pc & \textbf{0.38 / 1.19\pc} \\
-Tight pitch, $b_s=124.25$\,mm (4 points) & 8.08 / 10.80\pc & 1.56 / 2.27\pc & \textbf{0.62 / 1.19\pc} \\
-Other 18 points & 1.29 / 3.54\pc & 1.83 / 6.44\pc & \textbf{0.33 / 0.64\pc} \\
-\bottomrule
-\end{tabular}
-\end{table}
-
-Two notes keep this comparison honest. The check stops at $\eta\le5\pc$, so its value lies above full GBT (0.52\pc{} on average, 2.18\pc{} at most at these points), while full GBT lies 0.1--1.0\pc{} below Abaqus; part of the small error of the check against Abaqus is therefore a cancellation of these two. The physics-only network gives 14.26\pc{} instantly and 0.33\pc{} after the check. The point $(b_s,\beta)=(124.25, 0.72)$ lies slightly outside the network's range $\beta\ge0.75$.
-
-A closer look at the best physics-only network showed that its number was biased high: above GBT in 27 of 32 designs, $+3.13$\pc{} on average. The network learns the Rayleigh quotient of its own imperfect modes, which always lies above the true load. After removing this bias the scatter was still 2.8\pc{} on average, and the error hardly correlated with $b_s$, $\beta$, the load itself or the gap between the two lowest loads (at most 0.2, with $\beta$).
-
-\subsection{Physics, data or both (3--4 November)}
-The bias raised the question whether labels should enter the loss. A label costs about 13\,s per design, five times the physics data of a design (about 2.5\,s), so labels are not free but cheap. I trained three networks with identical settings: physics only, labels only, and both. In a first run with a constant learning rate the numbers were 3.65, 2.78 and 3.94\pc; the labels removed the bias, the physics loss gave the best mode shapes, and labels alone overfitted the shapes (11.8\pc{} on training against 18.9\pc{} on unseen designs). An ensemble of the three numbers reached 1.61\pc, but its spread did not predict the error (correlation 0.02), as in Paper~1, so an ensemble could not be the check.
-
-I then repeated the comparison with clean training: 32 validation designs held out, a decaying learning rate, weight averaging \cite{swa}, weights chosen on validation and test designs not looked at (Table~\ref{tab:loss}). With labels the number became much better, but it started to overfit after 8--10 outer steps, while the mode shapes kept improving until the end. Taking the number from the early weights and the modes from the final weights of the same network halved the error of a three-step check of the hybrid network (1.81\pc{} to 0.94\pc). I kept the hybrid loss: it remains a PINN, its labels come from GBT, and its check was the best.
-
-\begin{table}[h]
-\centering\small
-\caption{Physics, data or both: clean retraining, periodic cell, 32 unseen designs (4 November).}
+\caption{Physics, data or both: periodic cell, 32 unseen designs, identical training settings (4 November).}
 \label{tab:loss}
 \begin{tabular}{@{}lrrr@{}}
 \toprule
@@ -192,89 +229,102 @@ Check after 12 steps, mean / max & 0.22 / 1.07\pc & 0.14 / 0.82\pc & 0.20 / 0.98
 \end{tabular}
 \end{table}
 
-\subsection{A wider design space and the limit of one network (4--7 November)}
-The next step was the full design space of Paper~1 ($b_s$ down to 124.25\,mm, $\beta$ up to 3.5, symmetry and periodic sides) with general as well as industrial lay-ups as input (38 inputs). Extending the space first meant checking the coordinates. The cross-section basis stayed accurate (at most 0.14\pc), but a long clamped panel was 5.3\pc{} off; the cause was a dictionary that was too short (longest half-wave 350\,mm), and two longer half-waves brought it to 0.012\pc. A denser wave series (11 half-waves of 25--1006\,mm) improved the short panels from 0.3 to 0.1\pc. When I refined the end splines, some values fell slightly below the reference, which should not happen for a Rayleigh--Ritz value. A check on a twice finer integration grid showed that this was an integration artefact of splines finer than the grid, not a better mode, so I limited the spline spacing to 1.5 grid spans. A few designs remained hard: end-localised local buckling with short waves on tight-pitch general lay-ups, where the worst one improved from 1.53\pc{} to 0.62\pc{} with finer end splines. Over the 1064 labelled training designs the space error was 0.061\pc{} on average and at most 0.49\pc.
+\paragraph{One network for all lay-ups} Next I extended the design space to that of Paper~1 and gave the network the lay-up as input (38 inputs, general and industrial lay-ups). Industrial lay-ups follow the usual design rules: symmetric, balanced, only $0^\circ$, $\pm45^\circ$ and $90^\circ$ plies and at least 10\pc{} of the plies in each direction (24 skin and 12 stringer sequences). With 1000 labels the error stalled at about 4.7\pc. An MLP ensemble, a GP and gradient boosting \cite{gboost} on the same labels \cite{sklearn} reached 5.0--6.7\pc{} on average and 27.0--29.7\pc{} at most, no better. On industrial lay-ups alone the GP reached 0.77\pc, while 35 of 55 designs with random ply-by-ply lay-ups were above 5\pc: the random lay-ups are hard for any model. Even on these, the 12-step check reached 0.21\pc.
 
-Because something could still be wrong, I trained a pilot network early, on the first 223 labelled designs. It reached 7.75\pc{} on 100 unseen designs while fitting its training designs within 1.2\pc: clear overfitting. With all 1000 labels the error fell to about 4.7\pc{} and then stalled, again far above the 1.3\pc{} on the training designs. To find out whether the network was the problem, I trained an MLP ensemble, a GP and gradient boosting \cite{gboost} on the same 1000 labels \cite{sklearn}: they reached 5.0--6.7\pc{} on average and 27.0--29.7\pc{} at most, no better than the network. On industrial lay-ups alone, however, the GP reached 0.77\pc{} (4.2\pc{} maximum), while on the random ply-by-ply lay-ups 35 of 55 test designs were above 5\pc. The difficulty therefore lay in the random lay-ups, which are hard for any model, and even on these the 12-step check reached 0.21\pc.
+\paragraph{One network per lay-up} I therefore gave every lay-up and side condition its own small network with only $b_s$ and $\beta$ as inputs: four lay-ups times two side conditions, eight networks. In addition I trained one network for all industrial lay-ups (38 inputs, 518 labels), whose validation error was best after eight rounds; on 45 unseen designs it reached 1.35\pc{} instantly (8.40\pc{} at most) and 0.14\pc{} after 12 check steps (0.74\pc{} at most). I did not test any lay-up that none of the networks was trained on. A GP on the same 120 labels and the same two inputs predicted the number as well as or better than the network for six of the eight networks. The network's advantage could therefore not be the number when many labels are available; it had to come from the modes and the check.
 
-\subsection{One network per lay-up, and one for the industrial lay-ups (7--9 November)}
-I decided to give every lay-up and side condition its own small network with only $b_s$ and $\beta$ as inputs: four standard lay-ups (the cross-ply of Paper~1, quasi-isotropic, $0^\circ$-rich and $\pm45^\circ$) times two side conditions, eight networks in total, each with 152 training and 40 unseen test designs. In addition I trained one network for all industrial lay-ups (38 inputs, 518 labels). Its validation error was best after eight rounds (1.60\pc) and then grew to 2.45\pc{} while the training error kept falling, so I kept the round-eight weights; on 45 unseen designs it reached 1.35\pc{} instantly (8.40\pc{} at most) and 0.14\pc{} after 12 check steps (0.74\pc{} at most). I did not test any lay-up that none of the networks was trained on.
-
-A GP on the same 120 labels and the same two inputs then gave an important answer: it predicted the number as well as or better than the network for six of the eight networks. The network's advantage could therefore not be the number when many labels are available; it had to come from the mode shapes and the check.
-
-\subsection{What the network really adds (9--17 November)}
-I compared the network's modes as starting vectors of the check with simple alternatives that need no network: random vectors, and the GBT modes of the nearest labelled design copied into the new design (Figure~\ref{fig:check}a). The network saves two to three iterations against a random start, but a copied neighbour does as well, and the nearest of 120 labelled designs is better. Interestingly, the network's modes have a better Rayleigh quotient than the copied ones (24\pc{} against 63\pc{} for the nearest of ten designs), yet the check converges more slowly from them: the network learns smooth shapes with a low energy quotient, not the detail the iteration needs. Mixing network and neighbour modes made the check worse, a correction network on top of the copied modes did not beat the plain copy, and neighbour modes stretched to the new length were numerically unstable in one to three designs.
-
-On 16 November I tried to improve the mode shapes directly and stopped after two hours, for two reasons. The exact first mode is on average 98.2\pc{} a single harmonic of the panel length, but the remaining 2\pc{} carry the stiff membrane and end-zone part of the energy: cutting the exact modes to their strongest harmonics made the Rayleigh quotient wrong by a factor of more than 60. And one iteration costs only about 0.17\,s, while the fixed cost of a check is about 5\,s, so even a perfect start could save at most about 1.5\,s. A final look at the modes as information confirmed the picture: measured with the modal assurance criterion (MAC) \cite{mac}, the network's modes are closer in shape to GBT than copied ones (MAC 0.39--0.40 against 0.23--0.29 on average), but they find the right number of half-waves in only 39--44\pc{} of the designs, because the lowest modes are often only 2--5\pc{} apart; after 12 check steps the half-wave number is right in 318 of 320 designs.
+\paragraph{What the network adds to the check} I compared the network's modes as starting vectors with simple alternatives that need no network: random vectors, and the GBT modes of the nearest labelled design copied into the new design. The network saves two to three iterations against a random start, but a copied neighbour does as well, and the nearest of 120 labelled designs is better. The network's modes have the better Rayleigh quotient (24\pc{} above GBT against 63\pc{} for the nearest of ten designs), yet the check converges more slowly from them: the network learns smooth shapes with a low energy, not the fine detail near the ends that the iteration needs. Measured with the modal assurance criterion (MAC) \cite{mac}, the network's modes are closer to GBT than copied ones (0.39--0.40 against 0.23--0.29 on average), but they find the right number of half-waves in only 39--44\pc{} of the designs, because the lowest modes are often only 2--5\pc{} apart; after 12 check steps the half-wave number is right in 318 of 320 designs. A direct attempt to improve the modes was stopped: one iteration costs about 0.17\,s and the fixed cost of a check about 5\,s, so even a perfect start would save at most about 1.5\,s.
 
 \section{Results}
 
-\subsection{The eight networks}\label{sec:nets}
-Figure~\ref{fig:experts}a shows the mean errors of the eight networks on 40 unseen designs each. Without labels, trained on the GBT energy alone, the instant answer is 4.7--11.9\pc{} off and too high in 319 of 320 designs; with 120 labels it is 0.24--1.18\pc{} off (maximum 0.87--4.92\pc). After 12 check steps the error is 0.11--0.48\pc{}, practically the same with and without labels, because the check uses the mode shapes, which come from the physics. The label study in Figure~\ref{fig:experts}b shows that labels are what makes the instant number usable, and that with few labels a GP predicts the number better than the network.
+\subsection{Comparison with Paper 1}
+I first ran the full GBT code at the 22 Abaqus points of Paper~1 (cross-ply, symmetry side, simply supported ends). GBT deviates from Abaqus by 0.54\pc{} on average and by less than 1\pc{} everywhere, also at the tight pitch where the RBS model failed, and it finds the Abaqus half-wave number at all 22 points (Paper~1: 20). From then on GBT was both the physics and the reference, and Abaqus was not used again. Table~\ref{tab:abq} compares the Paper~1 PINN with the new cross-ply network at the same points.
 
-\begin{figure}[t]
+\begin{table}[tbp]
+\centering\small
+\caption{Paper 1 PINN against the new PINN at the 22 independent Abaqus points of Paper~1 (its Table~2): error against Abaqus, mean / maximum. New PINN: cross-ply network, symmetry side, 120 labels; check stopped at $\eta\le5\pc$.}
+\label{tab:abq}
+\begin{tabular}{@{}lrrr@{}}
+\toprule
+Points & Paper 1 PINN & New PINN, instant & New PINN $+$ check \\
+\midrule
+All 22 & 2.53 / 10.80\pc & 1.78 / 6.44\pc & \textbf{0.38 / 1.19\pc} \\
+Tight pitch, $b_s=124.25$\,mm (4 points) & 8.08 / 10.80\pc & 1.56 / 2.27\pc & \textbf{0.62 / 1.19\pc} \\
+Other 18 points & 1.29 / 3.54\pc & 1.83 / 6.44\pc & \textbf{0.33 / 0.64\pc} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Two notes keep this comparison fair. The check stops at $\eta\le5\pc$, so its value lies above full GBT (0.52\pc{} on average and 2.18\pc{} at most at these points), while full GBT lies 0.1--1.0\pc{} below Abaqus; part of the small error of the check against Abaqus is therefore a cancellation of the two. The physics-only network gives 14.26\pc{} instantly and 0.33\pc{} after the check. The point $(b_s,\beta)=(124.25, 0.72)$ lies slightly outside the network's range $\beta\ge0.75$.
+
+Figure~\ref{fig:curves} shows the same comparison as curves of $\Ncr$ against $\beta$, in the style of Paper~1, Fig.~6. The instant answer of the network with labels is 1.1--1.8\pc{} from full GBT on average along the three curves, but up to 8.1\pc{} at the edge of the range ($b_s=205$\,mm, $\beta=0.75$), more than the 4.92\pc{} maximum on the test designs. The physics-only network lies 6--40\pc{} above full GBT, and the check is 0.2--2.2\pc{} above full GBT at every point. The Paper~1 PINN is close at $b_s=150$ and 205\,mm but about 10\pc{} too high at $b_s=124.25$\,mm for $\beta\ge1.55$, where the RBS approximation fails.
+
+\begin{figure}[tbp]
+\centering
+\includegraphics[width=\textwidth]{fig_curves.pdf}
+\caption{$\Ncr$ against the aspect ratio $\beta$ at $b_s=150$, 205 and 124.25\,mm, cross-ply, symmetry side: full GBT and the new PINN on a regular grid (step 0.25), Abaqus and the Paper~1 PINN at the points of Paper~1 (its Table~2).}
+\label{fig:curves}
+\end{figure}
+
+\subsection{The eight networks}\label{sec:nets}
+Figure~\ref{fig:experts}a shows the mean errors of the eight networks on their 40 unseen designs. Trained on the GBT energy alone, the instant answer is 4.7--11.9\pc{} off and too high in 319 of 320 designs; with 120 labels it is 0.24--1.18\pc{} off (maximum 0.87--4.92\pc). After 12 check steps the error is 0.11--0.48\pc{}, practically the same with and without labels, because the check uses the mode shapes, which come from the physics. The label study in Figure~\ref{fig:experts}b shows that labels are what makes the instant number usable, and that with few labels a GP predicts the number better than the network.
+
+\begin{figure}[tbp]
 \centering
 \includegraphics[width=\textwidth]{fig_experts.pdf}
 \caption{(a) Mean error of the eight networks on 40 unseen designs each (sym.: symmetry side, per.: periodic cell). Circles: instant answer of the network trained without labels (open) and with 120 labels (filled); the thin line between them is the gain from the labels. Squares: the same networks after a 12-step check (open: started from the network without labels, filled: from the network with labels). (b) Label study for the cross-ply network, symmetry side.}
 \label{fig:experts}
 \end{figure}
 
-Figure~\ref{fig:training} shows how the cross-ply network with symmetry sides learned. With labels the instant number reaches about 2\pc{} on the validation designs after two outer steps and does not improve further, while the training error keeps falling; without labels it falls slowly and stays biased high at 13\pc. The quality of the mode shapes, measured by their Rayleigh quotient, improves until the last step in both cases and ends almost the same (24 and 26\pc{} above GBT on validation). This is why the number and the modes are taken from different steps of the same training.
+Figure~\ref{fig:training} shows how the cross-ply network with symmetry sides learned. The training loss falls steadily in both cases; the two losses differ in size because the hybrid loss contains the label term. With labels the instant number reaches about 2\pc{} on the validation designs after two outer steps and then stays there, while the training error keeps falling; without labels it falls slowly and stays biased high at 13\pc. The Rayleigh quotient of the predicted modes improves until the last step in both cases and ends almost the same (24 and 26\pc{} above GBT on validation).
 
-\begin{figure}[t]
+\begin{figure}[tbp]
 \centering
 \includegraphics[width=\textwidth]{fig_training.pdf}
-\caption{Training history of the cross-ply network, symmetry side: (a) mean error of the instant $\Ncr$ and (b) mean error of the Rayleigh quotient of the predicted modes, against full GBT, on 16 training designs and on the 32 validation designs, every second outer step. Stars: the weights kept, chosen on validation (for the hybrid network the number from step 16 and the modes from step 28).}
+\caption{Training history of the cross-ply network, symmetry side, physics only and hybrid: (a) training loss after the fit of each outer step; (b) mean error of the instant $\Ncr$ and (c) mean error of the Rayleigh quotient of the predicted modes against full GBT, on 16 training designs and on the 32 validation designs, every second outer step. Open circles mark the weights kept (for the hybrid network the number from step 16 and the modes from step 28).}
 \label{fig:training}
 \end{figure}
 
-Figure~\ref{fig:parity} compares the predictions with full GBT for all 320 unseen designs and with Abaqus at the 22 points of Paper~1. Over the 320 designs the instant answer with 120 labels is 0.67\pc{} off on average and 4.92\pc{} at most; without labels it is 8.35\pc{} off and almost always too high. After the check, stopped at $\eta\le5\pc$, the error is 0.36\pc{} on average and 1.83\pc{} at most, and the checked value is never below full GBT. Figure~\ref{fig:errmap} shows where in the design space the errors occur: the instant answer is least accurate for short and medium panels ($\beta<2$: 0.74--1.27\pc{} on average, 4.9\pc{} at most) and better for long panels ($\beta\ge2$: 0.44--0.46\pc, 2.1\pc{} at most); after the check the error is small everywhere.
+Figure~\ref{fig:parity} compares the predictions with full GBT for all 320 unseen designs and with Abaqus at the 22 points of Paper~1. Over the 320 designs the instant answer with 120 labels is 0.67\pc{} off on average and 4.92\pc{} at most; without labels it is 8.35\pc{} off and almost always too high. After the check, stopped at $\eta\le5\pc$, the error is 0.36\pc{} on average and 1.83\pc{} at most, and the checked value was never below full GBT. Figure~\ref{fig:errmap} shows where in the design space the errors occur: the instant answer is least accurate for short and medium panels ($\beta<2$: 0.74--1.27\pc{} on average, 4.9\pc{} at most) and better for long panels ($\beta\ge2$: 0.44--0.46\pc, 2.1\pc{} at most); after the check the error is small everywhere.
 
-\begin{figure}[t]
+\begin{figure}[tbp]
 \centering
 \includegraphics[width=\textwidth]{fig_parity.pdf}
 \caption{Predicted against reference $\Ncr$. (a) Instant answer of the eight networks without and with labels and (b) after the check, against full GBT for the 320 unseen designs. (c) Error against Abaqus at the 22 points of Paper~1 for the Paper~1 PINN and the new cross-ply network (points at the same pitch are shifted slightly for visibility).}
 \label{fig:parity}
 \end{figure}
 
-\begin{figure}[t]
+\begin{figure}[tbp]
 \centering
 \includegraphics[width=\textwidth]{fig_errmap.pdf}
 \caption{Error against full GBT over the design space: (a) instant answer with 120 labels, (b) after the check ($\eta\le5\pc$). The eight networks share the same 40 test geometries; each point shows the worst of the eight errors at that geometry.}
 \label{fig:errmap}
 \end{figure}
 
-Figure~\ref{fig:curves} shows $\Ncr$ against $\beta$ at three pitches of Paper~1, in the style of Paper~1, Fig.~6. The instant answer of the network with labels is 1.1--1.8\pc{} from full GBT on average along the three curves, but up to 8.1\pc{} at the edge of the range ($b_s=205$\,mm, $\beta=0.75$), more than the 4.92\pc{} maximum of the 320 test designs; the physics-only network lies 6--40\pc{} above full GBT. The check, stopped at $\eta\le5\pc$, is 0.2--2.2\pc{} above full GBT on every point. The Paper~1 PINN is close at $b_s=150$ and 205\,mm but about 10\pc{} too high at $b_s=124.25$\,mm for $\beta\ge1.55$, where the RBS approximation fails. Figure~\ref{fig:modes} compares the modes for one design: the network's mode has the right pattern of half-waves but the wrong distribution between the bays (MAC 0.82), and eight check iterations turn it into the GBT mode (MAC 0.999).
+Figure~\ref{fig:modes} compares the modes for one design. The network's mode has the right pattern of half-waves but distributes the deflection wrongly between the bays (MAC 0.82, load 37.21\,N/mm against 30.60\,N/mm); eight check iterations turn it into the GBT mode (MAC 0.999, 30.69\,N/mm).
 
-\begin{figure}[t]
-\centering
-\includegraphics[width=\textwidth]{fig_curves.pdf}
-\caption{$\Ncr$ against the aspect ratio $\beta$ at $b_s=150$, 205 and 124.25\,mm, cross-ply, symmetry side: full GBT and the new PINN on a regular grid, Abaqus and the Paper~1 PINN at the points of Paper~1 (its Table~2).}
-\label{fig:curves}
-\end{figure}
-
-\begin{figure}[t]
+\begin{figure}[tbp]
 \centering
 \includegraphics[width=\textwidth]{fig_modes.pdf}
 \caption{Critical mode of the cross-ply cell, symmetry side, $b_s=150$\,mm, $\beta=1.69$ (a point of Paper~1, Abaqus 30.84\,N/mm): full GBT, the network's mode (its lowest Rayleigh--Ritz vector) and the mode after the check. (a) Deformed cross-section where the displacement is largest; (b) out-of-plane displacement of the skin over the cell. MAC: modal assurance criterion with the GBT mode, from the in-plane displacements of all nodes along the length.}
 \label{fig:modes}
 \end{figure}
 
-\subsection{The residual-based check and its error estimate}
-With the network's role clear, the effort went into the check. Profiling showed where its time goes: most of it is the pre-buckling state of the new design (2.4--9.7\,s), not the iteration. Solving the pre-buckling state in the shared basis was slower, not faster. A four times coarser pre-buckling mesh cut the check to 36--53\pc{} of a full GBT solution, but for industrial lay-ups the load dropped by up to 0.11\pc{} below full GBT, so it was no longer an upper bound; I went back to the exact pre-buckling state, which was never below full GBT. Cheaper parts (coarser meshes, single precision) saved at most about 0.3\,s. A guaranteed lower bound, the Kato--Temple inequality \cite{kato,temple}, which uses the residual and an estimate of the next eigenvalue, was still 14\pc{} wide after five steps, because the lowest eigenvalues are close, and it cost more than the check itself; I did not pursue it.
+\subsection{The check and its error estimate}
+Most of the time of a check is spent on the pre-buckling state of the new design (2.4--9.7\,s), not on the iteration. A four times coarser pre-buckling mesh cut the check to 36--53\pc{} of a full GBT solution, but for industrial lay-ups the load then dropped by up to 0.11\pc{} below full GBT, so it was no longer an upper bound; I went back to the exact pre-buckling state. Other savings (coarser meshes, single precision) were at most about 0.3\,s. I also tried a lower estimate based on the Kato--Temple inequality \cite{kato,temple}. It is not a guarantee, because it needs the second eigenvalue, which is only estimated, and on six designs it was still 14\pc{} wide after five iterations (2.9\pc{} after twelve) while costing 5--30\,s per design, more than the check itself. The tool therefore gives a one-sided result: an upper bound with an error estimate.
 
-For the error estimate I compared three candidates built from the residual. The squared residual was close to the true error but not safe (too small in 10\pc{} of the cases after five steps); the squared residual divided by the gap to the next eigenvalue was safe but 5--90 times too large. The plain relative residual $\eta$ worked (Figure~\ref{fig:check}b): over 760 checks and five iteration counts it was never below the true error (3800 of 3800 cases), it is conservative by a factor of 3--11 in the median, and its rank correlation with the true error reaches 0.88, equally with and without labels. The standard deviation of a GP, in comparison, correlated with its own error only weakly (0.06--0.47), and for the cross-ply network with symmetry sides its $\pm2\sigma$ band covered only 60--62\pc{} of the designs with 10--20 labels, instead of about 95\pc. The limit of $\eta$ is that it measures the iteration error inside the reduced space, not the fixed error of that space against full GBT (at most 0.49\pc, 0.06\pc{} on average, over 1064 designs).
+For the error estimate I compared three candidates built from the residual. The squared residual was close to the true error but not safe (too small in 10\pc{} of the cases after five steps); the squared residual divided by the gap to the next eigenvalue was safe but 5--90 times too large. The plain relative residual $\eta$ worked (Figure~\ref{fig:check}b): over 760 checks and five iteration counts it was never below the true error (3800 of 3800 cases), it is conservative by a factor of 3--11 in the median, and its rank correlation with the true error reaches 0.88, equally with and without labels. For comparison, the standard deviation $\sigma$ of a GP is often used as an error indicator. Its rank correlation with the GP's own error was weak (0.06--0.47), and for the cross-ply network with symmetry sides its $\pm2\sigma$ band covered only 60--62\pc{} of the designs with 10--20 labels instead of about 95\pc; with 40 and 120 labels it covered 97.5\pc. The limit of $\eta$ is that it measures the iteration error inside the reduced space, not the fixed error of that space against full GBT (at most 0.49\pc, 0.06\pc{} on average). It is an observed bound, not a proven one.
 
-\begin{figure}[t]
+\begin{figure}[tbp]
 \centering
 \includegraphics[width=\textwidth]{fig_check.pdf}
-\caption{(a) Median error against the iteration of the check for different starting vectors, 320 unseen designs. (b) Error estimate against the true error after five iterations, 640 checks; the shaded region, where the estimate would be too small, is empty.}
+\caption{(a) Median error against the iteration of the check for different starting vectors, 320 unseen designs. (b) Error estimate $\eta$ against the true error after five iterations, 640 checks; the shaded region, where the estimate would be too small, is empty.}
 \label{fig:check}
 \end{figure}
 
 Figure~\ref{fig:iters} shows how many iterations the check needs until $\eta\le5\pc$. From a random start it needs 9.7 on average (at most 18), from the network with labels 7.0 (at most 15), and from the copied modes of the nearest of 120 labelled designs 5.6 (at most 13). No design needed the full GBT fallback.
 
-\begin{figure}[t]
+\begin{figure}[tbp]
 \centering
 \includegraphics[width=0.66\textwidth]{fig_iters.pdf}
 \caption{Iterations of the check until $\eta\le5\pc$ for four starting vectors, 320 unseen designs of the eight networks.}
@@ -282,9 +332,9 @@ Figure~\ref{fig:iters} shows how many iterations the check needs until $\eta\le5
 \end{figure}
 
 \subsection{Cost of a 5\,\% target}
-Following the count of Abaqus calls in Paper~1, I asked what it costs to give every one of the 320 unseen designs an answer within 5\pc{} of full GBT (Table~\ref{tab:cost}). The check stops when $\eta\le5\pc$; a design that never gets there would receive a full GBT solution, which was never needed. The check is a solver of the reduced eigenproblem: it needs only the matrices $\mathbf K$ and $\mathbf G$ of the design, not any GBT solution. Labels enter only through the starting vectors (copied modes of labelled designs, or a network trained with labels) and through the GP. Even from a random start, with no network, no training and no GBT solution (row ``Check, random start'' in Table~\ref{tab:cost}), the check met the target on every design, in 7.9\,s per design instead of 10.7\,s for full GBT. A GP needed 80 labels per lay-up (40 were not enough) and gives neither a guarantee nor the mode shapes. The network start saves about two iterations, or about 0.5\,s per design, against a random start. Its training takes about two hours per network, so against full GBT it pays off after 1900--4400 designs, and against the random start, which needs no training, only after about 9000--25{,}000 designs; most of the time of a check (about 4.5\,s) goes into building the matrices of the design.
+Following the count of Abaqus calls in Paper~1, I asked what it costs to give every one of the 320 unseen designs an answer within 5\pc{} of full GBT (Table~\ref{tab:cost}). The check is a solver of the reduced eigenproblem: it needs only $\mathbf K$ and $\mathbf G$ of the design, not any GBT solution. Labels enter only through the starting vectors (copied modes of labelled designs, or a network trained with labels) and through the GP. Even from a random start, with no network, no training and no GBT solution (row ``Check, random start''), the check met the target on every design, in 7.9\,s per design instead of 10.7\,s for full GBT. A GP needed 80 labels per lay-up (40 were not enough) and gives neither a guarantee nor the mode shapes. The network start saves about two iterations, or about 0.5\,s per design, against a random start. Training a network takes about two to three hours including its labels, so against full GBT it pays off after 1900--4400 designs, and against the random start, which needs no training, only after about 9000--25{,}000 designs.
 
-\begin{table}[h]
+\begin{table}[tbp]
 \centering\small
 \caption{Cost of a 5\pc{} target on 320 unseen designs (totals over the eight networks; offline time includes labels, operators and, for the network, training).}
 \label{tab:cost}
@@ -306,15 +356,47 @@ Check, network (120 labels) & 960 & 19.1\,h & 7.3\,s & 0.36 / 1.83\pc & yes \\
 \end{tabular}
 \end{table}
 
-\section{Scope and limitations}
-The periodic condition keeps the cell width constant, as in the validated GBT code and the Abaqus models of both papers. Because the skin cannot widen sideways under compression (the Poisson effect), a transverse compression of about $A_{12}/A_{11}$ times the axial stress builds up before buckling and lowers $\Ncr$. This is small for the cross-ply cell, whose plies hardly widen, and large for the $\pm45^\circ$ plies: without the constraint $\Ncr$ would be higher by 2.8--4.0\pc{} for the cross-ply cell and by 21--160\pc{} for the other lay-ups ($\beta=1.5$). The results are therefore conservative, and this will be stated in the method section of Paper~2. The check takes about 70\pc{} of a full GBT solution (68--74\pc{} for the eight networks, Table~\ref{tab:cost}), mostly for building the matrices; it is a guarantee, not a speed-up. The error estimate covers only the iteration error. The study is restricted to simply supported ends, $\beta\ge0.75$, four lay-ups and the network for the industrial lay-ups; no lay-up outside the training of the networks was tested.
+\section{Discussion}
+
+\subsection{What the network adds}
+The results give a clear but modest picture. The network's instant answer is fast ($<1$\,ms) and, with 120 labels, accurate to about 1\pc{} on average; this matters when many designs must be compared, for example in a design study or an optimisation, where a full GBT solution for every candidate would take hours. As a starting point for the check, however, the network saves only about 0.5\,s per design, and a GP is equally good at predicting the number once enough labels are available. The work that makes the result trustworthy is done by the GBT check.
+
+\subsection{Relation to other work}
+I searched for earlier combinations of GBT and machine learning. Existing work uses GBT, or the GBT-based classification into local, distortional and global modes, as a background for regression models trained on other solvers: Mojtabaei et al.\ \cite{mojtabaei} trained neural networks on finite strip results to predict buckling loads and modal participations of cold-formed steel channels. Shin and Kim \cite{shinkim} extracted cross-section deformation modes of thin-walled beams from shell results by principal component analysis, which is close to our shared cross-section basis, and Petrolo et al.\ \cite{petrolo} used neural networks to judge which variables a higher-order beam model needs. For stiffened panels, GP surrogates trained on finite element results are used inside aircraft structural optimisation \cite{engelstad}. I found no work that uses GBT as the physics in the loss of a network, builds a shared GBT space over many designs for learning, or checks a network's answer with a GBT eigen-iteration and a residual estimate. The search used web search engines and publisher pages, not Scopus or Web of Science, so it is not exhaustive.
+
+\subsection{Scope compared with Paper 1}
+Table~\ref{tab:scope} compares the scope of the two papers. Paper~2 is wider in lay-ups and side conditions and replaces both the plate model and Abaqus, but it covers a slightly smaller range of $\beta$ (the sweep of Paper~1 went down to $\beta=0.58$) and, unlike Paper~1, contains no post-buckling analysis.
+
+\begin{table}[tbp]
+\centering\small
+\caption{Scope of Paper 1 and Paper 2.}
+\label{tab:scope}
+\begin{tabularx}{\textwidth}{@{}lXX@{}}
+\toprule
+ & Paper 1 & Paper 2 \\
+\midrule
+Physics & 1D energy model of skin and foot strips, RBS approximation & shear-deformable periodic GBT \\
+Reference & Abaqus & full GBT (0.54\pc{} from Abaqus at the points of Paper~1) \\
+Lay-ups & one cross-ply & four lay-ups, one network each; one network for $24\times12$ industrial lay-ups \\
+Side conditions & symmetry line & symmetry line and periodic cell \\
+Ends & simply supported & simply supported \\
+$b_s$ / $\beta$ & 124.25--285.5\,mm / 0.58--3.5 & 124.25--285.5\,mm / 0.75--3.5 \\
+Check & window $-15\pc/{+3}\pc$, ensemble, Abaqus & GBT iteration: upper bound and $\eta$ \\
+Fast answer & MLP surrogate, one lay-up & instant answer of each network ($<1$\,ms) \\
+Post-buckling & Abaqus Riks analysis seeded with the PINN mode & not included \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\subsection{Limitations}
+The periodic condition keeps the cell width constant, as in the validated GBT code and the Abaqus models of both papers. Because the skin cannot widen sideways under compression (the Poisson effect), a transverse compression of about $A_{12}/A_{11}$ times the axial stress builds up before buckling and lowers $\Ncr$. This is small for the cross-ply cell, whose plies hardly widen, and large for the $\pm45^\circ$ plies: without the constraint $\Ncr$ would be higher by 2.8--4.0\pc{} for the cross-ply cell and by 21--160\pc{} for the other lay-ups ($\beta=1.5$). The results are therefore conservative, and this will be stated in the method section of Paper~2. The check takes about 70\pc{} of a full GBT solution (68--74\pc{} for the eight networks, Table~\ref{tab:cost}), mostly for building the matrices; it is a guarantee, not a speed-up. The error estimate covers only the iteration error and has been observed, not proven, to be safe. The study is restricted to simply supported ends, $\beta\ge0.75$, four lay-ups and the network for the industrial lay-ups; no lay-up outside the training of the networks was tested.
 
 \section{Conclusions and next steps}
 \begin{enumerate}[leftmargin=*]
 \item GBT as the physics removes the RBS error of Paper~1 (0.54\pc{} against 2.53\pc{} at its Abaqus points) and makes Abaqus unnecessary; at the same points the new PINN with the check is 0.38\pc{} off.
 \item A shared reduced space gives every design the same coordinates, with a critical load at most 0.49\pc{} (0.06\pc{} on average) from full GBT over 1064 designs; this is what makes a network over many designs possible.
 \item A PINN trains on the GBT energy only once the conditioning is fixed. Without labels it learns the mode shapes but not an unbiased number; 120 labels make the instant number accurate to 0.24--1.18\pc{} on average and 4.92\pc{} at most. One network for arbitrary lay-ups stalls near 5\pc, as do plain data models; one small network per lay-up and side condition solves this.
-\item The residual-based check replaces the $-15\pc/{+3}\pc$ window: it is an upper bound in the reduced space, independent of the order of the designs, and its error estimate, which needs no GBT solution, was never below the true error. It meets a 5\pc{} target on all 320 unseen designs even from a random start.
+\item The residual-based check replaces the $-15\pc/{+3}\pc$ window: it is an upper bound in the reduced space, independent of the order of the designs, and its error estimate, which needs no reference solution, was never below the true error. It meets a 5\pc{} target on all 320 unseen designs even from a random start.
 \item Compared honestly with simple alternatives, the network's start saves only a few iterations, and with few labels a GP predicts the number better. The main contribution is therefore the GBT engine with the residual-based check; the network adds the instant answer and the mode shapes.
 \end{enumerate}
 The next steps are to choose the journal and to write the paper from this report.
@@ -323,6 +405,8 @@ The next steps are to choose the journal and to write the paper from this report
 \setlength{\itemsep}{1pt}
 \bibitem{p1} A.\,M. Elsayed, N. Kharghani, C. El Yaakoubi-Mesbah, C. Mittelstedt, A hybrid physics-informed neural network framework for local buckling prediction of stiffened composite panels with epistemic uncertainty quantification, \emph{Composite Structures} 399 (2026) 120959. \url{https://doi.org/10.1016/j.compstruct.2026.120959}
 \bibitem{gbt} A.\,M. Elsayed, N. Kharghani, C. Mittelstedt, Periodic boundary conditions in generalized beam theory for the buckling analysis of omega-stringer-stiffened composite panels, manuscript submitted (2026).
+\bibitem{raissi} M. Raissi, P. Perdikaris, G.\,E. Karniadakis, Physics-informed neural networks: a deep learning framework for solving forward and inverse problems involving nonlinear partial differential equations, \emph{Journal of Computational Physics} 378 (2019) 686--707. \url{https://doi.org/10.1016/j.jcp.2018.10.045}
+\bibitem{parlett} B.\,N. Parlett, \emph{The Symmetric Eigenvalue Problem}, SIAM, Philadelphia, 1998. \url{https://doi.org/10.1137/1.9781611971163}
 \bibitem{sc} N. Silvestre, D. Camotim, First-order generalised beam theory for arbitrary orthotropic materials, \emph{Thin-Walled Structures} 40 (2002) 755--789. \url{https://doi.org/10.1016/S0263-8231(02)00025-3}
 \bibitem{sc2} N. Silvestre, D. Camotim, Second-order generalised beam theory for arbitrary orthotropic materials, \emph{Thin-Walled Structures} 40 (2002) 791--820. \url{https://doi.org/10.1016/S0263-8231(02)00026-5}
 \bibitem{scshear} N. Silvestre, D. Camotim, Shear deformable generalized beam theory for the analysis of thin-walled composite members, \emph{Journal of Engineering Mechanics} 139 (2013) 1010--1024. \url{https://doi.org/10.1061/(ASCE)EM.1943-7889.0000506}
@@ -330,28 +414,30 @@ The next steps are to choose the journal and to write the paper from this report
 \bibitem{kh26} N. Kharghani, C. Mittelstedt, Efficient buckling analysis of thin-walled composite beams with symmetric and unsymmetric layups using a GBT--Ritz approach, \emph{Journal of Composites Science} 10 (2026) 307. \url{https://doi.org/10.3390/jcs10060307}
 \bibitem{schardt89} R. Schardt, \emph{Verallgemeinerte Technische Biegetheorie: Lineare Probleme}, Springer, Berlin, Heidelberg, 1989.
 \bibitem{schardt94} R. Schardt, Generalized beam theory---an adequate method for coupled stability problems, \emph{Thin-Walled Structures} 19 (1994) 161--180. \url{https://doi.org/10.1016/0263-8231(94)90027-2}
-\bibitem{raissi} M. Raissi, P. Perdikaris, G.\,E. Karniadakis, Physics-informed neural networks: a deep learning framework for solving forward and inverse problems involving nonlinear partial differential equations, \emph{Journal of Computational Physics} 378 (2019) 686--707. \url{https://doi.org/10.1016/j.jcp.2018.10.045}
 \bibitem{pod} Y.\,C. Liang, H.\,P. Lee, S.\,P. Lim, W.\,Z. Lin, K.\,H. Lee, C.\,G. Wu, Proper orthogonal decomposition and its applications---Part I: Theory, \emph{Journal of Sound and Vibration} 252 (2002) 527--544. \url{https://doi.org/10.1006/jsvi.2001.4041}
-\bibitem{lobpcg} A.\,V. Knyazev, Toward the optimal preconditioned eigensolver: locally optimal block preconditioned conjugate gradient method, \emph{SIAM Journal on Scientific Computing} 23 (2001) 517--541. \url{https://doi.org/10.1137/S1064827500366124}
-\bibitem{parlett} B.\,N. Parlett, \emph{The Symmetric Eigenvalue Problem}, SIAM, Philadelphia, 1998. \url{https://doi.org/10.1137/1.9781611971163}
+\bibitem{shinkim} D. Shin, Y.\,Y. Kim, Data-driven approach for a one-dimensional thin-walled beam analysis, \emph{Computers \& Structures} 231 (2020) 106207. \url{https://doi.org/10.1016/j.compstruc.2020.106207}
 \bibitem{deboor} C. de Boor, \emph{A Practical Guide to Splines}, Springer, New York, 1978.
+\bibitem{p2inn} W. Cho, M. Jo, H. Lim, K. Lee, D. Lee, S. Hong, N. Park, Parameterized physics-informed neural networks for parameterized PDEs, in: \emph{Proceedings of the 41st International Conference on Machine Learning}, PMLR 235 (2024) 8510--8533.
+\bibitem{leecarlberg} K. Lee, K.\,T. Carlberg, Model reduction of dynamical systems on nonlinear manifolds using deep convolutional autoencoders, \emph{Journal of Computational Physics} 404 (2020) 108973. \url{https://doi.org/10.1016/j.jcp.2019.108973}
+\bibitem{engd} J. Müller, M. Zeinhofer, Achieving high accuracy with PINNs via energy natural gradient descent, in: \emph{Proceedings of the 40th International Conference on Machine Learning}, PMLR 202 (2023) 25471--25485.
 \bibitem{deepritz} W. E, B. Yu, The deep Ritz method: a deep learning-based numerical algorithm for solving variational problems, \emph{Communications in Mathematics and Statistics} 6 (2018) 1--12. \url{https://doi.org/10.1007/s40304-018-0127-z}
 \bibitem{spin} D. Pfau, S. Petersen, A. Agarwal, D.\,G.\,T. Barrett, K.\,L. Stachenfeld, Spectral inference networks: unifying deep and spectral learning, in: \emph{International Conference on Learning Representations (ICLR)}, 2019.
+\bibitem{swa} P. Izmailov, D. Podoprikhin, T. Garipov, D. Vetrov, A.\,G. Wilson, Averaging weights leads to wider optima and better generalization, in: \emph{Proceedings of the 34th Conference on Uncertainty in Artificial Intelligence (UAI)}, 2018.
+\bibitem{lobpcg} A.\,V. Knyazev, Toward the optimal preconditioned eigensolver: locally optimal block preconditioned conjugate gradient method, \emph{SIAM Journal on Scientific Computing} 23 (2001) 517--541. \url{https://doi.org/10.1137/S1064827500366124}
 \bibitem{adam} D.\,P. Kingma, J. Ba, Adam: a method for stochastic optimization, in: \emph{International Conference on Learning Representations (ICLR)}, 2015.
 \bibitem{lbfgs} D.\,C. Liu, J. Nocedal, On the limited memory BFGS method for large scale optimization, \emph{Mathematical Programming} 45 (1989) 503--528. \url{https://doi.org/10.1007/BF01589116}
 \bibitem{deepens} B. Lakshminarayanan, A. Pritzel, C. Blundell, Simple and scalable predictive uncertainty estimation using deep ensembles, in: \emph{Advances in Neural Information Processing Systems} 30, 2017.
 \bibitem{conformal} J. Lei, M. G'Sell, A. Rinaldo, R.\,J. Tibshirani, L. Wasserman, Distribution-free predictive inference for regression, \emph{Journal of the American Statistical Association} 113 (2018) 1094--1111. \url{https://doi.org/10.1080/01621459.2017.1307116}
 \bibitem{gp} C.\,E. Rasmussen, C.\,K.\,I. Williams, \emph{Gaussian Processes for Machine Learning}, MIT Press, Cambridge, MA, 2006.
 \bibitem{prnn} W. Chen, Q. Wang, J.\,S. Hesthaven, C. Zhang, Physics-informed machine learning for reduced-order modeling of nonlinear problems, \emph{Journal of Computational Physics} 446 (2021) 110666. \url{https://doi.org/10.1016/j.jcp.2021.110666}
-\bibitem{p2inn} W. Cho, M. Jo, H. Lim, K. Lee, D. Lee, S. Hong, N. Park, Parameterized physics-informed neural networks for parameterized PDEs, in: \emph{Proceedings of the 41st International Conference on Machine Learning}, PMLR 235 (2024) 8510--8533.
-\bibitem{leecarlberg} K. Lee, K.\,T. Carlberg, Model reduction of dynamical systems on nonlinear manifolds using deep convolutional autoencoders, \emph{Journal of Computational Physics} 404 (2020) 108973. \url{https://doi.org/10.1016/j.jcp.2019.108973}
-\bibitem{engd} J. Müller, M. Zeinhofer, Achieving high accuracy with PINNs via energy natural gradient descent, in: \emph{Proceedings of the 40th International Conference on Machine Learning}, PMLR 202 (2023) 25471--25485.
-\bibitem{swa} P. Izmailov, D. Podoprikhin, T. Garipov, D. Vetrov, A.\,G. Wilson, Averaging weights leads to wider optima and better generalization, in: \emph{Proceedings of the 34th Conference on Uncertainty in Artificial Intelligence (UAI)}, 2018.
 \bibitem{gboost} J.\,H. Friedman, Greedy function approximation: a gradient boosting machine, \emph{Annals of Statistics} 29 (2001) 1189--1232. \url{https://doi.org/10.1214/aos/1013203451}
 \bibitem{sklearn} F. Pedregosa et al., Scikit-learn: machine learning in Python, \emph{Journal of Machine Learning Research} 12 (2011) 2825--2830.
 \bibitem{mac} R.\,J. Allemang, The modal assurance criterion---twenty years of use and abuse, \emph{Sound and Vibration} 37(8) (2003) 14--23.
 \bibitem{kato} T. Kato, On the upper and lower bounds of eigenvalues, \emph{Journal of the Physical Society of Japan} 4 (1949) 334--339. \url{https://doi.org/10.1143/JPSJ.4.334}
 \bibitem{temple} G. Temple, The theory of Rayleigh's principle as applied to continuous systems, \emph{Proceedings of the Royal Society of London A} 119 (1928) 276--293. \url{https://doi.org/10.1098/rspa.1928.0098}
+\bibitem{mojtabaei} S.\,M. Mojtabaei, J. Becque, I. Hajirasouliha et al., Predicting the buckling behaviour of thin-walled structural elements using machine learning methods, \emph{Thin-Walled Structures} 184 (2023) 110518. \url{https://doi.org/10.1016/j.tws.2022.110518}
+\bibitem{petrolo} M. Petrolo, E. Carrera et al., Mapping beam cross-section features to higher-order generalized variables using machine learning, \emph{Thin-Walled Structures} 218 (2026) 114108. \url{https://doi.org/10.1016/j.tws.2025.114108}
+\bibitem{engelstad} S.\,P. Engelstad, B.\,J. Burke, G.\,J. Kennedy, Machine learning to improve buckling predictions for structural optimization of stiffened structures, \emph{AIAA Journal} (2025). \url{https://doi.org/10.2514/1.J065925}
 \end{thebibliography}
 
 \end{document}

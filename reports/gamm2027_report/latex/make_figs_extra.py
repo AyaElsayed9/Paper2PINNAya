@@ -52,35 +52,41 @@ def lab(ax, s, x=-0.02, y=1.03):
 
 # ---------------------------------------------------------------- (a) training history
 pat = re.compile(r"\[(\d+)\] (train|val net|val ema): Ritz N \(upper bound\) vs full GBT: mean ([\d.]+) %.*?head N: mean ([\d.]+) %")
-fig, (a, b) = plt.subplots(1, 2, figsize=(FULL, 58 * MM), gridspec_kw=dict(wspace=0.3))
+pl = re.compile(r"^outer\s+(\d+):.*fit to the physics step: ([\d.]+) -> ([\d.]+)")
+fig, (l, a, b) = plt.subplots(1, 3, figsize=(FULL, 54 * MM), gridspec_kw=dict(wspace=0.42))
 for m, ls, name in (("physics_L0", ":", "physics only"), ("hybrid_L120", "-", "hybrid, 120 labels")):
     f = R / f"runs/experts/symmetry_crossply_SS_v2_{m}"
-    rows = {}
+    rows, loss = {}, {}
     for line in open(f"{f}.log"):
         g = pat.search(line)
         if g:
             rows.setdefault(g.group(2), {})[int(g.group(1))] = (float(g.group(3)), float(g.group(4)))
+        g = pl.search(line)
+        if g:
+            loss[int(g.group(1))] = float(g.group(3))            # last entry per step wins (restarts)
+    it = sorted(loss)
+    l.plot(it, [loss[i] for i in it], ls=ls, color=INK, lw=1.0, label=name)
     ch = json.load(open(f"{f}.json"))["chosen"]
     for key, c, w in (("train", MUTED, 0.8), ("val net", NET, 1.1)):
         it = sorted(rows[key]); hv = [rows[key][i][1] for i in it]; rv = [rows[key][i][0] for i in it]
         nm = f"{name}, {'training' if key == 'train' else 'validation'}"
-        a.plot(it, hv, ls=ls, color=c, lw=w, marker="o" if key != "train" else None, ms=2.4, label=nm)
-        b.plot(it, rv, ls=ls, color=c, lw=w, marker="o" if key != "train" else None, ms=2.4, label=nm)
+        a.plot(it, hv, ls=ls, color=c, lw=w, marker="o" if key != "train" else None, ms=2.2, label=nm)
+        b.plot(it, rv, ls=ls, color=c, lw=w, marker="o" if key != "train" else None, ms=2.2, label=nm)
     hi = int(ch["it"]); mi = int(ch["modes_it"])
-    a.plot(hi, 100 * ch["val_head"], "*", color=INK, ms=7, zorder=5)
-    b.plot(mi, 100 * ch["val_ritz"], "*", color=INK, ms=7, zorder=5)
+    a.plot(hi, 100 * ch["val_head"], "o", mfc="none", mec=INK, mew=0.9, ms=7, zorder=5)
+    b.plot(mi, 100 * ch["val_ritz"], "o", mfc="none", mec=INK, mew=0.9, ms=7, zorder=5)
+l.set_yscale("log"); l.set_ylabel("training loss after the fit"); l.yaxis.set_minor_formatter(mt.NullFormatter())
+l.yaxis.set_major_formatter(mt.ScalarFormatter()); l.set_yticks([0.2, 0.5, 1, 2, 5]); l.set_ylim(0.15, 9); l.legend(loc="upper right", fontsize=6.2)
+for ax in (l, a, b):
+    grid(ax); ax.set_xlabel("outer step"); ax.set_xlim(0, 31)
 for ax in (a, b):
-    ax.set_yscale("log"); ax.yaxis.set_major_formatter(pct); grid(ax); ax.set_xlabel("outer step (one GBT step per design, then a fit)")
-    ax.set_xlim(0, 31)
-a.set_ylabel("instant $N_{\\mathrm{cr}}$, mean error"); b.set_ylabel("Rayleigh quotient of the modes, mean error")
-a.set_ylim(0.8, 60); b.set_ylim(15, 300)
-a.plot([], [], "*", color=INK, ms=7, label="weights kept (chosen on validation)")
+    ax.set_yscale("log"); ax.yaxis.set_major_formatter(pct); ax.yaxis.set_minor_formatter(mt.NullFormatter())
+a.set_ylabel(r"instant $N_{\mathrm{cr}}$, mean error"); b.set_ylabel("Rayleigh quotient of modes, mean error")
+a.set_ylim(0.8, 60); b.set_ylim(15, 300); a.set_yticks([1, 2, 5, 10, 20, 50]); b.set_yticks([20, 50, 100, 200])
+a.plot([], [], "o", mfc="none", mec=INK, mew=0.9, ms=7, label="weights kept (chosen on validation)")
 h_, l_ = a.get_legend_handles_labels()
-fig.legend(h_, l_, loc="lower center", bbox_to_anchor=(0.5, -0.2), ncol=3, fontsize=6.4)
-for ax in (a, b):
-    ax.yaxis.set_minor_formatter(mt.NullFormatter())
-b.set_yticks([20, 50, 100, 200]); a.set_yticks([1, 2, 5, 10, 20, 50])
-lab(a, "(a)"); lab(b, "(b)")
+fig.legend(h_, l_, loc="lower center", bbox_to_anchor=(0.55, -0.24), ncol=3, fontsize=6.3)
+lab(l, "(a)"); lab(a, "(b)"); lab(b, "(c)")
 save(fig, "fig_training")
 
 
@@ -257,3 +263,22 @@ if fm.exists():
     axs[1, 0].text(-0.02, 1.04, "(b)", transform=axs[1, 0].transAxes, fontsize=8, ha="right")
     save(fig, "fig_modes")
     print("modes: section at z =", round(float(z[iz]), 1), "of L =", float(M["L"]))
+
+
+# ---------------------------------------------------------------- design space and data split
+tr = list(csv.DictReader(open(R / "results/expert_tables/symmetry_crossply_SS_v2_train.csv")))
+te = list(csv.DictReader(open(R / "results/expert_tables/symmetry_crossply_SS_v2_test.csv")))
+fig, ax = plt.subplots(figsize=(0.62 * FULL, 58 * MM))
+for role, mk, c, mf, nm in (("train", "o", GBT, GBT, "training (120, with labels)"), ("validation", "s", NET, "none", "validation (32)")):
+    pts = np.array([[float(r["bs"]), float(r["beta"])] for r in tr if r["role"] == role])
+    ax.plot(pts[:, 0], pts[:, 1], mk, ms=3.2, mew=0.8, color=c, mfc=mf, label=nm, ls="")
+pts = np.array([[float(r["bs"]), float(r["beta"])] for r in te])
+ax.plot(pts[:, 0], pts[:, 1], "^", ms=3.6, color=CHK, mew=0, ls="", label="unseen test (40)")
+pp = np.array([[q["bs"], q["beta"]] for q in P1])
+ax.plot(pp[:, 0], pp[:, 1], "x", ms=4.5, mew=1.0, color=INK, ls="", label="Abaqus points of Paper 1 (22)")
+ax.axhline(0.75, color=MUTED, lw=0.6, ls=(0, (3, 2)))
+ax.set_xlabel(r"stringer pitch $b_s$ [mm]"); ax.set_ylabel(r"aspect ratio $\beta = a/b_s$"); grid(ax)
+ax.set_xlim(115, 295); ax.set_ylim(0.55, 3.75)
+ax.legend(loc="upper left", bbox_to_anchor=(1.01, 1.0), fontsize=6.3)
+save(fig, "fig_designs")
+print("design figure: train", sum(r["role"] == "train" for r in tr), "val", sum(r["role"] == "validation" for r in tr), "test", len(te))
