@@ -64,3 +64,10 @@
 9. Sec. 3.11, "a Kato-Temple lower bound was still 14 % wide": the name alone is not clear. Add half a sentence:
    "a guaranteed lower bound from the residual and an estimate of the next eigenvalue (Kato-Temple inequality),
    which becomes wide when the lowest eigenvalues are close", or cite it; otherwise drop the name.
+10. Sec. 3.12 (cost of a 5 % target), "The check meets the target on every design without any labels": a reader
+    who just read about hybrid training (labels) gets confused. Say plainly that the check is a solver of the
+    reduced eigenproblem and needs only the matrices of the design, not any full GBT answer; labels only shape the
+    starting guess. Name the row: "with a random start (row 'Check, random start': 0 GBT solves, 0 training)".
+    Also say that labels (hybrid) are used only by the GP and by the network rows, and that the network start
+    saves only about 0.5 s per design. Rename "Check, network, 0 labels" to "Check, network trained on physics
+    only" so it is not mixed with the random start.
