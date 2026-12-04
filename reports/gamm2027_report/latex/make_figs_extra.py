@@ -33,7 +33,7 @@ plt.rcParams.update({
     "xtick.top": True, "ytick.right": True, "lines.linewidth": 1.0, "lines.markersize": 4,
     "legend.frameon": False, "legend.handlelength": 1.8, "pdf.fonttype": 42})
 INK = "#1b2733"; MUTED = "#8a94a0"; GRID = "#e3e7ec"
-NET = "#eb6834"; CHK = "#1baf7a"; GBT = "#2a78d6"; GP = "#8a94a0"; ABQ = "#1b2733"; P1C = "#9b59b6"
+NET = "#9c3d7a"; CHK = "#1baf7a"; GBT = "#2a78d6"; GP = "#8a94a0"; ABQ = "#1b2733"; P1C = "#6b6b6b"
 pct = mt.FuncFormatter(lambda v, _: f"{v:g}" + r"\,\%")
 TAGS = [f"{s}_{l}_SS_v2" for s in ("symmetry", "periodic") for l in ("crossply", "quasiiso", "zerorich", "pm45")]
 
@@ -154,7 +154,7 @@ save(fig, "fig_parity")
 
 # ---------------------------------------------------------------- (e) error map
 from matplotlib.colors import LinearSegmentedColormap
-cm = LinearSegmentedColormap.from_list("w", plt.get_cmap("YlOrRd")(np.linspace(0.1, 1.0, 256)))
+cm = LinearSegmentedColormap.from_list("w", plt.get_cmap("BuPu")(np.linspace(0.2, 1.0, 256)))
 geo = {}
 for i, k in enumerate(keys):
     geo.setdefault((round(E[k]["bs"], 3), round(E[k]["beta"], 4)), []).append(i)

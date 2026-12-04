@@ -2701,3 +2701,4 @@ important ML figures.
   check 30.689 after 8 it., full GBT 30.601 (same as the report); matrices 3.4 s without full GBT.
 * Design loop plan: docs/DESIGN_LOOP_PLAN.md (screen with the network, certify finalists with the check, brute
   force full GBT as reference). Not run yet.
+- 2026-12-04 pm: flowchart redrawn in the style of Paper 1 Fig. 3 (drawn network, equations in boxes, decision diamonds, training loop on top, online use below); orange removed from all report figures and the GUI (network colour now magenta #9c3d7a, Paper 1 PINN grey, error map BuPu).

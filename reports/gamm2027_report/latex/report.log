@@ -1,4 +1,4 @@
-This is pdfTeX, Version 3.141592653-2.6-1.40.25 (TeX Live 2023/Debian) (preloaded format=pdflatex 2026.11.19)  4 DEC 2026 12:13
+This is pdfTeX, Version 3.141592653-2.6-1.40.25 (TeX Live 2023/Debian) (preloaded format=pdflatex 2026.11.19)  4 DEC 2026 12:27
 entering extended mode
  restricted \write18 enabled.
  %&-line parsing enabled.
@@ -552,35 +552,54 @@ File: tikzlibraryfit.code.tex 2023-01-15 v3.1.10 (3.1.10)
 zlibrarycalc.code.tex
 File: tikzlibrarycalc.code.tex 2023-01-15 v3.1.10 (3.1.10)
 )
+(/usr/share/texlive/texmf-dist/tex/generic/pgf/frontendlayer/tikz/libraries/tik
+zlibrarydecorations.pathreplacing.code.tex
+(/usr/share/texlive/texmf-dist/tex/generic/pgf/frontendlayer/tikz/libraries/tik
+zlibrarydecorations.code.tex
+(/usr/share/texlive/texmf-dist/tex/generic/pgf/modules/pgfmoduledecorations.cod
+e.tex
+\pgfdecoratedcompleteddistance=\dimen292
+\pgfdecoratedremainingdistance=\dimen293
+\pgfdecoratedinputsegmentcompleteddistance=\dimen294
+\pgfdecoratedinputsegmentremainingdistance=\dimen295
+\pgf@decorate@distancetomove=\dimen296
+\pgf@decorate@repeatstate=\count307
+\pgfdecorationsegmentamplitude=\dimen297
+\pgfdecorationsegmentlength=\dimen298
+)
+\tikz@lib@dec@box=\box68
+)
+(/usr/share/texlive/texmf-dist/tex/generic/pgf/libraries/decorations/pgflibrary
+decorations.pathreplacing.code.tex))
 (/usr/share/texlive/texmf-dist/tex/latex/caption/caption.sty
 Package: caption 2023/08/05 v3.6o Customizing captions (AR)
 
 (/usr/share/texlive/texmf-dist/tex/latex/caption/caption3.sty
 Package: caption3 2023/07/31 v2.4d caption3 kernel (AR)
-\caption@tempdima=\dimen292
-\captionmargin=\dimen293
-\caption@leftmargin=\dimen294
-\caption@rightmargin=\dimen295
-\caption@width=\dimen296
-\caption@indent=\dimen297
-\caption@parindent=\dimen298
-\caption@hangindent=\dimen299
+\caption@tempdima=\dimen299
+\captionmargin=\dimen300
+\caption@leftmargin=\dimen301
+\caption@rightmargin=\dimen302
+\caption@width=\dimen303
+\caption@indent=\dimen304
+\caption@parindent=\dimen305
+\caption@hangindent=\dimen306
 Package caption Info: Standard document class detected.
 )
-\c@caption@flags=\count307
-\c@continuedfloat=\count308
+\c@caption@flags=\count308
+\c@continuedfloat=\count309
 )
 (/usr/share/texlive/texmf-dist/tex/latex/titlesec/titlesec.sty
 Package: titlesec 2023/10/27 v2.16 Sectioning titles
-\ttl@box=\box68
+\ttl@box=\box69
 \beforetitleunit=\skip57
 \aftertitleunit=\skip58
-\ttl@plus=\dimen300
-\ttl@minus=\dimen301
+\ttl@plus=\dimen307
+\ttl@minus=\dimen308
 \ttl@toksa=\toks41
-\titlewidth=\dimen302
-\titlewidthlast=\dimen303
-\titlewidthfirst=\dimen304
+\titlewidth=\dimen309
+\titlewidthlast=\dimen310
+\titlewidthfirst=\dimen311
 )
 (/usr/share/texlive/texmf-dist/tex/latex/fancyhdr/fancyhdr.sty
 Package: fancyhdr 2022/11/09 v4.1 Extensive control of page headers and footers
@@ -642,11 +661,11 @@ Package: gettitlestring 2019/12/15 v1.6 Cleanup title references (HO)
 (/usr/share/texlive/texmf-dist/tex/latex/kvoptions/kvoptions.sty
 Package: kvoptions 2022-06-15 v3.15 Key value format for package options (HO)
 ))
-\c@section@level=\count309
+\c@section@level=\count310
 )
-\@linkdim=\dimen305
-\Hy@linkcounter=\count310
-\Hy@pagecounter=\count311
+\@linkdim=\dimen312
+\Hy@linkcounter=\count311
+\Hy@pagecounter=\count312
 
 (/usr/share/texlive/texmf-dist/tex/latex/hyperref/pd1enc.def
 File: pd1enc.def 2024-01-20 v7.01h Hyperref: PDFDocEncoding definition (HO)
@@ -656,7 +675,7 @@ Now handling font encoding PD1 ...
 (/usr/share/texlive/texmf-dist/tex/generic/intcalc/intcalc.sty
 Package: intcalc 2019/12/15 v1.3 Expandable calculations with integers (HO)
 )
-\Hy@SavedSpaceFactor=\count312
+\Hy@SavedSpaceFactor=\count313
 
 (/usr/share/texlive/texmf-dist/tex/latex/hyperref/puenc.def
 File: puenc.def 2024-01-20 v7.01h Hyperref: PDF Unicode definition (HO)
@@ -670,14 +689,14 @@ Package hyperref Info: Plain pages OFF on input line 4194.
 Package hyperref Info: Backreferencing OFF on input line 4199.
 Package hyperref Info: Implicit mode ON; LaTeX internals redefined.
 Package hyperref Info: Bookmarks ON on input line 4446.
-\c@Hy@tempcnt=\count313
+\c@Hy@tempcnt=\count314
 
 (/usr/share/texlive/texmf-dist/tex/latex/url/url.sty
 \Urlmuskip=\muskip17
 Package: url 2013/09/16  ver 3.4  Verb mode for urls, etc.
 )
 LaTeX Info: Redefining \url on input line 4784.
-\XeTeXLinkMargin=\dimen306
+\XeTeXLinkMargin=\dimen313
 
 (/usr/share/texlive/texmf-dist/tex/generic/bitset/bitset.sty
 Package: bitset 2019/12/09 v1.3 Handle bit-vector datatype (HO)
@@ -686,9 +705,9 @@ Package: bitset 2019/12/09 v1.3 Handle bit-vector datatype (HO)
 Package: bigintcalc 2019/12/15 v1.5 Expandable calculations on big integers (HO
 )
 ))
-\Fld@menulength=\count314
-\Field@Width=\dimen307
-\Fld@charsize=\dimen308
+\Fld@menulength=\count315
+\Field@Width=\dimen314
+\Fld@charsize=\dimen315
 Package hyperref Info: Hyper figures OFF on input line 6063.
 Package hyperref Info: Link nesting OFF on input line 6068.
 Package hyperref Info: Hyper index ON on input line 6071.
@@ -701,9 +720,9 @@ Package hyperref Info: PDF/A mode OFF on input line 6093.
 Package: atbegshi-ltx 2021/01/10 v1.0c Emulation of the original atbegshi
 package with kernel methods
 )
-\Hy@abspage=\count315
-\c@Item=\count316
-\c@Hfootnote=\count317
+\Hy@abspage=\count316
+\c@Item=\count317
+\c@Hfootnote=\count318
 )
 Package hyperref Info: Driver (autodetected): hpdftex.
 
@@ -715,8 +734,8 @@ Package: atveryend-ltx 2020/08/19 v1.0a Emulation of the original atveryend pac
 kage
 with kernel methods
 )
-\Fld@listcount=\count318
-\c@bookmark@seq@number=\count319
+\Fld@listcount=\count319
+\c@bookmark@seq@number=\count320
 
 (/usr/share/texlive/texmf-dist/tex/latex/rerunfilecheck/rerunfilecheck.sty
 Package: rerunfilecheck 2022-07-10 v1.10 Rerun checks for auxiliary files (HO)
@@ -729,7 +748,7 @@ Package uniquecounter Info: New unique counter `rerunfilecheck' on input line 2
 )
 \Hy@SectionHShift=\skip68
 )
-LaTeX Font Info:    Trying to load font information for T1+ppl on input line 48
+LaTeX Font Info:    Trying to load font information for T1+ppl on input line 51
 .
 
 (/usr/share/texlive/texmf-dist/tex/latex/psnfss/t1ppl.fd
@@ -737,30 +756,30 @@ File: t1ppl.fd 2001/06/04 font definitions for T1/ppl.
 )
 (/usr/share/texlive/texmf-dist/tex/latex/l3backend/l3backend-pdftex.def
 File: l3backend-pdftex.def 2024-01-04 L3 backend support: PDF output (pdfTeX)
-\l__color_backend_stack_int=\count320
-\l__pdf_internal_box=\box69
+\l__color_backend_stack_int=\count321
+\l__pdf_internal_box=\box70
 )
 (./report.aux)
 \openout1 = `report.aux'.
 
-LaTeX Font Info:    Checking defaults for OML/cmm/m/it on input line 48.
-LaTeX Font Info:    ... okay on input line 48.
-LaTeX Font Info:    Checking defaults for OMS/cmsy/m/n on input line 48.
-LaTeX Font Info:    ... okay on input line 48.
-LaTeX Font Info:    Checking defaults for OT1/cmr/m/n on input line 48.
-LaTeX Font Info:    ... okay on input line 48.
-LaTeX Font Info:    Checking defaults for T1/cmr/m/n on input line 48.
-LaTeX Font Info:    ... okay on input line 48.
-LaTeX Font Info:    Checking defaults for TS1/cmr/m/n on input line 48.
-LaTeX Font Info:    ... okay on input line 48.
-LaTeX Font Info:    Checking defaults for OMX/cmex/m/n on input line 48.
-LaTeX Font Info:    ... okay on input line 48.
-LaTeX Font Info:    Checking defaults for U/cmr/m/n on input line 48.
-LaTeX Font Info:    ... okay on input line 48.
-LaTeX Font Info:    Checking defaults for PD1/pdf/m/n on input line 48.
-LaTeX Font Info:    ... okay on input line 48.
-LaTeX Font Info:    Checking defaults for PU/pdf/m/n on input line 48.
-LaTeX Font Info:    ... okay on input line 48.
+LaTeX Font Info:    Checking defaults for OML/cmm/m/it on input line 51.
+LaTeX Font Info:    ... okay on input line 51.
+LaTeX Font Info:    Checking defaults for OMS/cmsy/m/n on input line 51.
+LaTeX Font Info:    ... okay on input line 51.
+LaTeX Font Info:    Checking defaults for OT1/cmr/m/n on input line 51.
+LaTeX Font Info:    ... okay on input line 51.
+LaTeX Font Info:    Checking defaults for T1/cmr/m/n on input line 51.
+LaTeX Font Info:    ... okay on input line 51.
+LaTeX Font Info:    Checking defaults for TS1/cmr/m/n on input line 51.
+LaTeX Font Info:    ... okay on input line 51.
+LaTeX Font Info:    Checking defaults for OMX/cmex/m/n on input line 51.
+LaTeX Font Info:    ... okay on input line 51.
+LaTeX Font Info:    Checking defaults for U/cmr/m/n on input line 51.
+LaTeX Font Info:    ... okay on input line 51.
+LaTeX Font Info:    Checking defaults for PD1/pdf/m/n on input line 51.
+LaTeX Font Info:    ... okay on input line 51.
+LaTeX Font Info:    Checking defaults for PU/pdf/m/n on input line 51.
+LaTeX Font Info:    ... okay on input line 51.
 
 *geometry* driver: auto-detecting
 *geometry* detected driver: pdftex
@@ -796,19 +815,19 @@ LaTeX Font Info:    ... okay on input line 48.
 * \@reversemarginfalse
 * (1in=72.27pt=25.4mm, 1cm=28.453pt)
 
-LaTeX Info: Redefining \microtypecontext on input line 48.
-Package microtype Info: Applying patch `item' on input line 48.
-Package microtype Info: Applying patch `toc' on input line 48.
-Package microtype Info: Applying patch `eqnum' on input line 48.
-Package microtype Info: Applying patch `footnote' on input line 48.
-Package microtype Info: Applying patch `verbatim' on input line 48.
+LaTeX Info: Redefining \microtypecontext on input line 51.
+Package microtype Info: Applying patch `item' on input line 51.
+Package microtype Info: Applying patch `toc' on input line 51.
+Package microtype Info: Applying patch `eqnum' on input line 51.
+Package microtype Info: Applying patch `footnote' on input line 51.
+Package microtype Info: Applying patch `verbatim' on input line 51.
 Package microtype Info: Generating PDF output.
 Package microtype Info: Character protrusion enabled (level 2).
 Package microtype Info: Using default protrusion set `alltext'.
 Package microtype Info: Automatic font expansion enabled (level 2),
 (microtype)             stretch: 20, shrink: 20, step: 1, non-selected.
 Package microtype Info: Using default expansion set `alltext-nott'.
-LaTeX Info: Redefining \showhyphens on input line 48.
+LaTeX Info: Redefining \showhyphens on input line 51.
 Package microtype Info: No adjustment of tracking.
 Package microtype Info: No adjustment of interword spacing.
 Package microtype Info: No adjustment of character kerning.
@@ -817,16 +836,16 @@ File: mt-ppl.cfg 2005/11/16 v1.6 microtype config. file: Palatino (RS)
 )
 (/usr/share/texlive/texmf-dist/tex/context/base/mkii/supp-pdf.mkii
 [Loading MPS to PDF converter (version 2006.09.02).]
-\scratchcounter=\count321
-\scratchdimen=\dimen309
-\scratchbox=\box70
-\nofMPsegments=\count322
-\nofMParguments=\count323
+\scratchcounter=\count322
+\scratchdimen=\dimen316
+\scratchbox=\box71
+\nofMPsegments=\count323
+\nofMParguments=\count324
 \everyMPshowfont=\toks42
-\MPscratchCnt=\count324
-\MPscratchDim=\dimen310
-\MPnumerator=\count325
-\makeMPintoPDFobject=\count326
+\MPscratchCnt=\count325
+\MPscratchDim=\dimen317
+\MPnumerator=\count326
+\makeMPintoPDFobject=\count327
 \everyMPtoPDFconversion=\toks43
 ) (/usr/share/texlive/texmf-dist/tex/latex/epstopdf-pkg/epstopdf-base.sty
 Package: epstopdf-base 2020-01-24 v2.11 Base part for package epstopdf
@@ -840,38 +859,38 @@ e
 Package caption Info: Begin \AtBeginDocument code.
 Package caption Info: hyperref package is loaded.
 Package caption Info: End \AtBeginDocument code.
-Package hyperref Info: Link coloring OFF on input line 48.
+Package hyperref Info: Link coloring OFF on input line 51.
 
 (./report.out) (./report.out)
 \@outlinefile=\write4
 \openout4 = `report.out'.
 
 LaTeX Font Info:    Trying to load font information for OT1+ppl on input line 6
-5.
+8.
 
 (/usr/share/texlive/texmf-dist/tex/latex/psnfss/ot1ppl.fd
 File: ot1ppl.fd 2001/06/04 font definitions for OT1/ppl.
 )
 LaTeX Font Info:    Trying to load font information for OML+zplm on input line 
-65.
+68.
 
 (/usr/share/texlive/texmf-dist/tex/latex/psnfss/omlzplm.fd
 File: omlzplm.fd 2002/09/08 Fontinst v1.914 font definitions for OML/zplm.
 )
 LaTeX Font Info:    Trying to load font information for OMS+zplm on input line 
-65.
+68.
 
 (/usr/share/texlive/texmf-dist/tex/latex/psnfss/omszplm.fd
 File: omszplm.fd 2002/09/08 Fontinst v1.914 font definitions for OMS/zplm.
 )
 LaTeX Font Info:    Trying to load font information for OMX+zplm on input line 
-65.
+68.
 
 (/usr/share/texlive/texmf-dist/tex/latex/psnfss/omxzplm.fd
 File: omxzplm.fd 2002/09/08 Fontinst v1.914 font definitions for OMX/zplm.
 )
 LaTeX Font Info:    Trying to load font information for OT1+zplm on input line 
-65.
+68.
 
 (/usr/share/texlive/texmf-dist/tex/latex/psnfss/ot1zplm.fd
 File: ot1zplm.fd 2002/09/08 Fontinst v1.914 font definitions for OT1/zplm.
@@ -881,25 +900,25 @@ Package microtype Info: Loading generic protrusion settings for font family
 (microtype)             For optimal results, create family-specific settings.
 (microtype)             See the microtype manual for details.
 LaTeX Font Info:    Font shape `U/msa/m/n' will be
-(Font)              scaled to size 11.40997pt on input line 65.
+(Font)              scaled to size 11.40997pt on input line 68.
 
 (/usr/share/texlive/texmf-dist/tex/latex/microtype/mt-msa.cfg
 File: mt-msa.cfg 2006/02/04 v1.1 microtype config. file: AMS symbols (a) (RS)
 )
 LaTeX Font Info:    Font shape `U/msa/m/n' will be
-(Font)              scaled to size 8.33606pt on input line 65.
+(Font)              scaled to size 8.33606pt on input line 68.
 LaTeX Font Info:    Font shape `U/msa/m/n' will be
-(Font)              scaled to size 6.25204pt on input line 65.
+(Font)              scaled to size 6.25204pt on input line 68.
 LaTeX Font Info:    Font shape `U/msb/m/n' will be
-(Font)              scaled to size 11.40997pt on input line 65.
+(Font)              scaled to size 11.40997pt on input line 68.
 
 (/usr/share/texlive/texmf-dist/tex/latex/microtype/mt-msb.cfg
 File: mt-msb.cfg 2005/06/01 v1.0 microtype config. file: AMS symbols (b) (RS)
 )
 LaTeX Font Info:    Font shape `U/msb/m/n' will be
-(Font)              scaled to size 8.33606pt on input line 65.
+(Font)              scaled to size 8.33606pt on input line 68.
 LaTeX Font Info:    Font shape `U/msb/m/n' will be
-(Font)              scaled to size 6.25204pt on input line 65.
+(Font)              scaled to size 6.25204pt on input line 68.
  [1
 
 {/var/lib/texmf/fonts/map/pdftex/updmap/pdftex.map}{/usr/share/texlive/texmf-di
@@ -907,16 +926,16 @@ st/fonts/enc/dvips/base/8r.enc}]
 <panel_mode.png, id=127, 985.6825pt x 491.8375pt>
 File: panel_mode.png Graphic file (type png)
 <use panel_mode.png>
-Package pdftex.def Info: panel_mode.png  used on input line 77.
+Package pdftex.def Info: panel_mode.png  used on input line 80.
 (pdftex.def)             Requested size: 341.09418pt x 170.20195pt.
 LaTeX Font Info:    Font shape `U/msa/m/n' will be
-(Font)              scaled to size 10.42007pt on input line 78.
+(Font)              scaled to size 10.42007pt on input line 81.
 LaTeX Font Info:    Font shape `U/msa/m/n' will be
-(Font)              scaled to size 7.91925pt on input line 78.
+(Font)              scaled to size 7.91925pt on input line 81.
 LaTeX Font Info:    Font shape `U/msb/m/n' will be
-(Font)              scaled to size 10.42007pt on input line 78.
+(Font)              scaled to size 10.42007pt on input line 81.
 LaTeX Font Info:    Font shape `U/msb/m/n' will be
-(Font)              scaled to size 7.91925pt on input line 78.
+(Font)              scaled to size 7.91925pt on input line 81.
 Package microtype Info: Loading generic protrusion settings for font family
 (microtype)             `cmss' (encoding: OT1).
 (microtype)             For optimal results, create family-specific settings.
@@ -925,98 +944,98 @@ Package microtype Info: Loading generic protrusion settings for font family
 <fig_designs.pdf, id=157, 355.08891pt x 152.5073pt>
 File: fig_designs.pdf Graphic file (type pdf)
 <use fig_designs.pdf>
-Package pdftex.def Info: fig_designs.pdf  used on input line 143.
+Package pdftex.def Info: fig_designs.pdf  used on input line 146.
 (pdftex.def)             Requested size: 368.74913pt x 158.38509pt.
  [3] (./flowchart.tex
-LaTeX Font Info:    Trying to load font information for T1+phv on input line 15
+LaTeX Font Info:    Trying to load font information for T1+phv on input line 17
 .
 
 (/usr/share/texlive/texmf-dist/tex/latex/psnfss/t1phv.fd
 File: t1phv.fd 2020/03/25 scalable font definitions for T1/phv.
 )
 LaTeX Font Info:    Font shape `T1/phv/m/n' will be
-(Font)              scaled to size 9.85492pt on input line 15.
+(Font)              scaled to size 9.85492pt on input line 17.
 Package microtype Info: Loading generic protrusion settings for font family
 (microtype)             `phv' (encoding: T1).
 (microtype)             For optimal results, create family-specific settings.
 (microtype)             See the microtype manual for details.
 LaTeX Font Info:    Font shape `T1/phv/m/n' will be
-(Font)              scaled to size 8.99994pt on input line 15.
+(Font)              scaled to size 8.99994pt on input line 17.
 LaTeX Font Info:    Font shape `T1/phv/b/n' will be
-(Font)              scaled to size 8.99994pt on input line 15.
+(Font)              scaled to size 8.99994pt on input line 17.
 LaTeX Font Info:    Font shape `T1/phv/m/n' will be
-(Font)              scaled to size 7.19995pt on input line 16.
-LaTeX Font Info:    Font shape `T1/phv/b/n' will be
-(Font)              scaled to size 7.19995pt on input line 16.
+(Font)              scaled to size 5.39996pt on input line 20.
 LaTeX Font Info:    Font shape `U/msa/m/n' will be
-(Font)              scaled to size 5.21004pt on input line 17.
+(Font)              scaled to size 5.21004pt on input line 20.
 LaTeX Font Info:    Font shape `U/msb/m/n' will be
-(Font)              scaled to size 5.21004pt on input line 17.
+(Font)              scaled to size 5.21004pt on input line 20.
 LaTeX Font Info:    Font shape `T1/phv/m/n' will be
-(Font)              scaled to size 5.39996pt on input line 60.
+(Font)              scaled to size 7.19995pt on input line 21.
+LaTeX Font Info:    Font shape `T1/phv/m/n' will be
+(Font)              scaled to size 4.49997pt on input line 56.
 ) [4 <./fig_designs.pdf>]
 <fig_history.pdf, id=223, 388.75984pt x 288.54489pt>
 File: fig_history.pdf Graphic file (type pdf)
 <use fig_history.pdf>
-Package pdftex.def Info: fig_history.pdf  used on input line 178.
+Package pdftex.def Info: fig_history.pdf  used on input line 181.
 (pdftex.def)             Requested size: 460.93466pt x 342.11786pt.
  [5] [6 <./fig_history.pdf>] [7] [8]
-<fig_curves.pdf, id=283, 378.21301pt x 162.3817pt>
+<fig_curves.pdf, id=285, 378.21301pt x 162.3817pt>
 File: fig_curves.pdf Graphic file (type pdf)
 <use fig_curves.pdf>
-Package pdftex.def Info: fig_curves.pdf  used on input line 264.
+Package pdftex.def Info: fig_curves.pdf  used on input line 267.
 (pdftex.def)             Requested size: 460.93466pt x 197.90962pt.
-<fig_experts.pdf, id=286, 408.64464pt x 199.36346pt>
+<fig_experts.pdf, id=288, 408.64464pt x 199.36346pt>
 File: fig_experts.pdf Graphic file (type pdf)
 <use fig_experts.pdf>
-Package pdftex.def Info: fig_experts.pdf  used on input line 274.
+Package pdftex.def Info: fig_experts.pdf  used on input line 277.
 (pdftex.def)             Requested size: 460.93466pt x 224.8826pt.
  [9 <./fig_curves.pdf>]
-<fig_training.pdf, id=317, 383.39676pt x 183.03325pt>
+<fig_training.pdf, id=319, 383.39676pt x 183.03325pt>
 File: fig_training.pdf Graphic file (type pdf)
 <use fig_training.pdf>
-Package pdftex.def Info: fig_training.pdf  used on input line 283.
+Package pdftex.def Info: fig_training.pdf  used on input line 286.
 (pdftex.def)             Requested size: 460.93466pt x 220.0605pt.
-<fig_parity.pdf, id=320, 386.96303pt x 162.43771pt>
+<fig_parity.pdf, id=322, 386.96303pt x 162.43771pt>
 File: fig_parity.pdf Graphic file (type pdf)
 <use fig_parity.pdf>
-Package pdftex.def Info: fig_parity.pdf  used on input line 292.
+Package pdftex.def Info: fig_parity.pdf  used on input line 295.
 (pdftex.def)             Requested size: 460.93466pt x 193.49907pt.
-<fig_errmap.pdf, id=321, 408.55382pt x 159.5143pt>
+<fig_errmap.pdf, id=323, 408.55382pt x 159.5143pt>
 File: fig_errmap.pdf Graphic file (type pdf)
 <use fig_errmap.pdf>
-Package pdftex.def Info: fig_errmap.pdf  used on input line 299.
+Package pdftex.def Info: fig_errmap.pdf  used on input line 302.
 (pdftex.def)             Requested size: 460.93466pt x 179.97398pt.
-<fig_modes.pdf, id=323, 401.69325pt x 197.76418pt>
+<fig_modes.pdf, id=325, 401.69325pt x 197.76418pt>
 File: fig_modes.pdf Graphic file (type pdf)
 <use fig_modes.pdf>
-Package pdftex.def Info: fig_modes.pdf  used on input line 308.
+Package pdftex.def Info: fig_modes.pdf  used on input line 311.
 (pdftex.def)             Requested size: 460.93466pt x 226.93211pt.
  [10 <./fig_experts.pdf>] [11 <./fig_training.pdf> <./fig_parity.pdf>] [12 <./f
 ig_errmap.pdf> <./fig_modes.pdf>]
-<fig_check.pdf, id=413, 388.75984pt x 171.01369pt>
+<fig_check.pdf, id=415, 388.75984pt x 171.01369pt>
 File: fig_check.pdf Graphic file (type pdf)
 <use fig_check.pdf>
-Package pdftex.def Info: fig_check.pdf  used on input line 320.
+Package pdftex.def Info: fig_check.pdf  used on input line 323.
 (pdftex.def)             Requested size: 460.93466pt x 202.7651pt.
-<fig_iters.pdf, id=415, 244.14363pt x 134.92438pt>
+<fig_iters.pdf, id=417, 244.14363pt x 134.92438pt>
 File: fig_iters.pdf Graphic file (type pdf)
 <use fig_iters.pdf>
-Package pdftex.def Info: fig_iters.pdf  used on input line 329.
+Package pdftex.def Info: fig_iters.pdf  used on input line 332.
 (pdftex.def)             Requested size: 304.21855pt x 168.13623pt.
 
 
 Package hyperref Warning: Token not allowed in a PDF string (Unicode):
-(hyperref)                removing `\leavevmode@ifvmode' on input line 334.
+(hyperref)                removing `\leavevmode@ifvmode' on input line 337.
 
 
 Package hyperref Warning: Token not allowed in a PDF string (Unicode):
 (hyperref)                \kern 1.82538pt
-(hyperref)                removed on input line 334.
+(hyperref)                removed on input line 337.
 
 [13 <./fig_check.pdf> <./fig_iters.pdf>] [14] [15]
 LaTeX Font Info:    Trying to load font information for T1+cmtt on input line 4
-06.
+09.
 
 (/usr/share/texlive/texmf-dist/tex/latex/base/t1cmtt.fd
 File: t1cmtt.fd 2023/04/13 v2.5m Standard LaTeX font definitions
@@ -1035,27 +1054,29 @@ Package rerunfilecheck Info: File `report.out' has not changed.
 (rerunfilecheck)             Checksum: 1995EA0D4F1732048D491895F766B8E3;4231.
  ) 
 Here is how much of TeX's memory you used:
- 27286 strings out of 476106
- 497263 string characters out of 5793932
- 1956975 words of memory out of 5000000
- 48215 multiletter control sequences out of 15000+600000
- 646420 words of font info for 468 fonts, out of 8000000 for 9000
+ 28018 strings out of 476106
+ 517053 string characters out of 5793932
+ 1974975 words of memory out of 5000000
+ 48914 multiletter control sequences out of 15000+600000
+ 653975 words of font info for 491 fonts, out of 8000000 for 9000
  59 hyphenation exceptions out of 8191
- 84i,13n,87p,1407b,960s stack positions out of 10000i,1000n,20000p,200000b,200000s
+ 84i,13n,87p,1407b,1045s stack positions out of 10000i,1000n,20000p,200000b,200000s
 </usr/share/texlive/texmf-dist/fonts/type1/public/amsfonts/cm/cmmi10.pfb></us
 r/share/texlive/texmf-dist/fonts/type1/public/amsfonts/cm/cmr10.pfb></usr/share
 /texlive/texmf-dist/fonts/type1/public/amsfonts/cm/cmss8.pfb></usr/share/texliv
 e/texmf-dist/fonts/type1/public/amsfonts/cm/cmsy10.pfb></usr/share/texlive/texm
-f-dist/fonts/type1/public/mathpazo/fplmri.pfb></usr/share/texmf/fonts/type1/pub
-lic/cm-super/sftt1000.pfb></usr/share/texlive/texmf-dist/fonts/type1/urw/helvet
-ic/uhvb8a.pfb></usr/share/texlive/texmf-dist/fonts/type1/urw/helvetic/uhvr8a.pf
-b></usr/share/texlive/texmf-dist/fonts/type1/urw/palatino/uplb8a.pfb></usr/shar
-e/texlive/texmf-dist/fonts/type1/urw/palatino/uplr8a.pfb></usr/share/texlive/te
-xmf-dist/fonts/type1/urw/palatino/uplri8a.pfb>
-Output written on report.pdf (17 pages, 660404 bytes).
+f-dist/fonts/type1/public/mathpazo/fplmbi.pfb></usr/share/texlive/texmf-dist/fo
+nts/type1/public/mathpazo/fplmr.pfb></usr/share/texlive/texmf-dist/fonts/type1/
+public/mathpazo/fplmri.pfb></usr/share/texmf/fonts/type1/public/cm-super/sftt10
+00.pfb></usr/share/texlive/texmf-dist/fonts/type1/urw/helvetic/uhvb8a.pfb></usr
+/share/texlive/texmf-dist/fonts/type1/urw/helvetic/uhvr8a.pfb></usr/share/texli
+ve/texmf-dist/fonts/type1/urw/palatino/uplb8a.pfb></usr/share/texlive/texmf-dis
+t/fonts/type1/urw/palatino/uplr8a.pfb></usr/share/texlive/texmf-dist/fonts/type
+1/urw/palatino/uplri8a.pfb>
+Output written on report.pdf (17 pages, 670177 bytes).
 PDF statistics:
- 581 PDF objects out of 1000 (max. 8388607)
- 493 compressed objects within 5 object streams
+ 591 PDF objects out of 1000 (max. 8388607)
+ 499 compressed objects within 5 object streams
  113 named destinations out of 1000 (max. 500000)
- 99604 words of extra memory for PDF output out of 106986 (max. 10000000)
+ 103700 words of extra memory for PDF output out of 106986 (max. 10000000)
 

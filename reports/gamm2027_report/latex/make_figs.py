@@ -21,7 +21,7 @@ plt.rcParams.update({
     "xtick.top": True, "ytick.right": True, "lines.linewidth": 1.0, "lines.markersize": 4,
     "legend.frameon": False, "legend.handlelength": 1.8, "pdf.fonttype": 42})
 INK = "#1b2733"; MUTED = "#8a94a0"; GRID = "#e3e7ec"
-NET = "#eb6834"; CHK = "#1baf7a"; GBT = "#2a78d6"; GP = "#8a94a0"
+NET = "#9c3d7a"; CHK = "#1baf7a"; GBT = "#2a78d6"; GP = "#8a94a0"
 pct = mt.FuncFormatter(lambda v, _: (f"{v:g}" if v >= 0.1 else f"{v:g}") + r"\,\%")
 
 

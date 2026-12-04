@@ -6,7 +6,7 @@ const S = {
   layup: "crossply", side: "symmetry", bs: 150, beta: 1.69, tol: 0.05, start: "network",
   range: null, checked: [], result: null, modeWhich: "check", busy: false,
 };
-const C = { ink: "#1b2733", net: "#eb6834", chk: "#1baf7a", gbt: "#2a78d6", muted: "#7b8692", rule: "#d9dee4" };
+const C = { ink: "#1b2733", net: "#9c3d7a", chk: "#1baf7a", gbt: "#2a78d6", muted: "#7b8692", rule: "#d9dee4" };
 const fmt = (v, d = 2) => (v == null || !isFinite(v) ? "–" : v.toFixed(d));
 
 async function api(path, body) {
