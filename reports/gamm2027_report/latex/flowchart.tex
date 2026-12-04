@@ -1,0 +1,72 @@
+% Detailed flowchart of the tool (Aya's comment 3, 4 Dec 2026): offline construction and training (A), the network
+% (B), and the online use with the GBT check (C). Included by report.tex (needs tikz libraries arrows.meta,
+% positioning, shapes.geometric, fit, calc).
+\begin{tikzpicture}[font=\sffamily\scriptsize, >={Stealth[length=1.8mm]},
+  box/.style={draw=#1!60, fill=#1!7, rounded corners=1.5pt, align=left, text width=42mm, inner sep=3pt, minimum height=7mm},
+  sbox/.style={draw=#1!60, fill=#1!7, rounded corners=1.5pt, align=center, text width=18.6mm, inner sep=2.5pt, minimum height=7mm},
+  wbox/.style={draw=#1!60, fill=#1!7, rounded corners=1.5pt, align=center, text width=42mm, inner sep=3pt, minimum height=7mm},
+  dec/.style={draw=chk!70, fill=chk!8, diamond, aspect=2.4, align=center, inner sep=0.5pt, text width=14mm},
+  ar/.style={->, draw=muted, line width=0.55pt},
+  lane/.style={draw=muted!45, rounded corners=3pt, line width=0.5pt, inner sep=2.2mm},
+  ttl/.style={font=\sffamily\small\bfseries, text=ink, anchor=north west, inner sep=0pt},
+  note/.style={text=muted, font=\sffamily\tiny}]
+
+% ------------------------------------------------------------------ lane A: offline
+\node[ttl] (ta) at (0,0) {A\enspace Offline, once per network};
+\node[box=gbt, anchor=north west] (a1) at (0,-0.5) {\textbf{1. Shared reduced space}\\
+  POD of the 3 lowest GBT modes of 64 panels on one node layout $\rightarrow$ 241 cross-section modes;
+  along the length a fixed dictionary of 11 half-waves (25--1006\,mm, sine and cosine) and end splines};
+\node[box=gbt, below=3mm of a1] (a2) {\textbf{2. Training designs}\\
+  152 designs $(b_s,\beta)$ (scrambled Sobol points), 32 kept apart for validation;
+  per design the GBT operators $\mathbf K$ (stiffness) and $\mathbf G$ (geometric, from the solved pre-buckling state)};
+\node[box=gbt, below=3mm of a2] (a3) {\textbf{3. Labels (optional)}\\
+  full GBT solution of up to 120 designs: $\Ncr$ and the three lowest modes};
+\node[box=net, below=3mm of a3] (a4) {\textbf{4. Training loop} (30 outer steps)\\
+  (i) network $\rightarrow$ 8 candidate modes per design\\
+  (ii) target: one GBT eigen-step per design in energy-whitened coordinates (natural gradient)\\
+  (iii) fit: Rayleigh--Ritz energy loss $+$ label loss\\
+  (iv) check on the 32 validation designs; keep the number from its best step and the modes from theirs};
+\draw[ar] (a1)--(a2); \draw[ar] (a2)--(a3); \draw[ar] (a3)--(a4);
+\draw[ar] ([yshift=-3mm]a4.west) -- ++(-1.4mm,0) |- ([yshift=3mm]a4.west);
+
+% ------------------------------------------------------------------ lane B: network
+\node[ttl] (tb) at (5.45,0) {B\enspace The network};
+\node[wbox=gbt, anchor=north west] (b1) at (5.45,-0.5) {\textbf{Inputs}: $b_s$, $\beta$, scaled};
+\node[wbox=net, below=3mm of b1] (b2) {\textbf{Encoder}: 4 layers $\times$ 256 neurons, SiLU $\rightarrow$ design code $\mathbf h$ (0.5\,M parameters in all)};
+\node[sbox=net, anchor=north west] (b3) at ($(b2.south west)+(0,-5mm)$) {\textbf{Load head}\\ linear $\rightarrow\log N_{1,2,3}$};
+\node[sbox=net, anchor=north east, text width=20.6mm] (b4) at ($(b2.south east)+(0,-5mm)$) {\textbf{Function decoder}, for every function $f$ of the dictionary:\\ $\mathbf W_{\!h}\mathbf h+\mathbf W_{\!e}\mathbf e_f$, SiLU,\\ $256{\times}256$, SiLU, linear};
+\node[sbox=gbt, below=3mm of b4, text width=20.6mm] (b5) {code $\mathbf e_f$: wavelength, sine or cosine, left or right end};
+\node[sbox=net, anchor=north] (b6) at (b3.south |- b5.south) {\textbf{instant $\Ncr$}\\ ($<1$\,ms)};
+\node[sbox=net, below=3mm of b5, text width=20.6mm] (b7) {\textbf{8 candidate modes} in the shared space};
+\draw[ar] (b1)--(b2);
+\draw[ar] (b2.south) -- ++(0,-2.5mm) -| (b3.north); \draw[ar] (b2.south) -- ++(0,-2.5mm) -| (b4.north);
+\draw[ar] (b5)--(b4); \draw[ar] (b3)--(b6);
+\draw[ar] (b4.west) -- ++(-1.6mm,0) |- (b7.west);
+
+% ------------------------------------------------------------------ lane C: online
+\node[ttl] (tc) at (10.9,0) {C\enspace Online, for every new design};
+\node[wbox=gbt, anchor=north west] (c1) at (10.9,-0.5) {\textbf{New design}: $b_s$, $\beta$, lay-up, side condition};
+\node[sbox=net, anchor=north west] (c2) at ($(c1.south west)+(0,-4mm)$) {network (B):\\ instant $\Ncr$ $+$ 8 modes};
+\node[sbox=gbt, anchor=north east] (c3) at ($(c1.south east)+(0,-4mm)$) {GBT operators\\ $\mathbf K$, $\mathbf G$ ($\approx4.5$\,s)};
+\node[box=chk, anchor=north west, text width=38mm] (c4) at ($(c2.south west)+(0,-4mm)$) {\textbf{GBT check}: one LOBPCG iteration ($\approx0.17$\,s) gives\\
+  $\mu^{-1}$, an upper bound of $\Ncr$ of the reduced model, and\\
+  $\eta=\lVert\mathbf G\mathbf x-\mu\mathbf K\mathbf x\rVert_{\mathbf M^{-1}}/\mu$, the error estimate};
+\node[dec, anchor=north] (c5) at ($(c4.south)+(0,-4mm)$) {$\eta\le5\,\%$?};
+\node[sbox=chk, anchor=north west] (c6) at ($(c4.south west |- c5.south)+(0,-4mm)$) {\textbf{accept}: $\Ncr$ (upper bound) $+$ mode};
+\node[sbox=gbt, anchor=north east] (c7) at ($(c1.south east |- c5.south)+(0,-4mm)$) {after 40 iterations: full GBT (needed for 0 of 320 designs)};
+\draw[ar] (c1.south) -- ++(0,-2mm) -| (c2.north); \draw[ar] (c1.south) -- ++(0,-2mm) -| (c3.north);
+\draw[ar] (c2.south) -- (c2.south |- c4.north); \draw[ar] (c3.south) -- (c3.south |- c4.north);
+\draw[ar] (c4)--(c5);
+\draw[ar] (c5.west) -| node[pos=0.15, above, note]{yes} (c6.north);
+\coordinate (cx) at ($(c4.east)+(2.5mm,0)$);
+\draw[ar] (c5.east) -- node[pos=0.5, above, note]{no} (c5.east -| cx) |- (c4.east);
+\draw[ar, dashed] (c5.east -| cx) -- (cx |- c7.north);
+
+% ------------------------------------------------------------------ frames and links between lanes
+\path (a4.south) ++(0,-1mm) coordinate (bot);
+\node[lane, fit=(ta)(a1)(a4)(a1.west |- bot)] (LA) {};
+\node[lane, fit=(tb)(b1)(b7)(b1.west |- bot)(b1.east |- bot)] (LB) {};
+\node[lane, fit=(tc)(c1)(c7)(c1.west |- bot)(c1.east |- bot)] (LC) {};
+\draw[->, draw=net!75, line width=0.9pt] (a4.east -| LA.east) -- (a4.east -| LB.west);
+\draw[->, draw=net!75, line width=0.9pt] (b2.east -| LB.east) -- (b2.east -| LC.west);
+\end{tikzpicture}

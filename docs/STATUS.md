@@ -74,3 +74,4 @@ Option A (7 Nov): plain data model for N_cr (GP / MLP, same 38 inputs, 1000 labe
    (about 10 s). The instant head is the fast answer; the certificate is a check, not a speed-up.
 4. Validation without Abaqus: GBT itself is validated against Abaqus in the periodic-GBT paper.
 5. Later phases: surrogate and uncertainty (3), Koiter imperfection sensitivity in GBT (4), figures and manuscript (5).
+* 4 Dec: progress report revised, all 11 comments applied, 15 pages, 31 verified references, 6 new figures + detailed flowchart (reports/gamm2027_report/Paper2_progress_report_Elsayed.pdf). Next (Aya): choose journal, write Paper 2; tool GUI plan proposed, waiting for her go.

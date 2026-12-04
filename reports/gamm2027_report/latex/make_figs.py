@@ -107,18 +107,20 @@ for i, e in enumerate(E):
     side, lay = e["expert"].split("_"); y = len(E) - 1 - i
     i0 = e["physics_L0"]["head_mean"]; i1 = e["hybrid_L120"]["head_mean"]
     c0 = e["physics_L0"]["s12_mean"]; c1 = e["hybrid_L120"]["s12_mean"]
-    a.plot([i1, i0], [y, y], color=NET, lw=0.6, alpha=0.4)
+    a.plot([i1, i0], [y, y], color=NET, lw=0.6, alpha=0.4)      # gain of the instant answer from the 120 labels
     a.plot(i0, y, "o", mfc="white", mec=NET, mew=0.9, ms=4.2)
     a.plot(i1, y, "o", color=NET, ms=4.2)
-    a.plot([c0, c1], [y, y], "s", color=CHK, ms=3.4)
+    a.plot(c0, y, "s", mfc="white", mec=CHK, mew=0.9, ms=3.6)
+    a.plot(c1, y, "s", color=CHK, ms=3.4)
 a.set_yticks(range(len(E))); a.set_yticklabels([f"{names[e['expert'].split('_')[1]]}, {e['expert'].split('_')[0][:3]}." for e in E][::-1])
 a.set_xscale("log"); a.set_xlim(0.07, 20); a.xaxis.set_major_formatter(pct); grid(a); a.tick_params(axis="y", length=0)
 a.set_xlabel("mean error vs full GBT"); a.set_ylim(-0.7, len(E) - 0.3)
 hs = [plt.Line2D([], [], marker="o", ls="", mfc="white", mec=NET, ms=4.2, label="instant, 0 labels"),
       plt.Line2D([], [], marker="o", ls="", color=NET, ms=4.2, label="instant, 120 labels"),
-      plt.Line2D([], [], marker="s", ls="", color=CHK, ms=3.4, label="check, 12 steps")]
-a.legend(handles=hs, loc="lower center", bbox_to_anchor=(0.45, 1.0), ncol=3, columnspacing=0.8, handletextpad=0.3)
-a.text(-0.02, 1.13, "(a)", transform=a.transAxes, fontsize=8, ha="right")
+      plt.Line2D([], [], marker="s", ls="", mfc="white", mec=CHK, ms=3.6, label="check from 0-label network"),
+      plt.Line2D([], [], marker="s", ls="", color=CHK, ms=3.4, label="check from 120-label network")]
+a.legend(handles=hs, loc="lower center", bbox_to_anchor=(0.45, 1.0), ncol=2, columnspacing=0.8, handletextpad=0.3)
+a.text(-0.02, 1.2, "(a)", transform=a.transAxes, fontsize=8, ha="right")
 L = D["labels_crossply_symmetry"]; ns = [0, 10, 20, 40, 120]
 net = [L["physics_L0"]["head_mean"]] + [L[f"hybrid_L{n}"]["head_mean"] for n in ns[1:]]
 ck = [L["physics_L0"]["s12_mean"]] + [L[f"hybrid_L{n}"]["s12_mean"] for n in ns[1:]]

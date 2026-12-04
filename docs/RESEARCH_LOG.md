@@ -2648,3 +2648,29 @@ Removing the MDPI section settings (bidi, line grid) took the LibreOffice page c
 * 2 Dec, 10:40: bundle for Navid (Navid_files_2Dec2026.zip: sections package, GBT mfix code, 16-case results table, his b_s 220 omega case with the 16 mm foot); contents in abaqus_tasks/2026-12-02_navid_bundle/.
 - 2026-12-04: report comment 10 added (Sec. 3.12, 'without any labels' vs hybrid training; check needs no labels).
 - 2026-12-04: report comment 11 added (Sec. 4: why constant width lowers N_cr, 63-76 % vs Table 5 68-74 %, plain words).
+
+### 4 Dec 2026 — progress report revised (all 11 comments of Aya applied)
+
+Aya finished reading ("now do the edits") and asked: next steps = paper and journal only; all references we used.
+* Text (`reports/gamm2027_report/latex/report.tex`): window explained (Paper 1 Eq. 16, order dependence); POD, MLP,
+  LOBPCG, GP, SS, MAC spelled out; internal names replaced (expert -> "one small network per lay-up and side
+  condition", oracle, teacher, head -> instant answer; label, check, dictionary defined in Sec. 2); split-conformal
+  explained and "honest" corrected (84-88 % < 90/95 %); Table 3 = Paper 1 PINN vs new PINN (instant, + check) at the
+  22 Abaqus points with the two honesty notes; Kato-Temple explained; cost section says the check needs only K, G
+  (labels only shape the start); Table 5 rows renamed; scope: why constant width lowers N_cr, check time = about
+  70 % (68-74 %, Table 5) instead of 63-76 %; next steps = journal + paper only.
+* Figures: detailed three-lane flowchart (flowchart.tex: offline / network / online); Fig. 4a two check symbols +
+  caption explains the line; new figures from existing runs (make_figs_extra.py): training history (cross-ply sym),
+  parity (320 designs + 22 Abaqus points), error map (40 geometries, worst of 8 networks), iterations to eta <= 5 %,
+  N_cr vs beta at b_s 150/205/124.25 (new run scripts/report_curves_p1.py -> results_p1/curves_p1.jsonl, 36 points),
+  mode shapes with MAC for (150, 1.69) (scripts/report_mode_fig.py -> results_p1/mode_fig_150_169.npz).
+* New numbers (all from files, nothing tuned): 320 designs instant (120 labels) 0.67 / 4.92 %, physics-only 8.35 /
+  24.72 %, checked (eta <= 5 %) 0.36 / 1.83 %, checked >= full GBT 320/320; iterations to eta <= 5 %: random 9.7
+  (max 18), nn120 5.6 (13), net L0 7.6 (15), net L120 7.0 (15). Instant error by beta: < 2: 0.74-1.27 % mean, 4.9 %
+  max; >= 2: 0.44-0.46 %, 2.1 %. Curves: instant 1.1-1.8 % mean but 8.06 % at (205, 0.75) (edge, above the 4.92 %
+  test max); physics-only +6 to +40 %; check +0.2 to +2.2 %. Mode (150, 1.69): network Ritz 37.21 (MAC 0.82),
+  check 30.69 after 8 it. (MAC 0.999), GBT 30.60. Note: data/operators/ is not in this workspace, so stored-operator
+  studies cannot be rerun; the two new runs build their operators fresh.
+* References: 31, each checked (GBT refs from manuscript/refs.py; ML refs verified online).
+* Bug found and fixed while plotting: nodal in-plane displacements are interleaved (ux, uy per node); MAC values are
+  unaffected (whole vector), only the plotting needed it.
