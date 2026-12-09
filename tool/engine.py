@@ -38,7 +38,12 @@ MODELS = {"hybrid_L120": "trained with 120 GBT solutions", "physics_L0": "traine
 
 torch.set_num_threads(max(1, min(4, torch.get_num_threads())))
 epinn.INPUT_COLS = [0, 1]
-_lock = threading.Lock()                 # the GBT solver uses module-level settings: one design at a time
+_lock = threading.Lock()
+_t0 = time.perf_counter()
+
+
+def log(msg):
+    print(f"[{time.perf_counter() - _t0:7.1f} s] {msg}", flush=True)                 # the GBT solver uses module-level settings: one design at a time
 
 
 def sample(layup: str, side: str, bs: float, beta: float) -> Sample:
@@ -62,6 +67,7 @@ class Engine:
         self.basis = {}
         self.ckpt = {}
         self.nets = {}                    # (side, layup, model) -> network
+        self.ship_dir = ROOT / "tool" / "networks"        # rebuilt networks shipped with the repository
         self.cache_dir = ROOT / "tool" / ".cache"
         self.cache_dir.mkdir(exist_ok=True)
 
@@ -90,13 +96,16 @@ class Engine:
         key = (side, layup, model)
         if key in self.nets:
             return self.nets[key]
-        f = self.cache_dir / f"net_{side}_{layup}_{model}.pt"
         net = None
-        if f.exists():
-            try:
-                net = torch.load(f, weights_only=False); net.eval()
-            except Exception:
-                net = None
+        for f in (self.ship_dir / f"net_{side}_{layup}_{model}.pt", self.cache_dir / f"net_{side}_{layup}_{model}.pt"):
+            if f.exists():
+                try:
+                    net = torch.load(f, weights_only=False); net.eval()
+                    break
+                except Exception:
+                    net = None
+        if net is None:
+            log(f"rebuilding the {layup} / {side} network from one GBT design (first time only) ...")
         if net is None:
             with _lock:
                 d = epinn.prepare(self._operator(sample(layup, side, 200.0, 2.0)))
@@ -124,12 +133,16 @@ class Engine:
         say = progress or (lambda **k: None)
         s = sample(layup, side, bs, beta)
         t0 = time.perf_counter()
-        say(stage="Building the GBT matrices of the design")
+        say(stage="Building the GBT matrices of the design" + (" and solving full GBT" if full_gbt else ""))
+        log(f"check {layup} / {side}, bs = {bs}, beta = {beta}: building the GBT matrices"
+            + (" and solving full GBT (slower)" if full_gbt else ""))
         with _lock:
             op = self._operator(s, full_gbt=full_gbt)
+            log("  matrices ready, preparing the reduced model")
             d = epinn.prepare(op)
             geo = self._geometry(s)
         t_op = time.perf_counter() - t0
+        log(f"  done after {t_op:.1f} s, starting the iteration")
         net = self.network(side, layup)
         with torch.no_grad():
             Y, logN = net(torch.as_tensor(d.x[None]))
@@ -155,6 +168,7 @@ class Engine:
             say(stage="GBT check running", history=list(hist), N_head=N_head)
 
         X, N, eta, steps = _lobpcg(d.rs, X0, d.em.solve, tol, max_steps, step)
+        log(f"  check finished: N = {N:.3f} N/mm after {steps} iterations, eta = {100 * eta:.2f} %")
         Q_chk = d.rs.field([a[:1] for a in X])[0].detach().numpy()
         out = dict(layup=layup, side=side, bs=bs, beta=beta, length=float(op.L), in_range=in_range(bs, beta),
                    N_head=N_head, N_start=N_start, N_check=N, eta=eta, steps=steps, converged=eta <= tol, tol=tol,
