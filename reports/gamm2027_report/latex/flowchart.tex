@@ -52,7 +52,7 @@
 
 % physics block
 \node[bx, anchor=north west, text width=44mm] (ops) at (12.35,6.3) {GBT operators of the design\\ stiffness $\mathbf K$, geometric $\mathbf G$\\ (pre-buckling state solved)};
-\node[bx, anchor=north west, text width=44mm] (rr) at (12.35,5.05) {Rayleigh--Ritz on the 8 modes\\[2pt] $\mathbf G_r\mathbf c_i=\mu_i\mathbf K_r\mathbf c_i,\quad N_i=1/\mu_i$};
+\node[bx, anchor=north west, text width=44mm] (rr) at (12.35,5.05) {Rayleigh--Ritz on the 8 modes\\[2pt] $\mathbf G_r\mathbf c_i=\mu_i\mathbf K_r\mathbf c_i,\quad N_i^{\mathrm{RR}}=1/\mu_i$};
 \node[bx, anchor=north west, text width=44mm] (step) at (12.35,3.95) {one GBT eigen-step per design\\ $\mathbf r_i=\mathbf G\mathbf x_i-\mu_i\mathbf K\mathbf x_i$, $\mathbf w_i=\mathbf C^{-\mathsf T}\mathbf r_i$\\ $\Rightarrow$ target modes $\mathbf t_r$, loads $N^{\text{tgt}}$};
 \node[bx, anchor=north west, text width=44mm] (loss) at (12.35,2.45) {Loss (fit to the targets)\\[1pt] $\sum_r\omega_r\bigl(1-\lVert\mathbf P_{\mathbf Y}\hat{\mathbf t}_r\rVert^2\bigr)$\\ $+\sum_{l=1}^{3}\bigl(\log N_l-\log N_l^{\text{tgt}}\bigr)^2$\\[1pt] {\tiny + GBT label modes and loads (hybrid only)}};
 \draw[ar] (ops) -- (rr); \draw[ar] (rr) -- (step); \draw[ar] (step) -- (loss);

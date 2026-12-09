@@ -70,7 +70,7 @@ In Paper~1 \cite{p1} I predicted the local buckling of omega-stringer panels wit
 0.85\,N_{i-1}\le N_i\le 1.03\,N_{i-1},
 \label{eq:p1check}
 \end{equation}
-the panel was flagged as suspicious and computed again in Abaqus. Below I refer to this as the physics check of Paper~1. A plain feed-forward network, a multilayer perceptron (MLP), trained on the stringer pitch $b_s$ and the aspect ratio $\beta$, gave fast answers for one cross-ply lay-up.
+where $N_i$ is the predicted critical load of panel $i$ and $N_{i-1}$ that of the panel computed just before it, the panel was flagged as suspicious and computed again in Abaqus. Below I refer to this as the physics check of Paper~1. A plain feed-forward network, a multilayer perceptron (MLP), trained on the stringer pitch $b_s$ and the aspect ratio $\beta$, gave fast answers for one cross-ply lay-up.
 
 The paper left four weak points. First, at the tight pitch $b_s = 124.25$\,mm the error against Abaqus grew to 10.30\pc{} on average and 14.54\pc{} at most in its $\beta$ sweep (Paper~1, Table~1) and to 10.80\pc{} in its independent Abaqus test (Table~2), because of the RBS approximation. Second, Abaqus is expensive and lies outside the framework. Third, the physics check of Paper~1 depends on the order in which panels are computed: the same panel can be accepted after one neighbour and flagged after another, so the decision is not a property of the panel itself. Fourth, the tool covered one lay-up only.
 
@@ -95,7 +95,7 @@ When a panel is compressed, it stays flat until the load reaches the critical lo
 \mu(\mathbf x)=\frac{\mathbf x^{\mathsf T}\mathbf G\mathbf x}{\mathbf x^{\mathsf T}\mathbf K\mathbf x},\qquad N(\mathbf x)=\frac1{\mu(\mathbf x)},
 \label{eq:rq}
 \end{equation}
-is the Rayleigh quotient. The critical load is the smallest value of $N(\mathbf x)$ over all shapes, and the shape that gives it is the buckling mode. Two facts follow and are used throughout. Any trial shape gives a load that is \emph{at least} the critical load, so every estimate built this way is an upper bound (the Rayleigh--Ritz principle \cite{parlett}). And the better the shape, the closer the load comes to $\Ncr$; a shape with an error of a few per cent gives a load error of only a fraction of that.
+is the Rayleigh quotient, where $^{\mathsf T}$ denotes the transpose and $N(\mathbf x)$ is the load (per unit width, N/mm) at which the shape $\mathbf x$ would buckle. The critical load is the smallest value of $N(\mathbf x)$ over all shapes, and the shape that gives it is the buckling mode. Two facts follow and are used throughout. Any trial shape gives a load that is \emph{at least} the critical load, so every estimate built this way is an upper bound (the Rayleigh--Ritz principle \cite{parlett}). And the better the shape, the closer the load comes to $\Ncr$; a shape with an error of a few per cent gives a load error of only a fraction of that.
 
 \subsection{Generalized Beam Theory}
 GBT describes a thin-walled member by a small number of cross-section deformation modes (bending, distortion, local plate modes, shear and warping modes), each multiplied by a function along the length. It is much cheaper than a shell finite element model and shows directly which modes take part in buckling. Our formulation is the shear-deformable periodic GBT of our GBT paper \cite{gbt}, written in the notation of Silvestre and Camotim \cite{sc,sc2,scshear} and following the GBT--Ritz works of Kharghani and Mittelstedt \cite{kh25,kh26}; GBT itself goes back to Schardt \cite{schardt89,schardt94}. It agrees with Abaqus within 0.57--0.64\pc{} on average and 1.52\pc{} at most in 60 periodic cases.
@@ -105,12 +105,12 @@ In GBT the displacement field of the cross-section is written as $\sum_k \boldsy
 U&=\frac12\int_0^a \mathbf Q^{\mathsf T}\boldsymbol{\mathcal K}\,\mathbf Q\,\mathrm dz, \label{eq:U}\\
 U_G&=\frac12\int_0^a \sum_p w_p\left[P_{zz}\,\mathbf g_z\!\cdot\!\mathbf g_z+P_{ss}\,\mathbf g_s\!\cdot\!\mathbf g_s+2P_{zs}\,\mathbf g_z\!\cdot\!\mathbf g_s\right]\mathrm dz,\qquad \mathbf g_\alpha(z,p)=\mathbf G_\alpha(p)\,\mathbf Q(z). \label{eq:UG}
 \end{align}
-The constant matrix $\boldsymbol{\mathcal K}$ collects the GBT modal stiffness matrices (in the notation of \cite{sc}, the matrices $\mathbf C$, $\mathbf D$, $\mathbf B$ and the shear terms of \cite{scshear}); $P_{zz}$, $P_{ss}$, $P_{zs}$ are the pre-buckling stress resultants of the linear GBT pre-buckling analysis of the panel under the end load (its equations are given in the GBT paper \cite{gbt}) at the integration points $p$ of the section (weights $w_p$), which vary along $z$ because the load enters through the stringer foot; $\mathbf G_\alpha$ gives the displacement gradients in the directions $\alpha=z,s$. Buckling occurs when the second variation of $U-\lambda U_G$ vanishes. After a Ritz discretisation with amplitude vector $\mathbf x$ this gives the eigenproblem
+Here $U$ is the strain energy, $U_G$ the work done by the pre-buckling forces per unit load, and the dot denotes the scalar product. The constant matrix $\boldsymbol{\mathcal K}$ collects the GBT modal stiffness matrices (in the notation of \cite{sc}, the matrices $\mathbf C$, $\mathbf D$, $\mathbf B$ and the shear terms of \cite{scshear}); $P_{zz}$, $P_{ss}$, $P_{zs}$ are the pre-buckling stress resultants of the linear GBT pre-buckling analysis of the panel under the end load (its equations are given in the GBT paper \cite{gbt}) at the integration points $p$ of the section (weights $w_p$), which vary along $z$ because the load enters through the stringer foot; $\mathbf G_\alpha$ gives the displacement gradients in the directions $\alpha=z,s$. Buckling occurs at the load factor $\lambda$ at which the second variation of $U-\lambda U_G$ vanishes. After a Ritz discretisation, in which $\mathbf x$ collects the unknown amplitudes and $\mathbf K$ and $\mathbf G$ are the matrices of $U$ and $U_G$, this gives the eigenproblem
 \begin{equation}
 \mathbf G\mathbf x=\mu\,\mathbf K\mathbf x,\qquad \Ncr=\frac1{\mu_{\max}},
 \label{eq:evp}
 \end{equation}
-whose largest eigenvalue $\mu_{\max}$ gives the critical load (the panel is loaded with a unit line load), and the Rayleigh quotient \eqref{eq:rq} is its variational form.
+with $\mu=1/\lambda$; its largest eigenvalue $\mu_{\max}$ gives the critical load (the panel is loaded with a unit line load), and the Rayleigh quotient \eqref{eq:rq} is its variational form.
 
 \subsection{Physics-informed networks}
 A neural network is a flexible function with many parameters that are adjusted (``trained'') to make a loss small. In a plain data model the loss compares the network's output with known answers. In a physics-informed network the physics itself provides the training signal; here a GBT eigen-step lowers the Rayleigh quotient \eqref{eq:rq} of the shapes predicted by the network, and the network is fitted to the improved shapes, so it is pushed towards low-energy shapes without being told the answer. Known answers can be added as a second loss term. Table~\ref{tab:terms} lists the terms used in this report.
@@ -166,34 +166,34 @@ Reference & full GBT solution of every validation and test design \\
 \end{figure}
 
 \subsection{One set of coordinates for every design}
-A network needs the same coordinates for every design, but GBT builds new cross-section modes on a new mesh for each one. I therefore built one shared reduced space (Figure~\ref{fig:tool}, top). All panels are meshed with the same node layout, so a nodal shape means the same thing for every design. Across the section, the shared modes come from an energy-weighted proper orthogonal decomposition (POD) \cite{pod} of the nodal shapes $\mathbf F$ of the three lowest GBT modes of 64 panels,
+A network needs the same coordinates for every design, but GBT builds new cross-section modes on a new mesh for each one. I therefore built one shared reduced space (Figure~\ref{fig:tool}, top). All panels are meshed with the same node layout, so a nodal shape means the same thing for every design. The shared cross-section modes are obtained by a proper orthogonal decomposition (POD) \cite{pod}, a standard method that finds the few shapes that best represent a set of examples, called snapshots. Here the snapshots are cross-section shapes taken from full GBT: for 64 panels spread over the design space, the three lowest buckling modes were computed, and every mode contributes its nodal cross-section shape (displacements and rotations of all nodes) for each of its longitudinal coefficients, each scaled to unit length. These shapes are the columns of the snapshot matrix $\mathbf F$. Because buckling is governed by energy, the POD is weighted by an energy metric:
 \begin{equation}
 \bar{\mathbf M}^{1/2}\mathbf F=\mathbf U\boldsymbol\Sigma\mathbf V^{\mathsf T},\qquad \boldsymbol\Phi=\bar{\mathbf M}^{-1/2}\,\mathbf U_{:,1:n},
 \label{eq:pod}
 \end{equation}
-where $\bar{\mathbf M}$ is the mean energy metric of the snapshots; with the conventional, shear and rotation blocks this gives $n=241$ cross-section modes $\boldsymbol\Phi$. A similar data-driven extraction of cross-section deformations from shell results was proposed by Shin and Kim \cite{shinkim}. Along the length, the space uses the dictionary $\{b_f(z)\}$: sine and cosine waves of 11 fixed half-wavelengths,
+where $\bar{\mathbf M}$ is the average over the 64 panels of the cross-section stiffness matrix of each panel, evaluated for a sine shape along the length with half-wavelengths of 25, 60 and 150\,mm (local, distortional and global wavelengths, each normalised by its trace), so that $\mathbf x^{\mathsf T}\bar{\mathbf M}\mathbf x$ measures the strain energy of a nodal shape $\mathbf x$; $\mathbf U\boldsymbol\Sigma\mathbf V^{\mathsf T}$ is the singular value decomposition, with the orthonormal left singular vectors $\mathbf U$ (the energy-weighted shapes, ordered by importance), the diagonal matrix $\boldsymbol\Sigma$ of singular values (how much of the snapshots each shape represents) and the right singular vectors $\mathbf V$ (how much of each shape every snapshot contains, not needed further); $\mathbf U_{:,1:n}$ are the first $n$ columns of $\mathbf U$, and the columns of $\boldsymbol\Phi$ are the shared cross-section modes. The POD is done separately for the conventional, shear and rotation blocks of GBT, which together give $n=241$ modes. Equation \eqref{eq:pod} is the standard weighted POD \cite{pod}; the idea of extracting the cross-section deformations of a thin-walled beam from computed results by such a decomposition was also used by Shin and Kim \cite{shinkim}, there from shell results. Along the length, the space uses the dictionary $\{b_f(z)\}$: sine and cosine waves of 11 fixed half-wavelengths,
 \begin{equation}
 b_f(z)\in\{\sin(\pi z/\ell_w),\ \cos(\pi z/\ell_w)\},\qquad \ell_w=25\cdot\left(\tfrac{1006}{25}\right)^{(w-1)/10}\ \text{mm},\quad w=1,\dots,11,
 \label{eq:dict}
 \end{equation}
-each multiplied by a factor that satisfies the end conditions, and 16 cubic B-splines \cite{deboor} over a length of $2.5\,b_s$ at each loaded end, where the pre-buckling forces are up to five times larger than at mid-length. A mode of any design is then
+where $z$ is the coordinate along the panel, $\ell_w$ the half-wavelength of wave $w$ (geometrically spaced from 25 to 1006\,mm) and $f$ the index of the function, each multiplied by a factor that satisfies the end conditions, and 16 cubic B-splines \cite{deboor} over a length of $2.5\,b_s$ at each loaded end, where the pre-buckling forces are up to five times larger than at mid-length. A mode of any design is then
 \begin{equation}
 \mathbf q(z)=\boldsymbol\Phi\,\mathbf A\,\mathbf b(z),\qquad \mathbf x=\operatorname{vec}(\mathbf A),
 \label{eq:mode}
 \end{equation}
-with one cross-section vector (a column of $\mathbf A$) per longitudinal function. Inserting \eqref{eq:mode} in \eqref{eq:U} gives the stiffness matrix as a sum of Kronecker products,
+where $\mathbf q(z)$ is the vector of GBT amplitudes at $z$ (as in \eqref{eq:U}), $\mathbf b(z)$ the vector of all $n_b$ longitudinal functions, $\mathbf A$ the $n\times n_b$ matrix of unknown coefficients with one cross-section vector (a column of $\mathbf A$) per longitudinal function, and $\operatorname{vec}(\mathbf A)$ stacks the columns of $\mathbf A$ into the amplitude vector $\mathbf x$ of length $n_x$. (Each end condition allows only some cross-section modes for some functions, so in practice $n_x$ is smaller than $n\,n_b$.) Inserting \eqref{eq:mode} in \eqref{eq:U} gives the stiffness matrix as a sum of Kronecker products,
 \begin{equation}
 \mathbf K=\sum_{d,e=0}^{2}\left(\boldsymbol\Phi^{\mathsf T}\boldsymbol{\mathcal K}_{de}\boldsymbol\Phi\right)\otimes\mathbf Z_{de},\qquad (\mathbf Z_{de})_{fg}=\int_0^a b_f^{(d)}\,b_g^{(e)}\,\mathrm dz,
 \label{eq:Kkron}
 \end{equation}
-where $\boldsymbol{\mathcal K}_{de}$ is the block of $\boldsymbol{\mathcal K}$ that couples the $d$-th and $e$-th derivatives; $\mathbf G\mathbf x$ is evaluated point by point along $z$ from \eqref{eq:UG} with the pre-buckling resultants of the design. In this space $\mathbf K$ and $\mathbf G$ have the same size and meaning for every design. Because \eqref{eq:mode} is a Galerkin restriction of full GBT, its critical load is an upper bound of the full GBT value; over 1064 labelled designs it is 0.061\pc{} above it on average and at most 0.49\pc.
+where $\otimes$ is the Kronecker product, $d,e\in\{0,1,2\}$ are derivative orders, $\boldsymbol{\mathcal K}_{de}$ is the block of $\boldsymbol{\mathcal K}$ that couples the $d$-th and $e$-th derivatives of $\mathbf q$, $b_f^{(d)}$ is the $d$-th derivative of function $f$, and $f,g$ run over the longitudinal functions; $\mathbf G\mathbf x$ is evaluated point by point along $z$ from \eqref{eq:UG} with the pre-buckling resultants of the design. In this space $\mathbf K$ and $\mathbf G$ have the same size and meaning for every design. Because \eqref{eq:mode} is a Galerkin restriction of full GBT, its critical load is an upper bound of the full GBT value; over 1064 labelled designs it is 0.061\pc{} above it on average and at most 0.49\pc.
 
 The condition number of $\mathbf K$ in these coordinates is $10^{9}$--$10^{19}$, which makes plain training fail (Section~\ref{sec:dev}). I therefore use energy-whitened coordinates. The block-diagonal part of $\mathbf K$, with one block per wavelength (sine and cosine together) and per end-spline layer, is factorised as
 \begin{equation}
 \mathbf M=\mathbf C^{\mathsf T}\mathbf C\approx\mathbf K,\qquad \mathbf y=\mathbf C\,\mathbf x,\qquad \mathbf x^{\mathsf T}\mathbf K\mathbf x\approx\lVert\mathbf y\rVert^2,
 \label{eq:whiten}
 \end{equation}
-so that in $\mathbf y$ the strain energy is close to the squared length of the vector for every design. The network works in $\mathbf y$, and $\mathbf M^{-1}$ is the preconditioner of the check.
+where $\mathbf M$ is the block-diagonal approximation of $\mathbf K$ just described, $\mathbf C$ its upper-triangular Cholesky factor and $\mathbf y$ the whitened coordinates, so that in $\mathbf y$ the strain energy is close to the squared length of the vector for every design. The network works in $\mathbf y$, and $\mathbf M^{-1}$ is the preconditioner of the check.
 
 \subsection{The network}
 Each network (Figure~\ref{fig:tool}, top centre) has about 0.5 million parameters. The inputs $p\in\{b_s,\beta\}$ are first mapped to $[-1,1]$,
@@ -201,29 +201,29 @@ Each network (Figure~\ref{fig:tool}, top centre) has about 0.5 million parameter
 \hat p=2\,\frac{p-p_{\min}}{p_{\max}-p_{\min}}-1,
 \label{eq:scale}
 \end{equation}
-with $b_s\in[124.25, 285.5]$\,mm and $\beta\in[0.75, 3.5]$, and then standardised with the mean $m_p$ and standard deviation $s_p$ of the training designs, $\tilde p=(\hat p-m_p)/s_p$; $\hat{\mathbf p}$ in \eqref{eq:enc} stands for these standardised inputs. An encoder of four layers with 256 neurons gives the design code
+where $p_{\min}$ and $p_{\max}$ are the limits of the design space, $b_s\in[124.25, 285.5]$\,mm and $\beta\in[0.75, 3.5]$, and then standardised with the mean $m_p$ and standard deviation $s_p$ of the training designs, $\tilde p=(\hat p-m_p)/s_p$; $\hat{\mathbf p}$ in \eqref{eq:enc} stands for these standardised inputs. An encoder of four layers with 256 neurons gives the design code
 \begin{equation}
 \mathbf h=\sigma\!\left(\mathbf W_4\,\sigma\!\left(\mathbf W_3\,\sigma\!\left(\mathbf W_2\,\sigma(\mathbf W_1\hat{\mathbf p}+\mathbf c_1)+\mathbf c_2\right)+\mathbf c_3\right)+\mathbf c_4\right),\qquad \sigma(t)=\frac{t}{1+e^{-t}}\ \text{(SiLU)}.
 \label{eq:enc}
 \end{equation}
-A linear load head gives the three lowest loads, of which the first is the instant answer,
+where $\hat{\mathbf p}$ is the vector of the two standardised inputs, $\mathbf W_1$ ($256\times2$) and $\mathbf W_2,\mathbf W_3,\mathbf W_4$ ($256\times256$) are weight matrices, $\mathbf c_1,\dots,\mathbf c_4$ bias vectors, $\sigma$ the SiLU activation applied to each entry, and $\mathbf h$ (256 values) the design code. A linear load head gives the three lowest loads, of which the first is the instant answer,
 \begin{equation}
 \left[\log N_1,\ \log N_2,\ \log N_3\right]^{\mathsf T}=\mathbf W_N\mathbf h+\mathbf c_N .
 \label{eq:head}
 \end{equation}
-A function decoder, as in parameterised PINNs \cite{p2inn}, gives the cross-section vectors of the eight candidate modes separately for every longitudinal function $f$ of the dictionary, from a short code $\mathbf e_f$ of that function (logarithm of its half-wavelength, sine or cosine, left or right end, spline index):
+where $\mathbf W_N$ ($3\times256$) and $\mathbf c_N$ are the weights and biases of the head and $N_1\le N_2\le N_3$ the predicted loads; the logarithm keeps the loads positive and makes errors relative. A function decoder, as in parameterised PINNs \cite{p2inn}, gives the cross-section vectors of the eight candidate modes separately for every longitudinal function $f$ of the dictionary, from a short code $\mathbf e_f$ of that function (logarithm of its half-wavelength, sine or cosine, left or right end, spline index):
 \begin{equation}
 \mathbf Y_f=\mathbf W_o\,\sigma\!\left(\mathbf W_d\,\sigma\!\left(\mathbf W_h\mathbf h+\mathbf W_e\mathbf e_f+\mathbf c_h\right)+\mathbf c_d\right)+\mathbf c_o\ \in\mathbb R^{8\times n_f}.
 \label{eq:dec}
 \end{equation}
-Stacking the $\mathbf Y_f$ over all functions gives the eight candidate modes $\mathbf Y\in\mathbb R^{8\times n}$ in whitened coordinates, and $\mathbf X=\mathbf Y\mathbf C^{-\mathsf T}$ in the coordinates of \eqref{eq:mode}. I chose a decoder rather than a fixed output layer because the modes of an unseen design lie 15--24\pc{} (in energy) outside the span of the modes of 45 other designs, so no fixed output basis can follow them \cite{leecarlberg}.
+where $\mathbf W_h,\mathbf W_e,\mathbf W_d,\mathbf W_o$ are weight matrices and $\mathbf c_h,\mathbf c_d,\mathbf c_o$ bias vectors shared by all functions, the hidden layers have 256 neurons, and $\mathbf Y_f$ holds in its eight rows the cross-section coefficients of the eight candidate modes on function $f$ ($n_f$ coefficients, the cross-section modes allowed for $f$). Stacking the $\mathbf Y_f$ over all functions gives the eight candidate modes $\mathbf Y\in\mathbb R^{8\times n_x}$ in whitened coordinates (one mode per row), and $\mathbf X=\mathbf Y\mathbf C^{-\mathsf T}$ in the coordinates of \eqref{eq:mode}. I chose a decoder rather than a fixed output layer because the modes of an unseen design lie 15--24\pc{} (in energy) outside the span of the modes of 45 other designs, so no fixed output basis can follow them \cite{leecarlberg}.
 
 The eight candidates are combined by Rayleigh--Ritz: with the $8\times8$ matrices $\mathbf K_r=\mathbf X\mathbf K\mathbf X^{\mathsf T}$ and $\mathbf G_r=\mathbf X\mathbf G\mathbf X^{\mathsf T}$,
 \begin{equation}
-\mathbf G_r\mathbf c_i=\mu_i\,\mathbf K_r\mathbf c_i,\qquad \mu_1\ge\mu_2\ge\dots,\qquad N_i=\frac1{\mu_i},\qquad \mathbf x_{\text{net}}=\mathbf c_1^{\mathsf T}\mathbf X .
+\mathbf G_r\mathbf c_i=\mu_i\,\mathbf K_r\mathbf c_i,\qquad \mu_1\ge\mu_2\ge\dots,\qquad N_i^{\mathrm{RR}}=\frac1{\mu_i},\qquad \mathbf x_i=\mathbf c_i^{\mathsf T}\mathbf X,\qquad \mathbf x_{\text{net}}=\mathbf x_1 .
 \label{eq:ritz8}
 \end{equation}
-$N_1$ is an upper bound of the critical load of the reduced model, and $\mathbf x_{\text{net}}$ is the network's mode shown in Figure~\ref{fig:modes}.
+where $\mathbf c_i$ are the eight-component coefficient vectors, $\mu_i$ the Rayleigh--Ritz values, $N_i^{\mathrm{RR}}$ the corresponding loads, and $\mathbf x_i$ the Ritz vectors (mixtures of the eight candidates). $N_1^{\mathrm{RR}}$ is an upper bound of the critical load of the reduced model, and $\mathbf x_{\text{net}}$ is the network's mode shown in Figure~\ref{fig:modes}. (The loads $N_l$ of the head \eqref{eq:head} and the loads $N_i^{\mathrm{RR}}$ of the modes are two separate outputs of the network.)
 
 \begin{figure}[tbp]
 \centering
@@ -238,31 +238,32 @@ Training runs for 30 outer steps (Figure~\ref{fig:tool}, top). In every outer st
 \mathbf r_i=\mathbf G\mathbf x_i-\mu_i\mathbf K\mathbf x_i,\qquad \mathbf w_i=\mathbf C^{-\mathsf T}\mathbf r_i,
 \label{eq:res}
 \end{equation}
-the target modes $\mathbf t_1,\dots,\mathbf t_8$ are the eight best Rayleigh--Ritz vectors in the span of the Ritz vectors, the $\mathbf w_i$ and the change of the network's output in the previous outer step, and the target loads $N_l^{\text{tgt}}$ are their Rayleigh--Ritz loads. Second, the network is fitted to these targets for ten passes over the designs (Adam \cite{adam}, batches of 16 designs) by minimising
+where $\mathbf r_i$ is the residual of Ritz vector $\mathbf x_i$ (zero for an exact mode) and $\mathbf w_i$ its whitened correction, the target modes $\mathbf t_1,\dots,\mathbf t_8$ are the eight best Rayleigh--Ritz vectors in the span of the Ritz vectors, the $\mathbf w_i$ and the change of the network's output in the previous outer step, and the target loads $N_l^{\text{tgt}}$ are their Rayleigh--Ritz loads. Second, the network is fitted to these targets for ten passes over the designs (Adam \cite{adam}, batches of 16 designs) by minimising
 \begin{equation}
-\mathcal L=\frac1{|B|}\sum_{j\in B}\left[\sum_{r=1}^{8}\omega_r\left(1-\lVert\mathbf P_{\mathbf Y_j}\hat{\mathbf t}_{j,r}\rVert^2\right)+\delta\sum_{r=1}^{8}\omega_r\left(1-\lVert\mathbf P_{\mathbf Y_j}\hat{\mathbf t}^{*}_{j,r}\rVert^2\right)+\sum_{l=1}^{3}\left(\log N_{j,l}-\log N_{j,l}^{\text{tgt}}\right)^2\right],
+\mathcal L=\frac1{|B|}\sum_{j\in B}\left[\sum_{r=1}^{8}\omega_r\left(1-\lVert\mathbf P_{\mathbf Y_j}\hat{\mathbf t}_{j,r}\rVert^2\right)+\chi\sum_{r=1}^{8}\omega_r\left(1-\lVert\mathbf P_{\mathbf Y_j}\hat{\mathbf t}^{*}_{j,r}\rVert^2\right)+\sum_{l=1}^{3}\left(\log N_{j,l}-\log N_{j,l}^{\text{tgt}}\right)^2\right],
 \label{eq:loss}
 \end{equation}
-where $\mathbf P_{\mathbf Y}$ is the orthogonal projector onto the span of the eight network vectors, $\hat{\mathbf t}$ are the unit target vectors (whitened), $\omega_r=1$ for the three lowest targets and $0.25$ for the others, and $N_{j,l}$ the output of the load head \eqref{eq:head}. The first term asks the network to reproduce the space of the improved modes, which is the natural-gradient step of the Rayleigh quotient in the energy metric \cite{engd}; this is the physics part and needs no labels (compare the energy-based networks of \cite{deepritz,spin}). In the hybrid case ($\delta=1$) the second term adds the GBT modes $\hat{\mathbf t}^{*}$ of the labelled designs and the load targets are the GBT loads instead of the Rayleigh--Ritz loads of the step; in the physics-only case $\delta=0$. Each update of the network weights $\boldsymbol\theta$ is an Adam step \cite{adam} with the gradient $\mathbf g$ of \eqref{eq:loss},
+where $B$ is a batch of $|B|=16$ designs, $j$ the design, $r$ the target mode and $l$ the load number; $\mathbf P_{\mathbf Y}=\mathbf Y^{\mathsf T}(\mathbf Y\mathbf Y^{\mathsf T})^{-1}\mathbf Y$ is the orthogonal projector onto the span of the eight network vectors of the design, so that $1-\lVert\mathbf P_{\mathbf Y}\hat{\mathbf t}\rVert^2$ is zero when a target lies in that span; $\hat{\mathbf t}_{j,r}$ are the target vectors of the eigen-step and $\hat{\mathbf t}^{*}_{j,r}$ the GBT label modes, both whitened and scaled to unit length; $\omega_r=1$ for the three lowest targets and $0.25$ for the others; $\chi$ switches the label term on (1) or off (0); $N_{j,l}$ is the output of the load head \eqref{eq:head} and $N_{j,l}^{\text{tgt}}$ its target. The first term asks the network to reproduce the space of the improved modes, which is the natural-gradient step of the Rayleigh quotient in the energy metric \cite{engd}; this is the physics part and needs no labels (compare the energy-based networks of \cite{deepritz,spin}). In the hybrid case ($\chi=1$) the second term adds the GBT modes $\hat{\mathbf t}^{*}$ of the labelled designs and the load targets are the GBT loads instead of the Rayleigh--Ritz loads of the step; in the physics-only case $\chi=0$. Each update of the network weights $\boldsymbol\theta$ is an Adam step \cite{adam} with the gradient $\mathbf g$ of \eqref{eq:loss},
 \begin{equation}
 \mathbf m\leftarrow\beta_1\mathbf m+(1-\beta_1)\mathbf g,\quad \mathbf v\leftarrow\beta_2\mathbf v+(1-\beta_2)\mathbf g^{2},\quad \boldsymbol\theta\leftarrow\boldsymbol\theta-\gamma_k\,\frac{\mathbf m/(1-\beta_1^{t})}{\sqrt{\mathbf v/(1-\beta_2^{t})}+\epsilon},
 \label{eq:adam}
 \end{equation}
-with the default values $\beta_1=0.9$, $\beta_2=0.999$, $\epsilon=10^{-8}$ and $t$ the update count. The learning rate decays along a cosine over the $K=30$ outer steps,
+where $\mathbf m$ and $\mathbf v$ are running averages of the gradient and of its square (entry by entry, starting from zero), $\beta_1=0.9$ and $\beta_2=0.999$ their decay rates, the divisions by $1-\beta^t$ correct the start from zero, $t$ is the number of updates so far, $\gamma_k$ the learning rate of outer step $k$ and $\epsilon=10^{-8}$ prevents a division by zero (the default values of Adam). The learning rate decays along a cosine over the $k_{\max}=30$ outer steps,
 \begin{equation}
-\gamma_k=\gamma_f+\tfrac12(\gamma_0-\gamma_f)\left[1+\cos\frac{\pi(k-1)}{K-1}\right],\qquad \gamma_0=10^{-3},\ \gamma_f=10^{-5},
+\gamma_k=\gamma_f+\tfrac12(\gamma_0-\gamma_f)\left[1+\cos\frac{\pi(k-1)}{k_{\max}-1}\right],\qquad \gamma_0=10^{-3},\ \gamma_f=10^{-5},
 \label{eq:lr}
 \end{equation}
-and an average of the weights is kept \cite{swa},
+where $\gamma_0$ and $\gamma_f$ are the first and last learning rates, and an average $\bar{\boldsymbol\theta}$ of the weights is kept \cite{swa},
 \begin{equation}
 \bar{\boldsymbol\theta}\leftarrow0.995\,\bar{\boldsymbol\theta}+0.005\,\boldsymbol\theta\quad\text{after every update}.
 \label{eq:ema}
 \end{equation}
 The 32 validation designs decide which weights are kept; they are evaluated every second outer step. With $e$ the relative error of \eqref{eq:err} against full GBT (for the Rayleigh--Ritz load $e$ is a signed excess, which is never negative), the number is taken from the step and weight set ($\boldsymbol\theta$ or $\bar{\boldsymbol\theta}$) with the smallest mean error of the instant answer, and the modes from the one with the smallest mean error of the Rayleigh--Ritz load,
 \begin{equation}
-k_N=\arg\min_k\frac1{32}\sum_{j}e\bigl(N_{j,1}^{(k)}\bigr),\qquad k_{\text{modes}}=\arg\min_k\frac1{32}\sum_{j}e\bigl(1/\mu_{j,1}^{(k)}\bigr).
+k_N=\arg\min_k\frac1{32}\sum_{j}e\bigl(N_{j,1}^{(k)}\bigr),\qquad k_{\text{modes}}=\arg\min_k\frac1{32}\sum_{j}e\bigl(1/\mu_{j,1}^{(k)}\bigr),
 \label{eq:select}
 \end{equation}
+where $j$ runs over the 32 validation designs, $N_{j,1}^{(k)}$ and $\mu_{j,1}^{(k)}$ are the instant answer and the largest Rayleigh--Ritz value \eqref{eq:ritz8} of design $j$ with the weights of evaluation $k$, and $k_N$, $k_{\text{modes}}$ are the evaluations whose weights are kept for the number and for the modes.
 
 \subsection{The check and its error estimate}
 For a new design the network's eight modes start a block iteration with the locally optimal block preconditioned conjugate gradient method (LOBPCG) \cite{lobpcg} in the shared space of the design (Figure~\ref{fig:tool}, bottom). Each iteration computes the residuals of the current vectors $\mathbf X=[\mathbf x_1,\dots,\mathbf x_8]$, preconditions them, and solves a Rayleigh--Ritz problem in a three-block space:
@@ -274,12 +275,12 @@ For a new design the network's eight modes start a block iteration with the loca
 (\mathbf S^{\mathsf T}\mathbf G\mathbf S)\,\mathbf c_i=\mu_i\,(\mathbf S^{\mathsf T}\mathbf K\mathbf S)\,\mathbf c_i,\qquad \mathbf X\leftarrow\mathbf S\,[\mathbf c_1,\dots,\mathbf c_8],
 \label{eq:lobpcg2}
 \end{equation}
-where $\mathbf P$ is the part of the last update that does not come from $\mathbf X$. By the Rayleigh--Ritz principle, $N=1/\mu_1$ is after every iteration an upper bound of the critical load of the reduced model. The iteration stops when the relative residual of the best vector, normalised with $\mathbf x^{\mathsf T}\mathbf K\mathbf x=1$,
+where $\mathbf X$ holds the eight current vectors, $\boldsymbol\mu$ their Rayleigh--Ritz values, $\mathbf R$ their residuals, $\mathbf W$ the preconditioned residuals (corrections), $\mathbf P$ the part of the last update that does not come from $\mathbf X$ (empty in the first iteration), $\mathbf S$ the search space, and $\mathbf c_i$, $\mu_i$ the eigenvectors and eigenvalues of the small projected problem, of which the eight largest are kept. By the Rayleigh--Ritz principle, $N=1/\mu_1$ is after every iteration an upper bound of the critical load of the reduced model. The iteration stops when the relative residual of the best vector, normalised with $\mathbf x^{\mathsf T}\mathbf K\mathbf x=1$,
 \begin{equation}
 \eta=\frac{\lVert\mathbf G\mathbf x-\mu\mathbf K\mathbf x\rVert_{\mathbf M^{-1}}}{\mu},\qquad \lVert\mathbf r\rVert_{\mathbf M^{-1}}=\sqrt{\mathbf r^{\mathsf T}\mathbf M^{-1}\mathbf r},
 \label{eq:eta}
 \end{equation}
-falls below a chosen tolerance; $\eta$ is zero only when $\mathbf x$ is an exact mode. If the tolerance were not reached after 40 iterations, the design would receive a full GBT solution. The check needs only $\mathbf K$ and $\mathbf G$ of the design, never a reference solution.
+where $\mathbf x$ is the best current vector, $\mu$ its Rayleigh quotient and $\mathbf r$ any residual vector, falls below a chosen tolerance; $\eta$ is zero only when $\mathbf x$ is an exact mode. If the tolerance were not reached after 40 iterations, the design would receive a full GBT solution. The check needs only $\mathbf K$ and $\mathbf G$ of the design, never a reference solution.
 
 \subsection{How errors are measured}
 All errors are relative to full GBT (or to Abaqus where stated),
@@ -287,39 +288,39 @@ All errors are relative to full GBT (or to Abaqus where stated),
 e=\frac{\lvert N-N_{\text{ref}}\rvert}{N_{\text{ref}}}\times100\pc,
 \label{eq:err}
 \end{equation}
-and an error estimate is called safe for a design when $\eta\ge e$. Mode shapes are compared with the modal assurance criterion \cite{mac},
+where $N$ is the predicted load and $N_{\text{ref}}$ the reference load; an error estimate is called safe for a design when $\eta\ge e$. Mode shapes are compared with the modal assurance criterion \cite{mac},
 \begin{equation}
 \mathrm{MAC}(\mathbf u_a,\mathbf u_b)=\frac{(\mathbf u_a^{\mathsf T}\mathbf u_b)^2}{(\mathbf u_a^{\mathsf T}\mathbf u_a)(\mathbf u_b^{\mathsf T}\mathbf u_b)},
 \label{eq:mac}
 \end{equation}
-computed from the in-plane displacements of all nodes along the length, so that 1 means the same shape. Whether an error indicator ranks the designs correctly is measured by the Spearman rank correlation between the indicator and the true error,
+where $\mathbf u_a$ and $\mathbf u_b$ are the two modes written as vectors of the in-plane displacements of all nodes at all integration points along the length; MAC is 1 for the same shape (whatever its size or sign) and 0 for unrelated shapes. Whether an error indicator ranks the designs correctly is measured by the Spearman rank correlation between the indicator and the true error,
 \begin{equation}
-\rho_s=1-\frac{6\sum_i d_i^2}{n(n^2-1)},
+\rho_s=1-\frac{6\sum_i d_i^2}{n_d(n_d^2-1)},
 \label{eq:spearman}
 \end{equation}
-where $d_i$ is the difference between the ranks of design $i$ in the two lists (no ties). For the error bands of Section~\ref{sec:dev}, an ensemble of $E=5$ networks gives the mean and spread
+where $n_d$ is the number of designs and $d_i$ the difference between the ranks of design $i$ in the two lists (no ties); $\rho_s=1$ means the same order, 0 no relation. For the error bands of Section~\ref{sec:dev}, an ensemble of $E=5$ networks gives the mean and spread
 \begin{equation}
 \hat N=\frac1E\sum_{m=1}^{E}N^{(m)},\qquad \hat\sigma=\Bigl[\frac1{E-1}\sum_{m=1}^{E}\bigl(N^{(m)}-\hat N\bigr)^2\Bigr]^{1/2},
 \label{eq:ens}
 \end{equation}
-and split conformal prediction \cite{conformal} scales the spread on a calibration set of $n$ designs not used in training:
+where $N^{(m)}$ is the answer of member $m$, $\hat N$ the ensemble answer and $\hat\sigma$ the spread, and split conformal prediction \cite{conformal} scales the spread on a calibration set of $n_c$ designs not used in training:
 \begin{equation}
-s_i=\frac{\lvert N_i-\hat N_i\rvert}{\hat\sigma_i},\qquad \hat q=s_{(\lceil (n+1)(1-\alpha)\rceil)},\qquad N\in\left[\hat N-\hat q\,\hat\sigma,\ \hat N+\hat q\,\hat\sigma\right],
+s_i=\frac{\lvert N_i-\hat N_i\rvert}{\hat\sigma_i},\qquad \hat q=s_{(\lceil (n_c+1)(1-\alpha)\rceil)},\qquad N\in\left[\hat N-\hat q\,\hat\sigma,\ \hat N+\hat q\,\hat\sigma\right],
 \label{eq:conformal}
 \end{equation}
-where $s_{(k)}$ is the $k$-th smallest score and $1-\alpha$ the target coverage (90 or 95\pc). The coverage of a band is the share of test designs whose true value lies inside it.
+where $s_i$ is the score of calibration design $i$ (its error measured in units of the spread), $N_i$ its GBT load, $s_{(k)}$ the $k$-th smallest score, $\lceil\cdot\rceil$ rounding up, $\hat q$ the scaling factor and $1-\alpha$ the target coverage (90 or 95\pc). The coverage of a band is the share of test designs whose true value lies inside it.
 
 The Gaussian process (GP) used for comparison \cite{gp,sklearn} works on $y=\log\Ncr$ with the scaled inputs \eqref{eq:scale} and the kernel
 \begin{equation}
-k(\hat{\mathbf p},\hat{\mathbf p}')=c^2\exp\Bigl(-\frac12\sum_{d=1}^{2}\frac{(\hat p_d-\hat p'_d)^2}{\ell_d^2}\Bigr)+\sigma_n^2\,\delta_{\hat{\mathbf p}\hat{\mathbf p}'},
+k(\hat{\mathbf p},\hat{\mathbf p}')=\sigma_f^2\exp\Bigl(-\frac12\sum_{d=1}^{2}\frac{(\hat p_d-\hat p'_d)^2}{\ell_d^2}\Bigr)+\sigma_n^2\,\delta_{\hat{\mathbf p}\hat{\mathbf p}'},
 \label{eq:kernel}
 \end{equation}
-whose parameters $c$, $\ell_d$, $\sigma_n$ are fitted by maximising the marginal likelihood of the labelled designs. For a new design, with $\mathbf k_*$ the kernel values to the labelled designs and $\mathbf K_y$ their kernel matrix,
+where $\hat{\mathbf p}$ and $\hat{\mathbf p}'$ are two designs, $\sigma_f^2$ the signal variance, $\ell_d$ the correlation length of input $d$, $\sigma_n^2$ a small noise variance and $\delta_{\hat{\mathbf p}\hat{\mathbf p}'}$ the Kronecker delta (1 for the same design, 0 otherwise); these parameters are fitted by maximising the marginal likelihood of the labelled designs. For a new design, with $\mathbf y$ the values $\log\Ncr$ of the labelled designs, $\mathbf k_*$ the kernel values between the new design and the labelled designs and $\mathbf K_y$ the kernel matrix of the labelled designs,
 \begin{equation}
-m(\hat{\mathbf p})=\mathbf k_*^{\mathsf T}\mathbf K_y^{-1}\mathbf y,\qquad \sigma^2(\hat{\mathbf p})=k(\hat{\mathbf p},\hat{\mathbf p})-\mathbf k_*^{\mathsf T}\mathbf K_y^{-1}\mathbf k_*,\qquad \Ncr\approx e^{m},
+y_*(\hat{\mathbf p})=\mathbf k_*^{\mathsf T}\mathbf K_y^{-1}\mathbf y,\qquad \sigma_*^2(\hat{\mathbf p})=k(\hat{\mathbf p},\hat{\mathbf p})-\mathbf k_*^{\mathsf T}\mathbf K_y^{-1}\mathbf k_*,\qquad \Ncr\approx e^{y_*},
 \label{eq:gp}
 \end{equation}
-and the $\pm2\sigma$ band covers a design when $\lvert\log(e^{m}/N_{\text{ref}})\rvert\le2\sigma$. Finally, a method with offline time $T_{\text{off}}$ and time $t$ per design pays off against a method with time $t_{\text{ref}}$ per design (and no offline time) after
+where $y_*$ is the predicted $\log\Ncr$ and $\sigma_*$ its standard deviation (the GP's own uncertainty); the $\pm2\sigma$ band covers a design when $\lvert y_*-\log N_{\text{ref}}\rvert\le2\sigma_*$. Finally, a method with offline time $T_{\text{off}}$ (labels, training) and time $t$ per design pays off against a method with time $t_{\text{ref}}$ per design and no offline time after
 \begin{equation}
 n^{*}=\frac{T_{\text{off}}}{t_{\text{ref}}-t}
 \label{eq:breakeven}
@@ -367,7 +368,7 @@ Date & Attempt and result & What it showed \\
 \mathcal L_0=-\sum_{i=1}^{3}\frac{\mu_i}{\lvert\mu_i\rvert_{\text{const}}}+\sum_{i=1}^{3}\Bigl(\log N_i-\log\frac1{\mu_{i,\text{const}}}\Bigr)^2 .
 \label{eq:loss0}
 \end{equation}
-It worked for one panel within a minute (0.2\pc), but for 8--32 panels the error was still 15--140\pc{} after 2000 steps of the Adam optimiser \cite{adam}. Eigen-iteration targets, a wavenumber preconditioner, GBT modes as a guide and the quasi-Newton method L-BFGS \cite{lbfgs} were all slow. The reason, found on 26 October, lay in the numbers: in mode coordinates the condition number of $\mathbf K$ was between $10^{9}$ and $10^{19}$. Energy-whitened coordinates reduced an eigen-iteration from about 150 to 7--13 steps; together with the function decoder and natural-gradient training, the instant error on unseen clamped panels with symmetry sides fell from 10\pc{} to 5.0\pc, and a 12-step check from its modes reached 0.54\pc. For the periodic cell with simply supported ends, the case of the GBT paper, the same network reached 3.65\pc{} instantly (9.77\pc{} at most) and 0.22\pc{} after 12 check steps.
+where $\mu_i$ are the Rayleigh--Ritz values \eqref{eq:ritz8} of the candidates, the subscript ``const'' marks a copy that is held constant when the gradient is taken, and $N_i$ are the loads of the head \eqref{eq:head}. It worked for one panel within a minute (0.2\pc), but for 8--32 panels the error was still 15--140\pc{} after 2000 steps of the Adam optimiser \cite{adam}. Eigen-iteration targets, a wavenumber preconditioner, GBT modes as a guide and the quasi-Newton method L-BFGS \cite{lbfgs} were all slow. The reason, found on 26 October, lay in the numbers: in mode coordinates the condition number of $\mathbf K$ was between $10^{9}$ and $10^{19}$. Energy-whitened coordinates reduced an eigen-iteration from about 150 to 7--13 steps; together with the function decoder and natural-gradient training, the instant error on unseen clamped panels with symmetry sides fell from 10\pc{} to 5.0\pc, and a 12-step check from its modes reached 0.54\pc. For the periodic cell with simply supported ends, the case of the GBT paper, the same network reached 3.65\pc{} instantly (9.77\pc{} at most) and 0.22\pc{} after 12 check steps.
 
 \paragraph{Data instead of physics} In between, on 25 October, I tried the opposite: a supervised network trained on the three lowest GBT loads of 160 designs. As a replacement for the physics check of Paper~1 I trained an ensemble of five such networks from different random starts \cite{deepens} and scaled the spread of their answers to an error band by split conformal prediction \cite{conformal}. In this method the scaling factor is fixed on a separate set of designs not used in training (the ``split''), so that the band should contain the true value for 90\pc{} (or 95\pc) of new designs. The network reached 10--16\pc, worse than a Gaussian process (GP) \cite{gp} (9.3\pc); adding the GBT energy of 200 unlabelled designs, as in physics-reinforced reduced models \cite{prnn}, did not help (16.1\pc). The bands were far too wide ($\pm$46--81\pc) and still slightly below their target: they contained the true value for 84--88\pc{} of the 32 test designs instead of 90 or 95\pc.
 
@@ -478,7 +479,7 @@ Most of the time of a check is spent on the pre-buckling state of the new design
 \lambda_1\ \ge\ \rho-\frac{\varepsilon^2}{\nu-\rho}.
 \label{eq:kt}
 \end{equation}
-It is not a guarantee here, because $\nu$ requires the second eigenvalue, which is only estimated, and on six designs it was still 14\pc{} wide after five iterations (2.9\pc{} after twelve) while costing 5--30\,s per design, more than the check itself. The tool therefore gives a one-sided result: an upper bound with an error estimate.
+where $\lambda_1$ is the lowest eigenvalue (here the critical load), $\rho$ the Rayleigh quotient of the current vector, $\varepsilon$ the norm of its residual and $\nu$ a value below the second eigenvalue $\lambda_2$. It is not a guarantee here, because $\nu$ requires the second eigenvalue, which is only estimated, and on six designs it was still 14\pc{} wide after five iterations (2.9\pc{} after twelve) while costing 5--30\,s per design, more than the check itself. The tool therefore gives a one-sided result: an upper bound with an error estimate.
 
 For the error estimate I compared three candidates built from the residual. The squared residual was close to the true error but not safe (too small in 10\pc{} of the cases after five steps); the squared residual divided by the gap to the next eigenvalue was safe but 5--90 times too large. The plain relative residual $\eta$ worked (Figure~\ref{fig:check}b): in 760 check runs (the eight networks with and without labels on their 40 test designs, plus three label counts of the cross-ply network), each compared with full GBT after 0, 1, 3, 5 and 12 iterations, it was never below the true error (3800 of 3800 comparisons), it is conservative by a factor of 3--11 in the median, and its rank correlation with the true error reaches 0.88, equally with and without labels. For comparison, the standard deviation $\sigma$ of a GP is often used as an error indicator. Its rank correlation with the GP's own error was weak (0.06--0.47), and for the cross-ply network with symmetry sides its $\pm2\sigma$ band covered only 60--62\pc{} of the designs with 10--20 labels instead of about 95\pc; with 40 and 120 labels it covered 97.5\pc. The limit of $\eta$ is that it measures the iteration error inside the reduced space, not the fixed error of that space against full GBT (at most 0.49\pc, 0.06\pc{} on average). It is an observed bound, not a proven one.
 

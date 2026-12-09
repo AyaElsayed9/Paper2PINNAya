@@ -103,3 +103,4 @@ the log-load term (train_ritz_ng_full, w = 1 / 0.25); text, terms table and flow
     unit norm); M-bar = average over the 64 panels of the cross-section stiffness of a sine shape at the half-waves
     25, 60 and 150 mm (local, distortional, global; each normalised by its trace), so the POD keeps the shapes that
     matter for the strain energy, not just the largest displacements.
+**STATUS 9 Dec evening: comment 15 APPLIED; every symbol of every equation now defined after the equation; POD attribution fixed (Eq. 6 = standard weighted POD [Liang et al.]; Shin & Kim only as related idea); symbol clashes removed (Ritz loads N^RR vs head loads N, k_max, n_x, n_d, n_c, GP y_*/sigma_*, label switch chi).**

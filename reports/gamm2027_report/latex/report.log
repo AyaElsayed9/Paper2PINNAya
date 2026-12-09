@@ -1,4 +1,4 @@
-This is pdfTeX, Version 3.141592653-2.6-1.40.25 (TeX Live 2023/Debian) (preloaded format=pdflatex 2026.11.19)  9 DEC 2026 17:48
+This is pdfTeX, Version 3.141592653-2.6-1.40.25 (TeX Live 2023/Debian) (preloaded format=pdflatex 2026.11.19)  9 DEC 2026 21:58
 entering extended mode
  restricted \write18 enabled.
  %&-line parsing enabled.
@@ -951,7 +951,7 @@ LaTeX Font Info:    Trying to load font information for U+fplmbb on input line
 216.
  (/usr/share/texlive/texmf-dist/tex/latex/psnfss/ufplmbb.fd
 File: ufplmbb.fd 2003/10/30 Fontinst v1.914 font definitions for U/fplmbb.
-)
+) [6]
 (./flowchart.tex
 LaTeX Font Info:    Trying to load font information for T1+phv on input line 17
 .
@@ -979,76 +979,76 @@ LaTeX Font Info:    Font shape `T1/phv/m/n' will be
 LaTeX Font Info:    Font shape `T1/phv/m/n' will be
 (Font)              scaled to size 4.49997pt on input line 56.
 )
-[6] [7] [8]
-<fig_history.pdf, id=318, 388.75984pt x 288.54489pt>
+[7] [8] [9]
+<fig_history.pdf, id=328, 388.75984pt x 288.54489pt>
 File: fig_history.pdf Graphic file (type pdf)
 <use fig_history.pdf>
-Package pdftex.def Info: fig_history.pdf  used on input line 335.
+Package pdftex.def Info: fig_history.pdf  used on input line 336.
 (pdftex.def)             Requested size: 460.93466pt x 342.11786pt.
- [9] [10 <./fig_history.pdf>] [11]
-<fig_curves.pdf, id=369, 378.21301pt x 162.3817pt>
+ [10] [11 <./fig_history.pdf>] [12] [13]
+<fig_curves.pdf, id=387, 378.21301pt x 162.3817pt>
 File: fig_curves.pdf Graphic file (type pdf)
 <use fig_curves.pdf>
-Package pdftex.def Info: fig_curves.pdf  used on input line 426.
+Package pdftex.def Info: fig_curves.pdf  used on input line 427.
 (pdftex.def)             Requested size: 460.93466pt x 197.90962pt.
- [12]
-<fig_experts.pdf, id=379, 408.64464pt x 199.36346pt>
+<fig_experts.pdf, id=390, 408.64464pt x 199.36346pt>
 File: fig_experts.pdf Graphic file (type pdf)
 <use fig_experts.pdf>
-Package pdftex.def Info: fig_experts.pdf  used on input line 436.
+Package pdftex.def Info: fig_experts.pdf  used on input line 437.
 (pdftex.def)             Requested size: 460.93466pt x 224.8826pt.
- [13 <./fig_curves.pdf> <./fig_experts.pdf>]
-<fig_training.pdf, id=422, 383.39676pt x 183.03325pt>
+<fig_training.pdf, id=392, 383.39676pt x 183.03325pt>
 File: fig_training.pdf Graphic file (type pdf)
 <use fig_training.pdf>
-Package pdftex.def Info: fig_training.pdf  used on input line 445.
+Package pdftex.def Info: fig_training.pdf  used on input line 446.
 (pdftex.def)             Requested size: 460.93466pt x 220.0605pt.
-<fig_parity.pdf, id=425, 386.96303pt x 162.43771pt>
+<fig_parity.pdf, id=395, 386.96303pt x 162.43771pt>
 File: fig_parity.pdf Graphic file (type pdf)
 <use fig_parity.pdf>
-Package pdftex.def Info: fig_parity.pdf  used on input line 454.
+Package pdftex.def Info: fig_parity.pdf  used on input line 455.
 (pdftex.def)             Requested size: 460.93466pt x 193.49907pt.
-<fig_errmap.pdf, id=426, 408.55382pt x 159.5143pt>
+<fig_errmap.pdf, id=396, 408.55382pt x 159.5143pt>
 File: fig_errmap.pdf Graphic file (type pdf)
 <use fig_errmap.pdf>
-Package pdftex.def Info: fig_errmap.pdf  used on input line 461.
+Package pdftex.def Info: fig_errmap.pdf  used on input line 462.
 (pdftex.def)             Requested size: 460.93466pt x 179.97398pt.
-<fig_modes.pdf, id=428, 401.69325pt x 197.76418pt>
+<fig_modes.pdf, id=398, 401.69325pt x 197.76418pt>
 File: fig_modes.pdf Graphic file (type pdf)
 <use fig_modes.pdf>
-Package pdftex.def Info: fig_modes.pdf  used on input line 470.
+Package pdftex.def Info: fig_modes.pdf  used on input line 471.
 (pdftex.def)             Requested size: 460.93466pt x 226.93211pt.
- [14 <./fig_training.pdf>] [15 <./fig_parity.pdf> <./fig_errmap.pdf>]
-<fig_check.pdf, id=494, 388.75984pt x 171.01369pt>
+ [14 <./fig_curves.pdf>]
+[15 <./fig_experts.pdf> <./fig_training.pdf>] [16 <./fig_parity.pdf> <./fig_err
+map.pdf>]
+<fig_check.pdf, id=503, 388.75984pt x 171.01369pt>
 File: fig_check.pdf Graphic file (type pdf)
 <use fig_check.pdf>
-Package pdftex.def Info: fig_check.pdf  used on input line 487.
+Package pdftex.def Info: fig_check.pdf  used on input line 488.
 (pdftex.def)             Requested size: 460.93466pt x 202.7651pt.
-<fig_iters.pdf, id=496, 244.14363pt x 134.92438pt>
+<fig_iters.pdf, id=505, 244.14363pt x 134.92438pt>
 File: fig_iters.pdf Graphic file (type pdf)
 <use fig_iters.pdf>
-Package pdftex.def Info: fig_iters.pdf  used on input line 496.
+Package pdftex.def Info: fig_iters.pdf  used on input line 497.
 (pdftex.def)             Requested size: 304.21855pt x 168.13623pt.
 
 
 Package hyperref Warning: Token not allowed in a PDF string (Unicode):
-(hyperref)                removing `\leavevmode@ifvmode' on input line 501.
+(hyperref)                removing `\leavevmode@ifvmode' on input line 502.
 
 
 Package hyperref Warning: Token not allowed in a PDF string (Unicode):
 (hyperref)                \kern 1.82538pt
-(hyperref)                removed on input line 501.
+(hyperref)                removed on input line 502.
 
-[16 <./fig_modes.pdf> <./fig_check.pdf>] [17 <./fig_iters.pdf>]
-Underfull \hbox (badness 1675) in paragraph at lines 555--555
+[17 <./fig_modes.pdf>] [18 <./fig_check.pdf> <./fig_iters.pdf>]
+Underfull \hbox (badness 1675) in paragraph at lines 556--556
 []|\T1/ppl/m/n/10 (+20) physics check $\OMS/zplm/m/n/10 ^^@\OT1/ppl/m/n/10 (+20
 ) 15 %\OT1/zplm/m/n/10 /[] \OT1/ppl/m/n/10 (+20) %$\T1/ppl/m/n/10 (+20) , en-se
 m-ble,
  []
 
-[18]
+[19]
 LaTeX Font Info:    Trying to load font information for T1+cmtt on input line 5
-73.
+74.
  (/usr/share/texlive/texmf-dist/tex/latex/base/t1cmtt.fd
 File: t1cmtt.fd 2023/04/13 v2.5m Standard LaTeX font definitions
 )
@@ -1056,7 +1056,7 @@ Package microtype Info: Loading generic protrusion settings for font family
 (microtype)             `cmtt' (encoding: T1).
 (microtype)             For optimal results, create family-specific settings.
 (microtype)             See the microtype manual for details.
- [19{/usr/share/texmf/fonts/enc/dvips/cm-super/cm-super-t1.enc}] [20] [21] (./r
+ [20] [21{/usr/share/texmf/fonts/enc/dvips/cm-super/cm-super-t1.enc}] [22] (./r
 eport.aux)
  ***********
 LaTeX2e <2023-11-01> patch level 1
@@ -1066,11 +1066,11 @@ Package rerunfilecheck Info: File `report.out' has not changed.
 (rerunfilecheck)             Checksum: 3A57D44E3AEAB6E00A348A3931FA16BF;4413.
  ) 
 Here is how much of TeX's memory you used:
- 28160 strings out of 476106
- 518849 string characters out of 5793932
- 1978975 words of memory out of 5000000
+ 28166 strings out of 476106
+ 518903 string characters out of 5793932
+ 1977975 words of memory out of 5000000
  48978 multiletter control sequences out of 15000+600000
- 659254 words of font info for 526 fonts, out of 8000000 for 9000
+ 659472 words of font info for 529 fonts, out of 8000000 for 9000
  59 hyphenation exceptions out of 8191
  84i,14n,87p,1483b,1045s stack positions out of 10000i,1000n,20000p,200000b,200000s
 </usr/share/texlive/texmf-dist/fonts/type1/public/amsfonts/cm/cmbsy10.pfb></u
@@ -1088,10 +1088,10 @@ mf-dist/fonts/type1/urw/helvetic/uhvb8a.pfb></usr/share/texlive/texmf-dist/font
 s/type1/urw/helvetic/uhvr8a.pfb></usr/share/texlive/texmf-dist/fonts/type1/urw/
 palatino/uplb8a.pfb></usr/share/texlive/texmf-dist/fonts/type1/urw/palatino/upl
 r8a.pfb></usr/share/texlive/texmf-dist/fonts/type1/urw/palatino/uplri8a.pfb>
-Output written on report.pdf (21 pages, 727510 bytes).
+Output written on report.pdf (22 pages, 736510 bytes).
 PDF statistics:
- 704 PDF objects out of 1000 (max. 8388607)
- 595 compressed objects within 6 object streams
- 150 named destinations out of 1000 (max. 500000)
+ 717 PDF objects out of 1000 (max. 8388607)
+ 606 compressed objects within 7 object streams
+ 151 named destinations out of 1000 (max. 500000)
  109852 words of extra memory for PDF output out of 128383 (max. 10000000)
 
