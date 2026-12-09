@@ -192,6 +192,8 @@ function show(r) {
     $("n-full-d").textContent = `check is ${(100 * (r.N_check / r.N_full - 1)).toFixed(2)} % above, instant ${(100 * (r.N_head / r.N_full - 1)).toFixed(2)} %`;
   } else { $("n-full").textContent = "–"; $("n-full-d").textContent = "tick the option to compute"; }
   setStatus(`Done: matrices ${r.t_matrices} s, check ${r.t_check} s. Panel length ${r.length.toFixed(1)} mm.` + (r.in_range ? "" : " Design outside the trained range."));
+  const sb = document.querySelector('#mode-which button[data-v="start"]');
+  sb.textContent = r.start === "random" ? "random start" : "network mode";
   S.checked.push({ layup: r.layup, side: r.side, bs: r.bs, beta: r.beta, N: r.N_check, full: r.N_full });
   drawMode(); update();
 }
@@ -246,7 +248,7 @@ function drawMode() {
     el("path", { d: path(w.map((i) => [px(X[i][0] + amp * U[i][0]), py(X[i][1] + amp * U[i][1])])), fill: "none", stroke: key === "check" ? C.chk : C.net, "stroke-width": 1.8 }, svg);
   }
   $("mode-section-note").textContent = `Deformed cross-section at ${m.z_peak.toFixed(0)} mm from the loaded end, where the displacement is largest (grey: undeformed).` +
-    (key === "start" ? " Network mode: lowest Rayleigh–Ritz vector of its eight candidates." : "");
+    (key === "start" ? (r.start === "random" ? " Starting mode: best combination of the eight random vectors." : " Network mode: best combination of the network's eight candidate modes, before any GBT iteration.") : "");
   const W = m["skin_" + key], sx = m.skin_x, sz = m.skin_z;
   const L = cv.width, H = cv.height, xmax = sx[sx.length - 1], zmax = sz[sz.length - 1];
   for (let j = 0; j < sz.length; j++) {
