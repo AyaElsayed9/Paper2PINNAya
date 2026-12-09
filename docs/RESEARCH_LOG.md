@@ -2702,3 +2702,4 @@ important ML figures.
 * Design loop plan: docs/DESIGN_LOOP_PLAN.md (screen with the network, certify finalists with the check, brute
   force full GBT as reference). Not run yet.
 - 2026-12-04 pm: flowchart redrawn in the style of Paper 1 Fig. 3 (drawn network, equations in boxes, decision diamonds, training loop on top, online use below); orange removed from all report figures and the GUI (network colour now magenta #9c3d7a, Paper 1 PINN grey, error map BuPu).
+- 2026-12-09: GUI 'Failed to fetch' on Aya's Windows laptop (server stopped during the check; her design pm45 periodic 172.25/2.07 runs fine here: instant 11.94, check 11.94 in 4 it., full GBT 11.92). Likely the Windows/Anaconda OpenMP double-load crash; app.py now sets KMP_DUPLICATE_LIB_OK, logs errors to tool/tool_errors.log, and the page says when the server has stopped.

@@ -10,7 +10,12 @@ const C = { ink: "#1b2733", net: "#9c3d7a", chk: "#1baf7a", gbt: "#2a78d6", mute
 const fmt = (v, d = 2) => (v == null || !isFinite(v) ? "–" : v.toFixed(d));
 
 async function api(path, body) {
-  const r = await fetch(path, body === undefined ? {} : { method: "POST", body: typeof body === "string" ? body : JSON.stringify(body) });
+  let r;
+  try {
+    r = await fetch(path, body === undefined ? {} : { method: "POST", body: typeof body === "string" ? body : JSON.stringify(body) });
+  } catch (e) {
+    throw new Error("The tool is not answering: it has stopped. Look at the terminal window for the message, then start it again with python tool\\app.py.");
+  }
   const ct = r.headers.get("Content-Type") || "";
   const data = ct.includes("json") ? await r.json() : await r.text();
   if (!r.ok) throw new Error(data.error || data);

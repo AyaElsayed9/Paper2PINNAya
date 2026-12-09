@@ -17,3 +17,4 @@ runs/**/*_ckpt.pt*
 runs/experts/symmetry_crossply_SS_v2_nnres_L120.pt
 manuscript/figp/
 tool/.cache/
+tool/tool_errors.log

@@ -7,6 +7,12 @@ for the rest of the repository.
 """
 from __future__ import annotations
 
+import os
+
+# Windows with Anaconda: torch and numpy can each bring their own OpenMP library, and the second one stops the
+# whole program at the first heavy computation ("OMP: Error #15"). This setting lets both load.
+os.environ.setdefault("KMP_DUPLICATE_LIB_OK", "TRUE")
+
 import csv
 import io
 import json
@@ -39,8 +45,11 @@ def run_job(jid, args):
                            tol=float(args.get("tol", 0.05)), full_gbt=bool(args.get("full_gbt")),
                            start=args.get("start", "network"), progress=progress)
         job.update(state="done", result=res)
-    except Exception as exc:                                  # report the error to the page
-        job.update(state="error", error=f"{type(exc).__name__}: {exc}", trace=traceback.format_exc())
+    except Exception as exc:                                  # report the error to the page and the console
+        tb = traceback.format_exc()
+        print(tb, flush=True)
+        (HERE / "tool_errors.log").open("a").write(tb + "\n")
+        job.update(state="error", error=f"{type(exc).__name__}: {exc}", trace=tb)
 
 
 class Handler(BaseHTTPRequestHandler):
