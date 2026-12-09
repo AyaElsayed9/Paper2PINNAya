@@ -2718,3 +2718,12 @@ important ML figures.
 * Symbols renamed so each has one meaning: strain energy 𝒰, 𝒰_G; Gauss weights ϖ_p; gradient operators Γ_z, Γ_s; design inputs ξ; POD metric Ω and SVD Ξ Λ Υᵀ; dictionary ψ_f; Cholesky factor L (C, D, B stay the GBT matrices); whitened coordinates x̃, network outputs X̃, projector Π; whitened residual r̃_i; biases b; function code v_f; 8×8 matrices K_8, G_8; loss 𝒥 (physics and hybrid written separately); Adam constants written as numbers; outer step τ; LOBPCG vectors Y, corrections Δ, search space V; conformal scores κ_j; ensemble index ι; Spearman δ_j; GP covariance 𝒞 with σ_0², ϑ_1, ϑ_2, σ_noise²; MAC vectors ζ; derivative orders d, d′ (e is the relative error); Paper 1 check written with N_new, N_prev; Kato–Temple written in loads.
 * Fixed one wrong sentence: a GBT eigen-step lowers the load N(x), it does not lower the Rayleigh quotient μ (μ goes up).
 * Flowchart updated to the same symbols. Report now 23 pages.
+- 2026-12-09 late: Aya found "16 end splines" wrong (final d2 uses up to 24 per end over 2.5 b_s, spacing >= 1.5 hx;
+  16 was replaced on 5 Nov). She asked for a full re-check of the report against this log. Done against the log, the
+  code (epinn.py, dictionary.py, basis.py, ritzspace.py, train_epinn.py, run_expert.sh, error_indicator.py,
+  cost_study_summary.py, solver) and result files; 18 further points found (comments 17-33 in
+  docs/report_comments_pending.md), the most important: shared-space load is not an upper bound of full GBT
+  (7 of 1064 slightly below); symmetry cell is two pitches wide, not half; Paper 1 flagged panels went to an
+  ensemble first; labels are converged reduced-space solutions; "guarantee" overclaims; 256 validation GBT solves
+  not counted in the cost table. Timing measured: load head 0.05 ms, head + 8 modes 1.55 ms per design.
+  Not applied yet (Aya edits all comments together).

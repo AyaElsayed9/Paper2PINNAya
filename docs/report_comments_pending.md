@@ -104,3 +104,50 @@ the log-load term (train_ritz_ng_full, w = 1 / 0.25); text, terms table and flow
     25, 60 and 150 mm (local, distortional, global; each normalised by its trace), so the POD keeps the shapes that
     matter for the strain energy, not just the largest displacements.
 **STATUS 9 Dec evening: comment 15 APPLIED; every symbol of every equation now defined after the equation; POD attribution fixed (Eq. 6 = standard weighted POD [Liang et al.]; Shin & Kim only as related idea); symbol clashes removed (Ritz loads N^RR vs head loads N, k_max, n_x, n_d, n_c, GP y_*/sigma_*, label switch chi).**
+
+## Comments of 9 Dec 2026 (pending, not applied yet)
+16. Eq. (7), end splines: the report says "16 cubic B-splines" — WRONG. 16 (e16s15) was replaced on 5 Nov (round 5)
+    by e24s15: up to 24 splines per end over 2.5 b_s, spacing never below 1.5 x solver span; fewer on short panels.
+    Fix the text and write the whole dictionary as equations (end factor (z/a)^r0 (1-z/a)^ra, end splines with
+    knots, spacing, number that fit, dropped first splines), with the reasons for 11 waves / 25-1006 mm / 24 splines.
+17-33. Full re-check of the report against RESEARCH_LOG, code and result files (9 Dec, late). Pending, not applied.
+    Wrong facts:
+    17. Sec 3.2: "critical load of the shared space is an upper bound of full GBT" - wrong. It bounds the reduced model
+        only; the shared basis is not exactly a subspace of full GBT (7 of 1064 labels slightly below, min -0.005 %;
+        cross-ply: 70 of 152 labels up to 0.04 % below). Mean +0.061 %, max +0.49 % stays.
+    18. Table 2 "symmetry line (half pitch)" - wrong: both cells are two pitches wide (W = 2 b_s in the solver); only
+        the side-edge condition differs (symmetry U1 = UR2 = UR3 = 0, or periodic tie).
+    19. Sec 1: Paper 1 flagged panels did not go straight to Abaqus: flagged -> deep ensemble (E = 10, CoV) -> Abaqus
+        only if CoV > 5 % (84 % fast, 10.4 % re-solved PINN, 5.6 % Abaqus).
+    20. Terms table / abstract: a "label" is not the full GBT solution but the converged solution in the shared space
+        (LOBPCG, 8 vectors, 400 iterations; within 0.04 % of full GBT). The GP uses the full GBT loads.
+    21. "within a millisecond ... and eight candidate shapes" / flowchart "<1 ms": the load head takes ~0.05 ms, the
+        eight shapes 1.5-2.7 ms (2.7 ms on 9 Nov, 1.55 ms measured today).
+    22. Limitations: "it is a guarantee, not a speed-up" - overclaims (reason "certified" was dropped on 26 Nov). Use
+        "a check, not a speed-up".
+    23. Limitations: not only the periodic condition, also the symmetry condition fixes the width. The +2.8-4.0 % /
+        +21-160 % values were computed by removing S_ss from G (approximation of a free panel; periodic, b_s 150 and
+        285.5, beta 1.5), not with a truly free panel: say so.
+    24. Cost table: weights of every network (also physics only) were chosen on 32 validation designs with full GBT
+        values = 256 full GBT solves over the eight networks, not counted ("0 GBT solves"). Add or state.
+    25. Eq. (6): only the conventional block (120 modes) is energy-weighted; shear (60) and Mindlin (30 + 30) blocks
+        are plain POD, plus 1 axial mode. Metric = SUM of the stiffness at the three half-waves (each / trace).
+        Snapshot panels were from the first design space (b_s 150-285.5 mm, random lay-ups).
+    26. "K and G have the same size for every design": the layout is fixed, but short panels have fewer end splines
+        (only those that fit in half the panel); unused entries are left out per design.
+    27. Whitening: one block per wavelength (sin + cos) and ONE block for all splines of each end (not per spline).
+    28. Function code v_f also contains the end-condition class (one-hot); add.
+    29. "Even on these [random lay-ups] the 12-step check reached 0.21 %": 0.21 % is the mean over the 100 mixed test
+        designs (general + industrial) of the 6 Nov pilot.
+    30. 25 Oct supervised network: trained on the three loads AND the 3-mode subspace, with the old network (no
+        whitening, linear output). Lesson "data alone with 160 designs is not enough" is misleading: the data-only
+        network with whitening + decoder later reached 1.21 % (Table 4).
+    31. Head: N1 <= N2 <= N3 is not enforced; the head gives three numbers trained on the three lowest loads.
+    32. GP: normalize_y (y centred and scaled) missing from Eq. (32).
+    33. Notation: the report uses z along the panel and P_zz, P_ss, P_zs; the GBT paper uses x along the member and
+        S_xx, S_ss, S_xs (z = wall normal). Align with the GBT paper.
+    Checked and correct: all numbers of Tables 3-6 and the abstract, Sec. 4 history numbers, Figs. 5-12 statements,
+    training settings (30 outer x 10 epochs, batch 16, lr 1e-3 -> 1e-5 cosine, EMA 0.995, weights 1 / 0.25,
+    validation every 2nd step, selection rules), architecture (4 x 256 SiLU, linear head, decoder, 0.5 M parameters),
+    eigen-step span, losses, eta, LOBPCG, 40-iteration fallback, GP kernel, Kato-Temple, constant-width table values,
+    Paper 1 numbers, GBT-vs-Abaqus numbers, literature descriptions.
