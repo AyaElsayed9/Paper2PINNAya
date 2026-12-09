@@ -76,3 +76,5 @@ Option A (7 Nov): plain data model for N_cr (GP / MLP, same 38 inputs, 1000 labe
 5. Later phases: surrogate and uncertainty (3), Koiter imperfection sensitivity in GBT (4), figures and manuscript (5).
 * 4 Dec: progress report revised, all 11 comments applied, 15 pages, 31 verified references, 6 new figures + detailed flowchart (reports/gamm2027_report/Paper2_progress_report_Elsayed.pdf). Next (Aya): choose journal, write Paper 2; tool GUI plan proposed, waiting for her go.
 * 4 Dec pm: report rewritten (17 pages, plain-language background, terms, lessons and scope tables, design-space and loss figures, Kato-Temple wording corrected); GBT+ML literature done (none uses GBT in the loss or as a check); GUI in tool/ (python tool/app.py); design-loop plan in docs/DESIGN_LOOP_PLAN.md (not run). Next: Aya's go for the design-loop pilot; journal choice.
+
+* 2026-12-09: report revised — every equation cited, symbols made unique (see RESEARCH_LOG). PDF: reports/gamm2027_report/Paper2_progress_report_Elsayed.pdf (23 pages).
