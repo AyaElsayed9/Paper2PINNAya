@@ -105,7 +105,7 @@ In GBT the displacement field of the cross-section is written as $\sum_k \boldsy
 U&=\frac12\int_0^a \mathbf Q^{\mathsf T}\boldsymbol{\mathcal K}\,\mathbf Q\,\mathrm dz, \label{eq:U}\\
 U_G&=\frac12\int_0^a \sum_p w_p\left[P_{zz}\,\mathbf g_z\!\cdot\!\mathbf g_z+P_{ss}\,\mathbf g_s\!\cdot\!\mathbf g_s+2P_{zs}\,\mathbf g_z\!\cdot\!\mathbf g_s\right]\mathrm dz,\qquad \mathbf g_\alpha(z,p)=\mathbf G_\alpha(p)\,\mathbf Q(z). \label{eq:UG}
 \end{align}
-The constant matrix $\boldsymbol{\mathcal K}$ collects the GBT modal stiffness matrices (in the notation of \cite{sc}, the matrices $\mathbf C$, $\mathbf D$, $\mathbf B$ and the shear terms of \cite{scshear}); $P_{zz}$, $P_{ss}$, $P_{zs}$ are the pre-buckling stress resultants of the full GBT pre-buckling analysis at the integration points $p$ of the section (weights $w_p$), which vary along $z$ because the load enters through the stringer foot; $\mathbf G_\alpha$ gives the displacement gradients in the directions $\alpha=z,s$. Buckling occurs when the second variation of $U-\lambda U_G$ vanishes. After a Ritz discretisation with amplitude vector $\mathbf x$ this gives the eigenproblem
+The constant matrix $\boldsymbol{\mathcal K}$ collects the GBT modal stiffness matrices (in the notation of \cite{sc}, the matrices $\mathbf C$, $\mathbf D$, $\mathbf B$ and the shear terms of \cite{scshear}); $P_{zz}$, $P_{ss}$, $P_{zs}$ are the pre-buckling stress resultants of the linear GBT pre-buckling analysis of the panel under the end load (its equations are given in the GBT paper \cite{gbt}) at the integration points $p$ of the section (weights $w_p$), which vary along $z$ because the load enters through the stringer foot; $\mathbf G_\alpha$ gives the displacement gradients in the directions $\alpha=z,s$. Buckling occurs when the second variation of $U-\lambda U_G$ vanishes. After a Ritz discretisation with amplitude vector $\mathbf x$ this gives the eigenproblem
 \begin{equation}
 \mathbf G\mathbf x=\mu\,\mathbf K\mathbf x,\qquad \Ncr=\frac1{\mu_{\max}},
 \label{eq:evp}
@@ -201,7 +201,7 @@ Each network (Figure~\ref{fig:tool}, top centre) has about 0.5 million parameter
 \hat p=2\,\frac{p-p_{\min}}{p_{\max}-p_{\min}}-1,
 \label{eq:scale}
 \end{equation}
-with $b_s\in[124.25, 285.5]$\,mm and $\beta\in[0.75, 3.5]$. An encoder of four layers with 256 neurons gives the design code
+with $b_s\in[124.25, 285.5]$\,mm and $\beta\in[0.75, 3.5]$, and then standardised with the mean $m_p$ and standard deviation $s_p$ of the training designs, $\tilde p=(\hat p-m_p)/s_p$; $\hat{\mathbf p}$ in \eqref{eq:enc} stands for these standardised inputs. An encoder of four layers with 256 neurons gives the design code
 \begin{equation}
 \mathbf h=\sigma\!\left(\mathbf W_4\,\sigma\!\left(\mathbf W_3\,\sigma\!\left(\mathbf W_2\,\sigma(\mathbf W_1\hat{\mathbf p}+\mathbf c_1)+\mathbf c_2\right)+\mathbf c_3\right)+\mathbf c_4\right),\qquad \sigma(t)=\frac{t}{1+e^{-t}}\ \text{(SiLU)}.
 \label{eq:enc}
@@ -243,7 +243,26 @@ the target modes $\mathbf t_1,\dots,\mathbf t_8$ are the eight best Rayleigh--Ri
 \mathcal L=\frac1{|B|}\sum_{j\in B}\left[\sum_{r=1}^{8}\omega_r\left(1-\lVert\mathbf P_{\mathbf Y_j}\hat{\mathbf t}_{j,r}\rVert^2\right)+\delta\sum_{r=1}^{8}\omega_r\left(1-\lVert\mathbf P_{\mathbf Y_j}\hat{\mathbf t}^{*}_{j,r}\rVert^2\right)+\sum_{l=1}^{3}\left(\log N_{j,l}-\log N_{j,l}^{\text{tgt}}\right)^2\right],
 \label{eq:loss}
 \end{equation}
-where $\mathbf P_{\mathbf Y}$ is the orthogonal projector onto the span of the eight network vectors, $\hat{\mathbf t}$ are the unit target vectors (whitened), $\omega_r=1$ for the three lowest targets and $0.25$ for the others, and $N_{j,l}$ the output of the load head \eqref{eq:head}. The first term asks the network to reproduce the space of the improved modes, which is the natural-gradient step of the Rayleigh quotient in the energy metric \cite{engd}; this is the physics part and needs no labels (compare the energy-based networks of \cite{deepritz,spin}). In the hybrid case ($\delta=1$) the second term adds the GBT modes $\hat{\mathbf t}^{*}$ of the labelled designs and the load targets are the GBT loads instead of the Rayleigh--Ritz loads of the step; in the physics-only case $\delta=0$. The learning rate decays from $10^{-3}$ to $10^{-5}$ along a cosine, the weights are also averaged ($\bar{\boldsymbol\theta}\leftarrow0.995\,\bar{\boldsymbol\theta}+0.005\,\boldsymbol\theta$ after each update \cite{swa}), and the 32 validation designs decide which weights are kept: the number is taken from the step where it was best on validation, and the modes from the step where they were best.
+where $\mathbf P_{\mathbf Y}$ is the orthogonal projector onto the span of the eight network vectors, $\hat{\mathbf t}$ are the unit target vectors (whitened), $\omega_r=1$ for the three lowest targets and $0.25$ for the others, and $N_{j,l}$ the output of the load head \eqref{eq:head}. The first term asks the network to reproduce the space of the improved modes, which is the natural-gradient step of the Rayleigh quotient in the energy metric \cite{engd}; this is the physics part and needs no labels (compare the energy-based networks of \cite{deepritz,spin}). In the hybrid case ($\delta=1$) the second term adds the GBT modes $\hat{\mathbf t}^{*}$ of the labelled designs and the load targets are the GBT loads instead of the Rayleigh--Ritz loads of the step; in the physics-only case $\delta=0$. Each update of the network weights $\boldsymbol\theta$ is an Adam step \cite{adam} with the gradient $\mathbf g$ of \eqref{eq:loss},
+\begin{equation}
+\mathbf m\leftarrow\beta_1\mathbf m+(1-\beta_1)\mathbf g,\quad \mathbf v\leftarrow\beta_2\mathbf v+(1-\beta_2)\mathbf g^{2},\quad \boldsymbol\theta\leftarrow\boldsymbol\theta-\gamma_k\,\frac{\mathbf m/(1-\beta_1^{t})}{\sqrt{\mathbf v/(1-\beta_2^{t})}+\epsilon},
+\label{eq:adam}
+\end{equation}
+with the default values $\beta_1=0.9$, $\beta_2=0.999$, $\epsilon=10^{-8}$ and $t$ the update count. The learning rate decays along a cosine over the $K=30$ outer steps,
+\begin{equation}
+\gamma_k=\gamma_f+\tfrac12(\gamma_0-\gamma_f)\left[1+\cos\frac{\pi(k-1)}{K-1}\right],\qquad \gamma_0=10^{-3},\ \gamma_f=10^{-5},
+\label{eq:lr}
+\end{equation}
+and an average of the weights is kept \cite{swa},
+\begin{equation}
+\bar{\boldsymbol\theta}\leftarrow0.995\,\bar{\boldsymbol\theta}+0.005\,\boldsymbol\theta\quad\text{after every update}.
+\label{eq:ema}
+\end{equation}
+The 32 validation designs decide which weights are kept; they are evaluated every second outer step. With $e$ the relative error of \eqref{eq:err} against full GBT (for the Rayleigh--Ritz load $e$ is a signed excess, which is never negative), the number is taken from the step and weight set ($\boldsymbol\theta$ or $\bar{\boldsymbol\theta}$) with the smallest mean error of the instant answer, and the modes from the one with the smallest mean error of the Rayleigh--Ritz load,
+\begin{equation}
+k_N=\arg\min_k\frac1{32}\sum_{j}e\bigl(N_{j,1}^{(k)}\bigr),\qquad k_{\text{modes}}=\arg\min_k\frac1{32}\sum_{j}e\bigl(1/\mu_{j,1}^{(k)}\bigr).
+\label{eq:select}
+\end{equation}
 
 \subsection{The check and its error estimate}
 For a new design the network's eight modes start a block iteration with the locally optimal block preconditioned conjugate gradient method (LOBPCG) \cite{lobpcg} in the shared space of the design (Figure~\ref{fig:tool}, bottom). Each iteration computes the residuals of the current vectors $\mathbf X=[\mathbf x_1,\dots,\mathbf x_8]$, preconditions them, and solves a Rayleigh--Ritz problem in a three-block space:
@@ -273,12 +292,39 @@ and an error estimate is called safe for a design when $\eta\ge e$. Mode shapes 
 \mathrm{MAC}(\mathbf u_a,\mathbf u_b)=\frac{(\mathbf u_a^{\mathsf T}\mathbf u_b)^2}{(\mathbf u_a^{\mathsf T}\mathbf u_a)(\mathbf u_b^{\mathsf T}\mathbf u_b)},
 \label{eq:mac}
 \end{equation}
-computed from the in-plane displacements of all nodes along the length, so that 1 means the same shape. Whether an error indicator ranks the designs correctly is measured by the Spearman rank correlation between the indicator and the true error. For the error bands of Section~\ref{sec:dev}, split conformal prediction \cite{conformal} uses a calibration set of $n$ designs not used in training, with the ensemble mean $\hat N$ and the ensemble spread $\hat\sigma$:
+computed from the in-plane displacements of all nodes along the length, so that 1 means the same shape. Whether an error indicator ranks the designs correctly is measured by the Spearman rank correlation between the indicator and the true error,
+\begin{equation}
+\rho_s=1-\frac{6\sum_i d_i^2}{n(n^2-1)},
+\label{eq:spearman}
+\end{equation}
+where $d_i$ is the difference between the ranks of design $i$ in the two lists (no ties). For the error bands of Section~\ref{sec:dev}, an ensemble of $E=5$ networks gives the mean and spread
+\begin{equation}
+\hat N=\frac1E\sum_{m=1}^{E}N^{(m)},\qquad \hat\sigma=\Bigl[\frac1{E-1}\sum_{m=1}^{E}\bigl(N^{(m)}-\hat N\bigr)^2\Bigr]^{1/2},
+\label{eq:ens}
+\end{equation}
+and split conformal prediction \cite{conformal} scales the spread on a calibration set of $n$ designs not used in training:
 \begin{equation}
 s_i=\frac{\lvert N_i-\hat N_i\rvert}{\hat\sigma_i},\qquad \hat q=s_{(\lceil (n+1)(1-\alpha)\rceil)},\qquad N\in\left[\hat N-\hat q\,\hat\sigma,\ \hat N+\hat q\,\hat\sigma\right],
 \label{eq:conformal}
 \end{equation}
 where $s_{(k)}$ is the $k$-th smallest score and $1-\alpha$ the target coverage (90 or 95\pc). The coverage of a band is the share of test designs whose true value lies inside it.
+
+The Gaussian process (GP) used for comparison \cite{gp,sklearn} works on $y=\log\Ncr$ with the scaled inputs \eqref{eq:scale} and the kernel
+\begin{equation}
+k(\hat{\mathbf p},\hat{\mathbf p}')=c^2\exp\Bigl(-\frac12\sum_{d=1}^{2}\frac{(\hat p_d-\hat p'_d)^2}{\ell_d^2}\Bigr)+\sigma_n^2\,\delta_{\hat{\mathbf p}\hat{\mathbf p}'},
+\label{eq:kernel}
+\end{equation}
+whose parameters $c$, $\ell_d$, $\sigma_n$ are fitted by maximising the marginal likelihood of the labelled designs. For a new design, with $\mathbf k_*$ the kernel values to the labelled designs and $\mathbf K_y$ their kernel matrix,
+\begin{equation}
+m(\hat{\mathbf p})=\mathbf k_*^{\mathsf T}\mathbf K_y^{-1}\mathbf y,\qquad \sigma^2(\hat{\mathbf p})=k(\hat{\mathbf p},\hat{\mathbf p})-\mathbf k_*^{\mathsf T}\mathbf K_y^{-1}\mathbf k_*,\qquad \Ncr\approx e^{m},
+\label{eq:gp}
+\end{equation}
+and the $\pm2\sigma$ band covers a design when $\lvert\log(e^{m}/N_{\text{ref}})\rvert\le2\sigma$. Finally, a method with offline time $T_{\text{off}}$ and time $t$ per design pays off against a method with time $t_{\text{ref}}$ per design (and no offline time) after
+\begin{equation}
+n^{*}=\frac{T_{\text{off}}}{t_{\text{ref}}-t}
+\label{eq:breakeven}
+\end{equation}
+designs.
 
 \section{How the method developed}\label{sec:dev}
 
@@ -316,11 +362,16 @@ Date & Attempt and result & What it showed \\
 
 \paragraph{Coordinates} My first choice, the modes of one quasi-isotropic reference panel, failed on other lay-ups because the order of the modes changes with the laminate. The POD basis reproduces full GBT within 0.01--0.02\pc, whereas a panel's own 80 modes would give 1.6\pc{} on average. Along the length a single wave with an envelope gave 1--13\pc{} error and one shape per wavenumber 4--55\pc, because many modes of this panel are concentrated near the loaded ends (78\pc{} of one mode sat in the two end fifths) and the lowest loads are very close (16.02, 16.08 and 16.74\,N/mm in one example). A Fourier series of 16--24 terms was accurate within 0.1\pc; the dictionary gave 0.05--0.27\pc{} at first and was refined later.
 
-\paragraph{A network that would not train} The first physics-only network worked for one panel within a minute (0.2\pc), but for 8--32 panels the error was still 15--140\pc{} after 2000 steps of the Adam optimiser \cite{adam}. Eigen-iteration targets, a wavenumber preconditioner, GBT modes as a guide and the quasi-Newton method L-BFGS \cite{lbfgs} were all slow. The reason, found on 26 October, lay in the numbers: in mode coordinates the condition number of $\mathbf K$ was between $10^{9}$ and $10^{19}$. Energy-whitened coordinates reduced an eigen-iteration from about 150 to 7--13 steps; together with the function decoder and natural-gradient training, the instant error on unseen clamped panels with symmetry sides fell from 10\pc{} to 5.0\pc, and a 12-step check from its modes reached 0.54\pc. For the periodic cell with simply supported ends, the case of the GBT paper, the same network reached 3.65\pc{} instantly (9.77\pc{} at most) and 0.22\pc{} after 12 check steps.
+\paragraph{A network that would not train} The first physics-only network was trained with Adam on the energy directly, by maximising the sum of the three largest Rayleigh--Ritz values \eqref{eq:ritz8} of its candidates (each divided by its own value, which is held constant in the gradient) and fitting the load head to them,
+\begin{equation}
+\mathcal L_0=-\sum_{i=1}^{3}\frac{\mu_i}{\lvert\mu_i\rvert_{\text{const}}}+\sum_{i=1}^{3}\Bigl(\log N_i-\log\frac1{\mu_{i,\text{const}}}\Bigr)^2 .
+\label{eq:loss0}
+\end{equation}
+It worked for one panel within a minute (0.2\pc), but for 8--32 panels the error was still 15--140\pc{} after 2000 steps of the Adam optimiser \cite{adam}. Eigen-iteration targets, a wavenumber preconditioner, GBT modes as a guide and the quasi-Newton method L-BFGS \cite{lbfgs} were all slow. The reason, found on 26 October, lay in the numbers: in mode coordinates the condition number of $\mathbf K$ was between $10^{9}$ and $10^{19}$. Energy-whitened coordinates reduced an eigen-iteration from about 150 to 7--13 steps; together with the function decoder and natural-gradient training, the instant error on unseen clamped panels with symmetry sides fell from 10\pc{} to 5.0\pc, and a 12-step check from its modes reached 0.54\pc. For the periodic cell with simply supported ends, the case of the GBT paper, the same network reached 3.65\pc{} instantly (9.77\pc{} at most) and 0.22\pc{} after 12 check steps.
 
 \paragraph{Data instead of physics} In between, on 25 October, I tried the opposite: a supervised network trained on the three lowest GBT loads of 160 designs. As a replacement for the physics check of Paper~1 I trained an ensemble of five such networks from different random starts \cite{deepens} and scaled the spread of their answers to an error band by split conformal prediction \cite{conformal}. In this method the scaling factor is fixed on a separate set of designs not used in training (the ``split''), so that the band should contain the true value for 90\pc{} (or 95\pc) of new designs. The network reached 10--16\pc, worse than a Gaussian process (GP) \cite{gp} (9.3\pc); adding the GBT energy of 200 unlabelled designs, as in physics-reinforced reduced models \cite{prnn}, did not help (16.1\pc). The bands were far too wide ($\pm$46--81\pc) and still slightly below their target: they contained the true value for 84--88\pc{} of the 32 test designs instead of 90 or 95\pc.
 
-\paragraph{Labels for suspicious designs} As in Paper~1, I added a data term only for the 10\pc{} of the designs where the network's number and its Rayleigh quotient disagreed most. It corrected exactly those designs but did not transfer to unseen ones (3.65--8.3\pc), and the error stayed at about 3.6\pc{} even on the training designs. The limit was how well the network could represent the modes, not the amount of data.
+\paragraph{Labels for suspicious designs} As in Paper~1 (its Eq.~18), I added a data term only for the 10\pc{} of the designs where the network's number and its Rayleigh quotient disagreed most, $\gamma\,\mathrm{SmoothL1}\bigl(N_1/N_{\text{GBT}},\,1\bigr)$ with the GBT load $N_{\text{GBT}}$ of these designs. It corrected exactly those designs but did not transfer to unseen ones (3.65--8.3\pc), and the error stayed at about 3.6\pc{} even on the training designs. The limit was how well the network could represent the modes, not the amount of data.
 
 \paragraph{Physics, data or both} The best physics-only network was biased high: its number lay above GBT in 27 of 32 designs, $+3.13$\pc{} on average, because it learns the Rayleigh quotient of its own imperfect modes, which is always too high. A label costs about 13\,s per design, five times the physics data of a design (about 2.5\,s), so labels are cheap. I trained three networks with identical settings and a separate validation set (Table~\ref{tab:loss}). Labels removed the bias, the physics loss gave the best mode shapes, and with labels the number started to overfit after 8--10 outer steps while the modes kept improving; this is why the number and the modes are taken from different steps. An ensemble of the three numbers reached 1.61\pc, but its spread did not predict the error (correlation 0.02), as in Paper~1, so an ensemble could not serve as the check. I kept the hybrid loss.
 
