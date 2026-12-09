@@ -98,3 +98,8 @@ eta (20), error (21), MAC (22), split conformal (23), Kato-Temple (in 5.3), phys
 CORRECTION found while writing the equations: the final networks are NOT trained with the Ky Fan sum
 (-sum mu_i/mu_bar_i, used only in the early Adam runs) but with the subspace fit to the eigen-step targets plus
 the log-load term (train_ritz_ng_full, w = 1 / 0.25); text, terms table and flowchart corrected.
+15. (9 Dec) Eq. (6): explain "snapshots" and M-bar in the text: snapshots = cross-section nodal shapes of the three
+    lowest full-GBT modes of each of the 64 panels (one column per longitudinal coefficient of a mode, each scaled to
+    unit norm); M-bar = average over the 64 panels of the cross-section stiffness of a sine shape at the half-waves
+    25, 60 and 150 mm (local, distortional, global; each normalised by its trace), so the POD keeps the shapes that
+    matter for the strain energy, not just the largest displacements.
