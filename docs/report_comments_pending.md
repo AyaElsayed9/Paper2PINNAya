@@ -86,3 +86,7 @@
 12. "3800 checks" (abstract, results): say what they are - 760 check runs (8 networks x 40 test designs x 2 networks,
     plus 3 x 40 for the cross-ply label study) compared at 5 iteration counts (0, 1, 3, 5, 12) = 3800 comparisons with
     the full GBT solutions of the 320 test designs. Step 0 is the network's own modes, not the instant answer.
+13. Do not use the word "window" anywhere (not professional). Remove "I call this band the window below" and
+    call it "the physics check of Paper 1" (the -15 %/+3 % band around the previously computed panel). Replace
+    every later "window" (introduction, goals, terms table, lessons table, conclusions, scope table) accordingly,
+    e.g. "replaces the physics check of Paper 1".
