@@ -90,3 +90,11 @@
     call it "the physics check of Paper 1" (the -15 %/+3 % band around the previously computed panel). Replace
     every later "window" (introduction, goals, terms table, lessons table, conclusions, scope table) accordingly,
     e.g. "replaces the physics check of Paper 1".
+14. (Aya, 9 Dec) Include every equation used by the engine and the check.
+**STATUS 9 Dec: comments 12, 13, 14 APPLIED.** Equations added: GBT energies (3)-(5), POD (6), dictionary (7), mode in
+the shared space (8), Kronecker stiffness (9), whitening (10), input scaling (11), encoder (12), load head (13),
+decoder (14), Rayleigh-Ritz of the candidates (15), eigen-step residuals (16), training loss (17), LOBPCG (18)-(19),
+eta (20), error (21), MAC (22), split conformal (23), Kato-Temple (in 5.3), physics check of Paper 1 (1).
+CORRECTION found while writing the equations: the final networks are NOT trained with the Ky Fan sum
+(-sum mu_i/mu_bar_i, used only in the early Adam runs) but with the subspace fit to the eigen-step targets plus
+the log-load term (train_ritz_ng_full, w = 1 / 0.25); text, terms table and flowchart corrected.

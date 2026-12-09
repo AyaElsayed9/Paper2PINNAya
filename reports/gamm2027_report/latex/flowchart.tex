@@ -47,21 +47,21 @@
 \node[eq, anchor=north] (code) at (7.97,1.45) {code of function $f_j$:\\ wavelength, sine/cosine, end};
 \draw[ar] (code.north) -- (7.97,1.85);
 \node[lb, align=center, anchor=south] at (7.97,3.38) {function decoder\\ $256\times256$, SiLU};
-\node[eq, anchor=west] (modes) at (8.75,2.6) {8 candidate modes\\ $\mathbf u=\sum_{k,j} c_{kj}\,\boldsymbol\phi_k(s)\,f_j(x)$\\[1pt] {\tiny $\boldsymbol\phi_k$: 241 POD cross-section modes}\\[-1pt] {\tiny $f_j$: 22 waves (25--1006\,mm), end splines}};
+\node[eq, anchor=west, text width=26mm] (modes) at (8.75,2.6) {8 candidate modes $\mathbf Y$\\ $\mathbf q(z)=\boldsymbol\Phi\mathbf A\,\mathbf b(z)$\\[1pt] {\tiny $\boldsymbol\Phi$: 241 POD modes\\[-1pt] $\mathbf b$: 22 waves + end splines}};
 \draw[ar] (g2) -- (modes);
 
 % physics block
-\node[bx, anchor=north west, text width=40mm] (ops) at (12.35,6.3) {GBT operators of the design\\ stiffness $\mathbf K$, geometric $\mathbf G$\\ (pre-buckling state solved)};
-\node[bx, anchor=north west, text width=40mm] (rr) at (12.35,5.0) {Rayleigh--Ritz on the 8 modes\\[2pt] $\mu_i=\max\dfrac{\mathbf x^{\mathsf T}\mathbf G\mathbf x}{\mathbf x^{\mathsf T}\mathbf K\mathbf x},\quad N_i=\dfrac1{\mu_i}$};
-\node[bx, anchor=north west, text width=40mm] (loss) at (12.35,3.35) {Loss $\ \mathcal L=\mathcal L_{\text{phys}}+\mathcal L_{\text{label}}$\\[2pt] $\mathcal L_{\text{phys}}=-\sum_{i=1}^{3}\mu_i/\bar\mu_i$\\[1pt] $\mathcal L_{\text{label}}$: load head and modes\\ against GBT labels (hybrid only)};
-\draw[ar] (ops) -- (rr); \draw[ar] (rr) -- (loss);
-\draw[ar] (modes.east) -- ++(0.3,0) |- (rr.west);
+\node[bx, anchor=north west, text width=44mm] (ops) at (12.35,6.3) {GBT operators of the design\\ stiffness $\mathbf K$, geometric $\mathbf G$\\ (pre-buckling state solved)};
+\node[bx, anchor=north west, text width=44mm] (rr) at (12.35,5.05) {Rayleigh--Ritz on the 8 modes\\[2pt] $\mathbf G_r\mathbf c_i=\mu_i\mathbf K_r\mathbf c_i,\quad N_i=1/\mu_i$};
+\node[bx, anchor=north west, text width=44mm] (step) at (12.35,3.95) {one GBT eigen-step per design\\ $\mathbf r_i=\mathbf G\mathbf x_i-\mu_i\mathbf K\mathbf x_i$, $\mathbf w_i=\mathbf C^{-\mathsf T}\mathbf r_i$\\ $\Rightarrow$ target modes $\mathbf t_r$, loads $N^{\text{tgt}}$};
+\node[bx, anchor=north west, text width=44mm] (loss) at (12.35,2.45) {Loss (fit to the targets)\\[1pt] $\sum_r\omega_r\bigl(1-\lVert\mathbf P_{\mathbf Y}\hat{\mathbf t}_r\rVert^2\bigr)$\\ $+\sum_{l=1}^{3}\bigl(\log N_l-\log N_l^{\text{tgt}}\bigr)^2$\\[1pt] {\tiny + GBT label modes and loads (hybrid only)}};
+\draw[ar] (ops) -- (rr); \draw[ar] (rr) -- (step); \draw[ar] (step) -- (loss);
+\draw[ar] (modes.east) -- (11.95,2.6) |- (rr.west);
+\draw[ar] (head.east) -- (12.15,4.95) |- ([yshift=2mm]loss.west);
 
 % training loop
-\node[bx, anchor=north, text width=40mm] (step) at (14.35,1.6) {one GBT eigen-step per design in\\ energy-whitened coordinates\\ = target of the fit (natural gradient)};
-\draw[ar] (loss) -- (step);
 \node[yl] (opt) at (10.4,0.35) {Optimizer (Adam, decaying rate)};
-\draw[ar] (step.south) |- (opt.east);
+\draw[ar] (loss.south) |- (opt.east);
 \draw[ar] ([xshift=-6mm]opt.north) |- (5.4,1.62) node[pos=0.8, above, lb] {weight update} -- (5.4,2.22);
 \node[dm] (val) at (2.45,0.35) {30 outer\\ steps?};
 \draw[ar] (opt.west) -- node[below, lb] {after each outer step} (val.east);
@@ -70,7 +70,7 @@
 \draw[ar] (val.south) -- node[right, lb] {Yes} (keep.north);
 
 % ============================================================== online use (bottom)
-\draw[black!40, dashed] (-1.0,-1.65) -- (16.5,-1.65);
+\draw[black!40, dashed] (-1.0,-1.65) -- (17.0,-1.65);
 \node[font=\sffamily\small\bfseries, rotate=90] at (-0.75,-3.6) {Online: every design};
 
 \node[lb, align=center] (nd) at (0.0,-3.7) {New\\ design};
