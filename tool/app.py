@@ -28,6 +28,32 @@ HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
 import engine  # noqa: E402
 
+
+
+def keep_full_speed():
+    """Windows 11 slows down programs whose window is in the background (power throttling), which made the
+    check about five times slower while the browser was in front. Opt this process out of it."""
+    if sys.platform != "win32":
+        return
+    try:
+        import ctypes
+        from ctypes import wintypes
+
+        class State(ctypes.Structure):
+            _fields_ = [("Version", wintypes.ULONG), ("ControlMask", wintypes.ULONG), ("StateMask", wintypes.ULONG)]
+
+        k = ctypes.windll.kernel32
+        k.GetCurrentProcess.restype = wintypes.HANDLE
+        h = k.GetCurrentProcess()
+        st = State(1, 0x1, 0x0)              # execution-speed throttling: controlled, switched off
+        ok = k.SetProcessInformation(h, 4, ctypes.byref(st), ctypes.sizeof(st))   # 4 = ProcessPowerThrottling
+        k.SetPriorityClass(h, 0x00008000)    # above normal priority
+        print("Windows power throttling switched off for the tool" if ok else "Could not switch off power throttling")
+    except Exception as exc:
+        print(f"Could not switch off power throttling ({exc})")
+
+
+keep_full_speed()
 ENGINE = engine.Engine()
 JOBS: dict[str, dict] = {}
 STATIC = {"/": ("index.html", "text/html"), "/app.js": ("app.js", "text/javascript"),
