@@ -6,6 +6,7 @@ Uses the frozen GBT solver and the trained networks of Paper 2 as they are (runs
 from __future__ import annotations
 
 import math
+import os
 import pickle
 import sys
 import threading
@@ -16,6 +17,36 @@ import numpy as np
 import torch
 
 ROOT = Path(__file__).resolve().parents[1]
+
+
+def _find_mkl_once():
+    """pypardiso searches the whole Python folder for the MKL library every time the GBT solver factorises a
+    matrix (about 1 s here, longer on Windows with a large environment). Find it once and tell pypardiso."""
+    if os.environ.get("PYPARDISO_MKL_RT"):
+        return
+    memo = ROOT / "tool" / ".cache" / "mkl_rt_path.txt"
+    try:
+        if memo.exists() and Path(memo.read_text().strip()).exists():
+            os.environ["PYPARDISO_MKL_RT"] = memo.read_text().strip()
+            return
+        import ctypes, ctypes.util, glob, site
+        path = ctypes.util.find_library("mkl_rt") or ctypes.util.find_library("mkl_rt.1")
+        if path is None:
+            hits = glob.glob(f"{sys.prefix}/[Ll]ib*/**/*mkl_rt*", recursive=True) or \
+                glob.glob(f"{site.USER_BASE}/[Ll]ib*/**/*mkl_rt*", recursive=True)
+            for h in sorted(hits, key=len):
+                try:
+                    ctypes.CDLL(h); path = h; break
+                except OSError:
+                    pass
+        if path:
+            os.environ["PYPARDISO_MKL_RT"] = path
+            memo.parent.mkdir(exist_ok=True); memo.write_text(path)
+    except Exception:
+        pass
+
+
+_find_mkl_once()
 sys.path.insert(0, str(ROOT / "src"))
 sys.path.insert(0, str(ROOT / "scripts"))
 
