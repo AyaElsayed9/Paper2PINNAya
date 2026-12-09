@@ -74,7 +74,7 @@
 \node[font=\sffamily\small\bfseries, rotate=90] at (-0.75,-3.6) {Online: every design};
 
 \node[lb, align=center] (nd) at (0.0,-3.7) {New\\ design};
-\node[bx, text width=22mm] (tn) at (2.45,-3.7) {trained network\\ ($<1$\,ms)};
+\node[bx, text width=22mm] (tn) at (2.45,-3.7) {trained network\\ (load 0.05\,ms,\\ modes $\approx$2\,ms)};
 \draw[ar] (keep.south) -- (tn.north);
 \draw[ar] (nd) -- (tn);
 \node[el] (inst) at (2.45,-5.0) {instant $N_{\mathrm{cr}}$};
@@ -87,7 +87,7 @@
 \draw[ar] (lob) -- (res);
 \node[dm] (tol) at (13.05,-3.7) {$\eta\le$ tol?};
 \draw[ar] (res) -- (tol);
-\node[el] (acc) at (15.45,-3.7) {Accept $N_{\mathrm{cr}}$\\ (upper bound)\\ and mode};
+\node[el] (acc) at (15.45,-3.7) {Accept $N_{\mathrm{cr}}$\\ (upper bound of\\ reduced model)\\ and mode};
 \draw[ar] (tol) -- node[above, lb] {Yes} (acc);
 \draw[ar] (tol.south) -- ++(0,-0.6) -| node[pos=0.25, below, lb] {No: next iteration} (lob.south);
 \node[dm] (it) at (9.95,-2.2) {after 40\\ iterations};

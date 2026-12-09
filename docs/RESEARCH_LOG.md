@@ -2727,3 +2727,13 @@ important ML figures.
   ensemble first; labels are converged reduced-space solutions; "guarantee" overclaims; 256 validation GBT solves
   not counted in the cost table. Timing measured: load head 0.05 ms, head + 8 modes 1.55 ms per design.
   Not applied yet (Aya edits all comments together).
+- 2026-12-09 23:00 (Aya: "change and send final version"): comments 16-33 applied. Dictionary now written as two
+  equations (waves with end factor, Eq. 7; end splines with spacing / count / dropped splines, Eq. 8) with the reasons
+  for 11 waves, 25-1006 mm and 24 splines; shared-space load = upper bound of the reduced model only (7 of 1064 below
+  full GBT); two-pitch cell for both side conditions; Paper 1 ensemble step; label = converged reduced-space solution
+  (-0.04 to +0.33 % from full GBT for the 1216 expert labels, 108 s each on average; cost table counts a label at the
+  full GBT time 10.7 s, now stated); +256 validation GBT solves in the network rows of the cost table; POD weighting
+  only for the conventional block; whitening blocks; function code incl. end-condition class; head order not
+  enforced; GP normalisation; "guarantee" -> "check"; constant width for both side conditions and the S_ss-removal
+  approximation stated; 0.21 % pilot wording; 25 Oct network described as the early one; timing 0.05 ms load /
+  about 2 ms modes (also in the flowchart); S_zz, S_ss, S_zs and the x/z mapping to the GBT paper. 24 pages.

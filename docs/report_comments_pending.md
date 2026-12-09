@@ -151,3 +151,5 @@ the log-load term (train_ritz_ng_full, w = 1 / 0.25); text, terms table and flow
     validation every 2nd step, selection rules), architecture (4 x 256 SiLU, linear head, decoder, 0.5 M parameters),
     eigen-step span, losses, eta, LOBPCG, 40-iteration fallback, GP kernel, Kato-Temple, constant-width table values,
     Paper 1 numbers, GBT-vs-Abaqus numbers, literature descriptions.
+
+**STATUS 9 Dec, 23:00: comments 16-33 APPLIED (report 24 pages).**

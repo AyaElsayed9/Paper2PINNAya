@@ -78,3 +78,4 @@ Option A (7 Nov): plain data model for N_cr (GP / MLP, same 38 inputs, 1000 labe
 * 4 Dec pm: report rewritten (17 pages, plain-language background, terms, lessons and scope tables, design-space and loss figures, Kato-Temple wording corrected); GBT+ML literature done (none uses GBT in the loss or as a check); GUI in tool/ (python tool/app.py); design-loop plan in docs/DESIGN_LOOP_PLAN.md (not run). Next: Aya's go for the design-loop pilot; journal choice.
 
 * 2026-12-09: report revised — every equation cited, symbols made unique (see RESEARCH_LOG). PDF: reports/gamm2027_report/Paper2_progress_report_Elsayed.pdf (23 pages).
+* 2026-12-09 23:00: report comments 16-33 applied after a full re-check against the log and the code (24 pages).
