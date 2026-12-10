@@ -2836,3 +2836,4 @@ important ML figures.
     dense G_t is still the largest part (8-26 s).
 - 2026-12-10 21:15: report: sentence 'The search used web search engines ... not exhaustive' removed (Aya). Scopus / Web of Science search to be done with her access (browser not connected yet).
 - 2026-12-10 21:50: Web of Science search with Aya's TU access (VPN): 5 queries, details in docs/LITERATURE_RB.md. Closest work: Lu et al., Structures 76 (2025) 109016 (PINN + Rayleigh-Ritz, CFS local buckling, GBTUL only as reference). Novelty claim holds; Lu et al. to be added (pending comment 55). Scopus blocked by personal Elsevier sign-in.
+- 2026-12-10 23:15: report: comments 53, 54, 55 and third-review items applied (see report_comments_pending.md); 52 + convergence figure after the study.

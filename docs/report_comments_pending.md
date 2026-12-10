@@ -260,3 +260,12 @@ Add Lu et al., Structures 76 (2025) 109016 (PINN + Rayleigh-Ritz for local buckl
 reference, transfer learning) and Ullah & Qabur, MBDSM 54(1) (2026), and state how ours differs: GBT energy in the
 loss, one network for a whole design space (shared GBT space), and the GBT eigen-iteration check with a residual
 bound. Search details in docs/LITERATURE_RB.md. The "not exhaustive" sentence was removed (Aya); Scopus still to do.
+
+## Applied 10 Dec 2026, 23:00-23:15 (Aya: "once all done combine all things in the report"; no mention of the search)
+53 (validation labels; Table 2 Reference, Sec 3.4, Sec 5.4 text and Table 7 recomputed from results/cost_study and
+results/expert_tables: 26.1 h (19.3 h), 52.6 h (19.8 h); break-even 2800-5800 / 13,000-36,000 and 5500-10,000 /
+24,500-52,000; bracket 2200-3700 / 9400-19,000), 54 (new Sec 3.6 proof, Table 6 certificate), 55 + RB literature
+(Relation to other work rewritten without any mention of a literature search; Lu 2025, Ullah & Qabur 2026,
+Fumagalli 2016, Horger 2017, Bova 2020, Sanmugadas 2025 added, all verified), third review: dz -> dx, 3800 -> 320
+designs with the rule of three (Hanley & Lippman-Hand 1983), POD snapshot range vs design range, warning for the
+8.1 % edge error. Width condition unchanged (Aya). 52 waits for the convergence study (running).
