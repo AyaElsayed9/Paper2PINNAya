@@ -2763,3 +2763,9 @@ important ML figures.
   untested explanation marked as likely, correct reason for equal 12-step errors, "no GBT buckling solution", GP as
   fast as the network for the load, Abaqus "within the validated range", "for the four lay-ups considered", bias
   evidence). 41 dropped: e = ratio x 100 % is the same quantity as eta, so eta >= e is consistent. 25 pages.
+- 2026-12-10: report made readable for a structural-mechanics reader (Aya): plain definitions at first use of
+  feed-forward network, weights/biases, training/validation/test designs, overfitting, ensemble, whitening
+  (Cholesky whitening, Kessy et al. 2018, verified online; analogy with mass-normalised modes; = symmetric
+  block-Jacobi preconditioning), preconditioner, natural gradient, encoder/decoder, SiLU, epochs/batches, Adam,
+  weight averaging, early stopping, GP (= kriging), gradient boosting; five glossary entries added to Table 1.
+  26 pages.

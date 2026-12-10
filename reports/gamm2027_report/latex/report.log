@@ -1,4 +1,4 @@
-This is pdfTeX, Version 3.141592653-2.6-1.40.25 (TeX Live 2023/Debian) (preloaded format=pdflatex 2026.11.19)  10 DEC 2026 12:52
+This is pdfTeX, Version 3.141592653-2.6-1.40.25 (TeX Live 2023/Debian) (preloaded format=pdflatex 2026.11.19)  10 DEC 2026 12:57
 entering extended mode
  restricted \write18 enabled.
  %&-line parsing enabled.
@@ -944,14 +944,14 @@ Package microtype Info: Loading generic protrusion settings for font family
 <fig_designs.pdf, id=197, 355.08891pt x 152.5073pt>
 File: fig_designs.pdf Graphic file (type pdf)
 <use fig_designs.pdf>
-Package pdftex.def Info: fig_designs.pdf  used on input line 163.
+Package pdftex.def Info: fig_designs.pdf  used on input line 168.
 (pdftex.def)             Requested size: 368.74913pt x 158.38509pt.
- [4] [5 <./fig_designs.pdf>] [6]
+ [4] [5 <./fig_designs.pdf>] [6] [7]
 LaTeX Font Info:    Trying to load font information for U+fplmbb on input line 
-224.
+229.
  (/usr/share/texlive/texmf-dist/tex/latex/psnfss/ufplmbb.fd
 File: ufplmbb.fd 2003/10/30 Fontinst v1.914 font definitions for U/fplmbb.
-) [7]
+)
 (./flowchart.tex
 LaTeX Font Info:    Trying to load font information for T1+phv on input line 17
 .
@@ -979,81 +979,81 @@ LaTeX Font Info:    Font shape `T1/phv/m/n' will be
 LaTeX Font Info:    Font shape `T1/phv/m/n' will be
 (Font)              scaled to size 4.49997pt on input line 56.
 )
-[8] [9] [10]
-<fig_history.pdf, id=371, 388.75984pt x 288.54489pt>
+[8] [9] [10] [11]
+<fig_history.pdf, id=383, 388.75984pt x 288.54489pt>
 File: fig_history.pdf Graphic file (type pdf)
 <use fig_history.pdf>
-Package pdftex.def Info: fig_history.pdf  used on input line 352.
+Package pdftex.def Info: fig_history.pdf  used on input line 357.
 (pdftex.def)             Requested size: 460.93466pt x 342.11786pt.
 
-Underfull \hbox (badness 3907) in paragraph at lines 377--377
+Underfull \hbox (badness 3907) in paragraph at lines 382--382
 []|\T1/ppl/m/n/10 (+20) labels cor-rect the pre-dicted
  []
 
-[11] [12 <./fig_history.pdf>] [13] [14]
-<fig_curves.pdf, id=440, 378.21301pt x 162.3817pt>
+[12] [13 <./fig_history.pdf>] [14] [15]
+<fig_curves.pdf, id=448, 378.21301pt x 162.3817pt>
 File: fig_curves.pdf Graphic file (type pdf)
 <use fig_curves.pdf>
-Package pdftex.def Info: fig_curves.pdf  used on input line 443.
+Package pdftex.def Info: fig_curves.pdf  used on input line 448.
 (pdftex.def)             Requested size: 460.93466pt x 197.90962pt.
- [15]
-<fig_experts.pdf, id=453, 408.64464pt x 199.36346pt>
+ [16 <./fig_curves.pdf>]
+<fig_experts.pdf, id=480, 408.64464pt x 199.36346pt>
 File: fig_experts.pdf Graphic file (type pdf)
 <use fig_experts.pdf>
-Package pdftex.def Info: fig_experts.pdf  used on input line 453.
+Package pdftex.def Info: fig_experts.pdf  used on input line 458.
 (pdftex.def)             Requested size: 460.93466pt x 224.8826pt.
- [16 <./fig_curves.pdf> <./fig_experts.pdf>]
-<fig_training.pdf, id=495, 383.39676pt x 183.03325pt>
+<fig_training.pdf, id=482, 383.39676pt x 183.03325pt>
 File: fig_training.pdf Graphic file (type pdf)
 <use fig_training.pdf>
-Package pdftex.def Info: fig_training.pdf  used on input line 462.
+Package pdftex.def Info: fig_training.pdf  used on input line 467.
 (pdftex.def)             Requested size: 460.93466pt x 220.0605pt.
-<fig_parity.pdf, id=498, 386.96303pt x 162.43771pt>
+<fig_parity.pdf, id=485, 386.96303pt x 162.43771pt>
 File: fig_parity.pdf Graphic file (type pdf)
 <use fig_parity.pdf>
-Package pdftex.def Info: fig_parity.pdf  used on input line 471.
+Package pdftex.def Info: fig_parity.pdf  used on input line 476.
 (pdftex.def)             Requested size: 460.93466pt x 193.49907pt.
-<fig_errmap.pdf, id=499, 408.55382pt x 159.5143pt>
+<fig_errmap.pdf, id=486, 408.55382pt x 159.5143pt>
 File: fig_errmap.pdf Graphic file (type pdf)
 <use fig_errmap.pdf>
-Package pdftex.def Info: fig_errmap.pdf  used on input line 478.
+Package pdftex.def Info: fig_errmap.pdf  used on input line 483.
 (pdftex.def)             Requested size: 460.93466pt x 179.97398pt.
-<fig_modes.pdf, id=501, 401.69325pt x 197.76418pt>
+<fig_modes.pdf, id=488, 401.69325pt x 197.76418pt>
 File: fig_modes.pdf Graphic file (type pdf)
 <use fig_modes.pdf>
-Package pdftex.def Info: fig_modes.pdf  used on input line 487.
+Package pdftex.def Info: fig_modes.pdf  used on input line 492.
 (pdftex.def)             Requested size: 460.93466pt x 226.93211pt.
- [17 <./fig_training.pdf>] [18 <./fig_parity.pdf> <./fig_errmap.pdf>]
-<fig_check.pdf, id=567, 388.75984pt x 171.01369pt>
+ [17 <./fig_experts.pdf>] [18 <./fig_training.pdf> <./fig_parity.pdf>] [19 <./f
+ig_errmap.pdf> <./fig_modes.pdf>]
+<fig_check.pdf, id=578, 388.75984pt x 171.01369pt>
 File: fig_check.pdf Graphic file (type pdf)
 <use fig_check.pdf>
-Package pdftex.def Info: fig_check.pdf  used on input line 504.
+Package pdftex.def Info: fig_check.pdf  used on input line 509.
 (pdftex.def)             Requested size: 460.93466pt x 202.7651pt.
-<fig_iters.pdf, id=569, 244.14363pt x 134.92438pt>
+<fig_iters.pdf, id=580, 244.14363pt x 134.92438pt>
 File: fig_iters.pdf Graphic file (type pdf)
 <use fig_iters.pdf>
-Package pdftex.def Info: fig_iters.pdf  used on input line 513.
+Package pdftex.def Info: fig_iters.pdf  used on input line 518.
 (pdftex.def)             Requested size: 304.21855pt x 168.13623pt.
 
 
 Package hyperref Warning: Token not allowed in a PDF string (Unicode):
-(hyperref)                removing `\leavevmode@ifvmode' on input line 518.
+(hyperref)                removing `\leavevmode@ifvmode' on input line 523.
 
 
 Package hyperref Warning: Token not allowed in a PDF string (Unicode):
 (hyperref)                \kern 1.82538pt
-(hyperref)                removed on input line 518.
+(hyperref)                removed on input line 523.
 
-[19 <./fig_modes.pdf> <./fig_check.pdf>] [20 <./fig_iters.pdf>]
-Underfull \hbox (badness 1675) in paragraph at lines 572--572
+[20 <./fig_check.pdf>] [21 <./fig_iters.pdf>]
+Underfull \hbox (badness 1675) in paragraph at lines 577--577
 []|\T1/ppl/m/n/10 (+20) physics check $\OMS/zplm/m/n/10 ^^@\OT1/ppl/m/n/10 (+20
 ) 15 %\OT1/zplm/m/n/10 /[] \OT1/ppl/m/n/10 (+20) %$\T1/ppl/m/n/10 (+20) , en-se
 m-ble,
  []
 
-[21] [22]
+[22] [23]
 LaTeX Font Info:    Trying to load font information for T1+cmtt on input line 5
-90.
+95.
  (/usr/share/texlive/texmf-dist/tex/latex/base/t1cmtt.fd
 File: t1cmtt.fd 2023/04/13 v2.5m Standard LaTeX font definitions
 )
@@ -1061,7 +1061,7 @@ Package microtype Info: Loading generic protrusion settings for font family
 (microtype)             `cmtt' (encoding: T1).
 (microtype)             For optimal results, create family-specific settings.
 (microtype)             See the microtype manual for details.
- [23{/usr/share/texmf/fonts/enc/dvips/cm-super/cm-super-t1.enc}] [24] [25] (./r
+ [24{/usr/share/texmf/fonts/enc/dvips/cm-super/cm-super-t1.enc}] [25] [26] (./r
 eport.aux)
  ***********
 LaTeX2e <2023-11-01> patch level 1
@@ -1072,10 +1072,10 @@ Package rerunfilecheck Info: File `report.out' has not changed.
  ) 
 Here is how much of TeX's memory you used:
  28242 strings out of 476106
- 519656 string characters out of 5793932
+ 519649 string characters out of 5793932
  1978975 words of memory out of 5000000
- 48993 multiletter control sequences out of 15000+600000
- 664236 words of font info for 562 fonts, out of 8000000 for 9000
+ 48994 multiletter control sequences out of 15000+600000
+ 664549 words of font info for 561 fonts, out of 8000000 for 9000
  59 hyphenation exceptions out of 8191
  84i,14n,87p,1873b,1045s stack positions out of 10000i,1000n,20000p,200000b,200000s
 </usr/share/texlive/texmf-dist/fonts/type1/public/amsfonts/cm/cmbsy10.pfb></u
@@ -1093,10 +1093,10 @@ mf-dist/fonts/type1/urw/helvetic/uhvb8a.pfb></usr/share/texlive/texmf-dist/font
 s/type1/urw/helvetic/uhvr8a.pfb></usr/share/texlive/texmf-dist/fonts/type1/urw/
 palatino/uplb8a.pfb></usr/share/texlive/texmf-dist/fonts/type1/urw/palatino/upl
 r8a.pfb></usr/share/texlive/texmf-dist/fonts/type1/urw/palatino/uplri8a.pfb>
-Output written on report.pdf (25 pages, 762383 bytes).
+Output written on report.pdf (26 pages, 765723 bytes).
 PDF statistics:
- 795 PDF objects out of 1000 (max. 8388607)
- 681 compressed objects within 7 object streams
- 165 named destinations out of 1000 (max. 500000)
+ 801 PDF objects out of 1000 (max. 8388607)
+ 686 compressed objects within 7 object streams
+ 167 named destinations out of 1000 (max. 500000)
  109852 words of extra memory for PDF output out of 128383 (max. 10000000)
 
