@@ -234,3 +234,16 @@ Valid small points:
     2800-5800 designs (was 1900-4400), vs random start 13,300-35,900 (was 9000-25,000); 120-label network offline
     52.6 h (was 45.0 h), break-even 5500-10,000 vs full GBT (was 4700-8600), 24,500-52,000 vs random
     (was 21,000-45,000). Fix Sec 3.4, Table 2 "Reference", Sec 5.4 text and Table 6 (and "+256").
+
+## Third external review (10 Dec 2026, 14:40) - checked
+Correct: (1) constant width = biaxial load case for 3 of 4 lay-ups; fix = uniform transverse strain unknown with
+mean N_y = 0 in the pre-buckling analysis (frozen solver, GBT paper affected -> co-authors); (2) eta with K^-1 is a
+rigorous bound to the NEAREST eigenvalue; add inertia (Sturm) check of G - sigma K for a certified two-sided bound;
+(3) K numerically singular (cond 1e19, ~2900 near-zero directions) -> remove near-dependent dictionary directions
+per design (needed for K^-1 anyway); (4) report 320 designs, 0 failures (95 % upper bound ~1 %), not 3800;
+(5) POD range 150-285.5 vs 124.25 to state; 0-label networks use 256 validation labels; no warning for the 8.1 %
+edge error; Eq. (11) still "dz" (-> dx). Novelty: reduced-basis literature (Fumagalli et al. M2AN 50 (2016)
+1857-1885, doi 10.1051/m2an/2016009; Horger et al. M2AN 51 (2017) 443-465; PMOR for VAT buckling, Sanmugadas et al.
+AIAA 2025; Bova et al. Compos Struct 243 (2020) 112219) missing -> position the paper against it.
+Wrong: parameter count (stored network 522k trainable parameters; output layer 256 x 736), "label cost due to
+conditioning" (mainly the fixed 400 iterations).
