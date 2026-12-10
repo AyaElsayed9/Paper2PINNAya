@@ -247,3 +247,10 @@ edge error; Eq. (11) still "dz" (-> dx). Novelty: reduced-basis literature (Fuma
 AIAA 2025; Bova et al. Compos Struct 243 (2020) 112219) missing -> position the paper against it.
 Wrong: parameter count (stored network 522k trainable parameters; output layer 256 x 736), "label cost due to
 conditioning" (mainly the fixed 400 iterations).
+
+## 54 (10 Dec 2026, from the certificate work): add to Section 3.5 when Aya says "do the edits"
+Proof of eta_K, inertia check, Temple's inequality and the per-class removal of near-dependent functions (text in
+docs/eta_bound_draft.tex), with the measured table: three designs, all certified; at tol 0.01 the reported N is
++0.06 to +0.18 % above full GBT and the proven lower bound is 2.2-2.5 % below N; certificate 11-38 s versus 1-5 s
+for the check. State clearly that the bound is for the reduced model only, and that it is much wider than the
+actual error.

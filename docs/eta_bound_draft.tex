@@ -30,3 +30,30 @@ no eigenvalue exceeds $\sigma$, hence $\mu_{\max}\le\sigma$ and, together with t
 \end{equation}
 for the critical load $\Ncr$ of the reduced model. This is a certified two-sided bound; it does not include the difference
 between the reduced model and full GBT.
+
+\paragraph{A sharper bound (Temple's inequality).}
+Let $\mu_2$ denote an upper bound of the second-largest eigenvalue, $\mu_{(2)}\le\rho<\mu$; it is certified by one more
+factorisation, which must show exactly one positive eigenvalue of $\mathbf G-\rho\mathbf K$. Then, for $j\ge2$, both
+$\mu_j-\mu_{\max}\le0$ and $\mu_j-\rho\le0$, so that $\sum_j c_j^2(\mu_j-\mu_{\max})(\mu_j-\rho)\ge0$. With
+$\sum_j c_j^2\mu_j=\mu$ and $\sum_j c_j^2\mu_j^2=\lVert\mathbf r\rVert_{\mathbf K^{-1}}^2+\mu^2$ this gives Temple's inequality
+\cite{temple1928,parlett}
+\begin{equation}
+\mu\ \le\ \mu_{\max}\ \le\ \mu+\frac{\lVert\mathbf r\rVert_{\mathbf K^{-1}}^2}{\mu-\rho},
+\end{equation}
+which is quadratic in the residual. In the computations $\rho=\mu-\tfrac12(\mu-\mu_2^{\mathrm{RR}})$, with $\mu_2^{\mathrm{RR}}$ the
+second Ritz value; the lower bound of $\Ncr$ is the larger of the two bounds.
+
+\paragraph{Removal of near-dependent functions.}
+The dictionary functions of one class are close to linearly dependent (whitened energies down to $10^{-16}$ of the largest),
+which makes $\mathbf K$ numerically singular and a Cholesky factorisation impossible. For each class, the Gram matrix of the
+normalised functions (values and the first two derivatives, integrated along $x$) is diagonalised and the directions with
+eigenvalue below $10^{-12}$ of the largest are removed; the kept combinations replace the functions. This keeps the
+Kronecker structure, costs about $10^{-3}$\,s, removes 25--37\,\% of the unknowns and changes $\Ncr$ by less than 0.05\,\%.
+
+% Measured (results/certify/final_*.json), tol = 0.01 (0.05):
+% 3f61e143a4d4 n 7527 -> 4728: N +0.12 % (+0.27 %) vs full GBT; lower bound -2.2 % (-4.4 %); certificate 12 s (11 s)
+% 0847a9b10dfd n 7527 -> 5358: N +0.06 % (+0.28 %); lower bound -2.5 % (-4.8 %); 13 s (13 s)
+% 38fd357d32eb n 9937 -> 7378: N +0.18 % (+0.61 %); lower bound -2.5 % (-6.1 %); 38 s (34 s)
+% Check alone 1-5 s. All six certified.
+% Bib: temple1928 = G. Temple, The theory of Rayleigh's principle as applied to continuous systems,
+%      Proc. R. Soc. Lond. A 119 (1928) 276-293, doi 10.1098/rspa.1928.0098 (verified 10 Dec 2026).
