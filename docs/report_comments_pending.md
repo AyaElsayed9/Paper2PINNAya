@@ -153,3 +153,13 @@ the log-load term (train_ritz_ng_full, w = 1 / 0.25); text, terms table and flow
     Paper 1 numbers, GBT-vs-Abaqus numbers, literature descriptions.
 
 **STATUS 9 Dec, 23:00: comments 16-33 APPLIED (report 24 pages).**
+
+## Comments of 10 Dec 2026 (external review pasted by Aya; checked, pending)
+Most points of the review (missing beta, eta, lambda, T, "N^KK", "your Rayleigh quotient", "overline N", cropped
+figure labels) are text-extraction artefacts: all symbols are in report.tex and in the PDF (pdftotext finds them),
+and Figs. 9, 10 and Table 6 render complete. "as do a GP and gradient boosting" is correct (plural subject).
+Valid small points:
+34. Eq. (14): write the head outputs as N_l, l = 1, 2, 3, so the symbol matches Eqs. (18), (35).
+35. Table 3, row 7-9 Nov: "la-bels" is hyphenated over two lines; widen the column or shorten the text.
+36. Table 6 says "GP, .. labels per lay-up"; the text now says "per network" (lay-up and side). Use "per network".
+37. For the paper (not the report): a structured Scopus / Web of Science search for GBT + machine learning.
