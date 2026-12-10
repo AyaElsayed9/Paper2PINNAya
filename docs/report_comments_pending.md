@@ -163,3 +163,20 @@ Valid small points:
 35. Table 3, row 7-9 Nov: "la-bels" is hyphenated over two lines; widen the column or shorten the text.
 36. Table 6 says "GP, .. labels per lay-up"; the text now says "per network" (lay-up and side). Use "per network".
 37. For the paper (not the report): a structured Scopus / Web of Science search for GBT + machine learning.
+
+## Second external review (10 Dec 2026), checked against log and result files, APPLIED with 34-36
+* Table 4 (+4.47 %) vs text (+3.13 %): different networks (3 Nov best physics network; 4 Nov step-A run). Text now says so.
+* Label cost: 13 s (3 Nov labels, 3 modes), 108 s (final labels, 400 iterations, mean of 1216), 10.7 s (full GBT,
+  accounting). Table 6 now shows offline times with the actual label times (nearest of 10: 2.4 h, nearest of 120:
+  28.8 h, network 120 labels: 45.0 h) and the 10.7 s accounting in brackets; break-even of the 120-label network
+  4700-8600 designs vs full GBT (2100-3600 with 10.7 s labels), 21,000-45,000 vs random start (9000-19,000).
+  The GP rows stay (the GP needs only loads, which full GBT gives in 10.7 s).
+* "check, not a speed-up" -> "only modestly faster; main value is the bound and the error estimate".
+* "1064 labelled designs": defined (one-network study, wider space, general + industrial lay-ups) and the range
+  for the 1216 final labels added.
+* Abstract: "120 labels per network"; "observation, not a proof" for eta; same in conclusion 4.
+* Head: output l trained on the l-th lowest load, no built-in ordering.
+* Wording: "error indicator eta", "there using shell results", "contributes less than I had expected",
+  "modes of the nearest labelled design, copied", "design-specific GBT matrices K and G".
+* Reviewer point on the SmoothL1 placement: it is inline text, renders correctly; no change.
+* 37 (Scopus / WoS search) stays for the paper.

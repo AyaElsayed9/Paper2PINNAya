@@ -2737,3 +2737,11 @@ important ML figures.
   enforced; GP normalisation; "guarantee" -> "check"; constant width for both side conditions and the S_ss-removal
   approximation stated; 0.21 % pilot wording; 25 Oct network described as the early one; timing 0.05 ms load /
   about 2 ms modes (also in the flowchart); S_zz, S_ss, S_zs and the x/z mapping to the GBT paper. 24 pages.
+- 2026-12-10: two external reviews of the report checked. Review 1 was mostly PDF text-extraction artefacts (all
+  symbols are in the PDF). Review 2 found a real gap: the cost table charged labels at the full GBT time (10.7 s),
+  while the final labels took 108 s each (mean over 1216, 400 iterations). Recomputed from
+  results/cost_study/summary_tol5.csv and results/expert_tables/*_train.csv: offline with actual labels
+  nearest-of-10 2.45 h, nearest-of-120 28.8 h, 120-label network 45.0 h (was 19.1 h); break-even of the 120-label
+  network vs full GBT 4710-8603 designs (was 2071-3586), vs random start 21,008-44,562 (was 9039-18,574);
+  physics-only network unchanged (1871-4434 / 8939-25,312). Applied in Table 6 and Sec. 5.4, together with
+  comments 34-36 and the reviewer's wording points (see docs/report_comments_pending.md).
