@@ -2837,3 +2837,14 @@ important ML figures.
 - 2026-12-10 21:15: report: sentence 'The search used web search engines ... not exhaustive' removed (Aya). Scopus / Web of Science search to be done with her access (browser not connected yet).
 - 2026-12-10 21:50: Web of Science search with Aya's TU access (VPN): 5 queries, details in docs/LITERATURE_RB.md. Closest work: Lu et al., Structures 76 (2025) 109016 (PINN + Rayleigh-Ritz, CFS local buckling, GBTUL only as reference). Novelty claim holds; Lu et al. to be added (pending comment 55). Scopus blocked by personal Elsevier sign-in.
 - 2026-12-10 23:15: report: comments 53, 54, 55 and third-review items applied (see report_comments_pending.md); 52 + convergence figure after the study.
+- 2026-12-11 00:05, convergence study of the number of outer steps (cross-ply, symmetry sides; scripts/convergence_summary.py,
+  results/conv/summary.json; test = 40 unseen designs, errors vs full GBT; physics O60 resumed once from its
+  checkpoint at outer 41 after the session stopped the job at outer 42):
+  physics O15: head 20.01/59.55 %, Ritz 124.1 %, check 12 steps 0.42/2.23 %, chosen at evaluation 6 / 15
+  physics O30: head 11.93/24.09 %, Ritz 23.7 %, check 0.28/1.39 %, chosen at evaluation 30 / 30
+  physics O60: head  7.15/16.89 %, Ritz 14.0 %, check 0.23/1.05 %, chosen at evaluation 60 / 60 (still improving)
+  hybrid  O15: head  1.12/ 5.38 %, Ritz 36.2 %, check 0.29/1.48 %
+  hybrid  O30: head  1.14/ 4.92 %, Ritz 24.9 %, check 0.26/1.09 %
+  hybrid  O60: running (started 23:57).
+  Physics-only training is not converged at 30 (nor at 60) outer steps; the head of the hybrid network is already
+  converged at 15, its modes are not.
