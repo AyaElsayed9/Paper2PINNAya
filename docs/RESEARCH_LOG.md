@@ -2745,3 +2745,10 @@ important ML figures.
   network vs full GBT 4710-8603 designs (was 2071-3586), vs random start 21,008-44,562 (was 9039-18,574);
   physics-only network unchanged (1871-4434 / 8939-25,312). Applied in Table 6 and Sec. 5.4, together with
   comments 34-36 and the reviewer's wording points (see docs/report_comments_pending.md).
+- 2026-12-10 (Aya: no non-academic wording anywhere): comment 38 applied (end-condition exponents as kinematic
+  conditions, natural boundary condition, SS example) and a full style pass over all prose, tables and captions,
+  105 phrases rewritten: "the number" -> "the predicted load / load prediction", "safe" -> "conservative",
+  "% off" -> "deviates by", "copied neighbour" -> "nearest labelled design / transferred modes", "stalls" ->
+  "levels off", "plain" -> "standard / purely data-driven", "tight pitch" -> "smallest pitch", "Background in plain
+  words" -> "Background", no "honestly", no first-person narration of choices where a passive form is standard.
+  Also fixed: "+-2 sigma" -> "+-2 sigma_*". No numbers changed. Report 25 pages.

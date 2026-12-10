@@ -186,3 +186,4 @@ Valid small points:
     rho = 2 vanishing amplitude and slope (q = q' = 0, clamped). Example for SS ends from operators.py: restrained
     conventional modes zero/zero, axial mode zero at one end only (removes rigid-body motion), shear and Mindlin
     modes free/free.
+    APPLIED 10 Dec together with a full academic-style pass.
