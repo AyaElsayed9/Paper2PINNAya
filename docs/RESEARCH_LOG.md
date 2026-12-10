@@ -2835,3 +2835,4 @@ important ML figures.
     All six certified (0 eigenvalues above sigma; Temple count 1). Certificate = 5-15 x the check (1-5 s);
     dense G_t is still the largest part (8-26 s).
 - 2026-12-10 21:15: report: sentence 'The search used web search engines ... not exhaustive' removed (Aya). Scopus / Web of Science search to be done with her access (browser not connected yet).
+- 2026-12-10 21:50: Web of Science search with Aya's TU access (VPN): 5 queries, details in docs/LITERATURE_RB.md. Closest work: Lu et al., Structures 76 (2025) 109016 (PINN + Rayleigh-Ritz, CFS local buckling, GBTUL only as reference). Novelty claim holds; Lu et al. to be added (pending comment 55). Scopus blocked by personal Elsevier sign-in.
