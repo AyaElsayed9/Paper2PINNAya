@@ -187,3 +187,32 @@ Valid small points:
     conventional modes zero/zero, axial mode zero at one end only (removes rigid-body motion), shear and Mindlin
     modes free/free.
     APPLIED 10 Dec together with a full academic-style pass.
+
+## Logic / misleading-sentence check (10 Dec 2026, pending)
+39. Sec 3.2 "The critical load of (9) is an upper bound of the lowest load of this reduced model" - circular (it IS
+    that load). Write: any vector of the space gives an upper bound of the reduced critical load; the reduced
+    critical load itself is 0.061 % above full GBT on average, max 0.49 %, 7 of 1064 slightly below.
+40. Eq. (11) text "x^T K x ~ ||x~||^2 for every design" - too strong. Measured today (cross-ply, symmetry, b_s 150,
+    beta 1.69, n_x 10419): after whitening the median eigenvalue of the whitened K is 1.0, 95 % are below 6.0, max 9.0,
+    but 2933 directions have practically zero energy (< 1e-8), as already in K itself (min eigenvalue ~ 0): the
+    dictionary functions are nearly linearly dependent on this panel (likely the long waves on a 253 mm panel and the
+    overlap of waves and end splines). Write the exact identity x^T M x = ||x~||^2, say K ~ M for most directions,
+    and give the measured effect (eigen-iteration 150 -> 7-13 steps). Also "a block-Jacobi preconditioner" is in
+    apposition to "coordinates": rephrase.
+41. "an error estimate is called conservative when eta >= e": eta is a fraction, e in % -> "100 eta % >= e".
+42. Sec 3.4 "(for the Rayleigh-Ritz load e is a signed excess, which is never negative)" -> "practically never".
+43. Sec 3.3 "no fixed output basis can represent them" -> "a fixed output basis built from the training modes".
+44. Sec 4 "it must come from the modes and the check" -> "it would have to come from ...; this is examined next".
+45. Sec 4 "the network learns smooth shapes ... not the fine detail ... that the iteration needs" is an untested
+    explanation -> "a likely reason is ...".
+46. Sec 5.2 "practically the same with and without labels, because the check uses the mode shapes, which come from
+    the physics" - wrong reason: the check from random vectors reaches the same; after 12 steps it has largely
+    converged whatever the start.
+47. Sec 5.4 "it needs only K and G of the design, not any GBT solution" - K and G need the GBT pre-buckling
+    analysis; write "no GBT buckling (eigenvalue) solution".
+48. Sec 6.1 instant answer "matters ... in a design study" - a GP gives the same speed and, with >= 80 labels, the
+    same accuracy; say so in the same sentence; the network's additional output is the modes.
+49. Conclusion 1 "makes Abaqus unnecessary" -> "within the validated range (82 cases)".
+50. Conclusion 3 / Sec 4 "one network per lay-up ... resolves this" -> "for the four lay-ups considered".
+51. Sec 4 "+4.47 % ... so the bias is a property of physics-only training" - two networks; add the mechanism and the
+    319 of 320 designs of Fig. 5a as the evidence.

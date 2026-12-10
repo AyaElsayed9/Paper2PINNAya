@@ -2752,3 +2752,9 @@ important ML figures.
   "levels off", "plain" -> "standard / purely data-driven", "tight pitch" -> "smallest pitch", "Background in plain
   words" -> "Background", no "honestly", no first-person narration of choices where a passive form is standard.
   Also fixed: "+-2 sigma" -> "+-2 sigma_*". No numbers changed. Report 25 pages.
+- 2026-12-10: measured the whitening for one design (cross-ply, symmetry, b_s 150, beta 1.69, n_x = 10419, tool
+  engine, dense K): K eigenvalues 1.7e3..1.7e12 apart from ~4000 near-zero ones (min ~ 0); whitened K: median 1.0,
+  95th percentile 6.0, max 9.0, but 2933 eigenvalues < 1e-8 (near-redundant dictionary directions, likely long waves
+  on a short panel and wave/spline overlap). The report's "x^T K x ~ ||x~||^2 for every design" is therefore too
+  strong -> pending comment 40. Two other designs did not finish (killed, memory/time). Logic check of the report:
+  pending comments 39-51.
