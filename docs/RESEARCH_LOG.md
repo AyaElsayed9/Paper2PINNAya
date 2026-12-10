@@ -2769,3 +2769,11 @@ important ML figures.
   block-Jacobi preconditioning), preconditioner, natural gradient, encoder/decoder, SiLU, epochs/batches, Adam,
   weight averaging, early stopping, GP (= kriging), gradient boosting; five glossary entries added to Table 1.
   26 pages.
+- 2026-12-10: notation of the report aligned with the GBT paper / Silvestre-Camotim (Aya): coordinate along the
+  member x (was z), mode profiles u_k, v_k, w_k(s) and amplitude functions phi_k(x) (were varphi_k(s), q_k(z)),
+  displacement field written as in the GBT paper (new Eq. 3), energies with phi^(d) and K_dd' (stack Q removed),
+  membrane forces S_xx, S_ss, S_xs. Consequences to keep symbols unique: unknown vector x -> q (generalised
+  coordinates), network outputs X -> Q, shared POD modes Phi -> P, wave index w -> m, spline index k -> r,
+  solver step l_z -> l_x, Adam moments written as running averages of grad J (m_t, v_t of Kingma-Ba named),
+  update counter n_upd, SiLU written without a dummy variable (varsigma removed), POD nodal vector u removed.
+  No nomenclature table (Aya). Flowchart updated. 26 pages.
