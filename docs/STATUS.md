@@ -68,8 +68,8 @@ Option A (7 Nov): plain data model for N_cr (GP / MLP, same 38 inputs, 1000 labe
 
 ## Certified bound (10 Dec 2026)
 Rigorous two-sided bound for the final check answer works (scripts/certify_final.py): two designs, all certified,
-band 2.3-2.9 % at tol 0.01; reported N +0.06-0.28 % vs full GBT. Costs 64-88 s per design (dense G), so only an
-occasional audit for now. Near-dependent longitudinal functions removed per class at no cost.
+three designs, all six cases certified; at tol 0.01 the proven band is 2.2-2.5 % below the reported N, which is
++0.06-0.18 % vs full GBT. Certificate 11-38 s per design (structured assembly of K, G; in-place LDL^T). Near-dependent longitudinal functions removed per class at no cost.
 Convergence study of outer steps (15/30/60) running in runs/conv/ (sequential, results expected 11 Dec morning).
 
 ## Where we stopped — open questions

@@ -2819,3 +2819,18 @@ important ML figures.
     cheap enough for every design; possible only as an occasional audit. Third design (n 9937) killed by the memory
     limit (3.8 GB); the label processes of the convergence study were NOT affected (checked). Will be repeated
     after the study.
+- 2026-12-10 evening, certificate made cheaper (same script, default path; old column path kept as --slow):
+  * K_t assembled from its Kronecker terms and G_t from the 64 points along x: G_t = sum_z w_z sum_{d,e}
+    (B_c[d] T_c)(z) (B_c2[e] T_c2)(z)^T (x) P_c^T S^{de}(z) P_c2, with the cross-section matrices S^{de}(z) built
+    with the same algebra as apply_G. Agreement with the column-by-column matrices: G 5e-13, K 1.3e-8 (relative to
+    the largest entry); identical N, eta_K and inertia.
+  * Inertia now from LAPACK dsytrf in place (only D is read, L is never formed; optimal workspace queried):
+    same count as scipy.linalg.ldl, same time (1 s), much less memory. Memory cap ulimit -v 6.5 GB on my process so
+    that the convergence study can never be killed again.
+  * All three designs, tol 0.05 / 0.01 (reported N vs full GBT; rigorous lower bound vs full GBT, best of
+    eta_K and Temple; certificate time):
+    3f61e143a4d4 (7527 -> 4728): +0.27 % / -4.4 %, 11 s;  +0.12 % / -2.2 %, 12 s
+    0847a9b10dfd (7527 -> 5358): +0.28 % / -4.8 %, 13 s;  +0.06 % / -2.5 %, 13 s
+    38fd357d32eb (9937 -> 7378): +0.61 % / -6.1 %, 34 s;  +0.18 % / -2.5 %, 38 s
+    All six certified (0 eigenvalues above sigma; Temple count 1). Certificate = 5-15 x the check (1-5 s);
+    dense G_t is still the largest part (8-26 s).

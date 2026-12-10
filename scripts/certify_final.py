@@ -33,9 +33,73 @@ def class_transforms(rs, tau):
     return T
 
 
+def n_positive(A):
+    """Number of positive eigenvalues of symmetric A (Sylvester inertia from the Bunch-Kaufman factor D;
+    LAPACK dsytrf in place, L is never formed). A is overwritten."""
+    from scipy.linalg import lapack
+    lw, _ = lapack.dsytrf_lwork(A.shape[0], lower=1)
+    lu, piv, info = lapack.dsytrf(A, lower=1, overwrite_a=1, lwork=int(lw))
+    assert info >= 0, info
+    n, k, pos = len(piv), 0, 0
+    while k < n:
+        if piv[k] > 0:
+            pos += int(lu[k, k] > 0); k += 1
+        else:                                                               # 2x2 block (piv[k] = piv[k+1] < 0)
+            b = np.array([[lu[k, k], lu[k + 1, k]], [lu[k + 1, k], lu[k + 1, k + 1]]])
+            pos += int((np.linalg.eigvalsh(b) > 0).sum()); k += 2
+    return pos
+
+
+def _offsets(sizes):
+    o = np.concatenate([[0], np.cumsum(sizes)]); return o
+
+
+def dense_K_fast(rs, Tc):
+    """K_t from the Kronecker terms: block (c, c2) = sum kron(Kc, T_c^T Z T_c2)."""
+    kc, nbn = rs.k, [T.shape[1] for T in Tc]
+    off = _offsets([k * nb for k, nb in zip(kc, nbn)]); Kt = np.zeros((off[-1], off[-1]))
+    for (c, c2), terms in rs.KZ.items():
+        blk = 0.0
+        for Kc, Z in terms:
+            blk = blk + np.einsum("kl,fg->kflg", Kc.double().numpy(), Tc[c].T @ Z.double().numpy() @ Tc[c2])
+        if terms:
+            Kt[off[c]:off[c + 1], off[c2]:off[c2 + 1]] = np.reshape(blk, (kc[c] * nbn[c], kc[c2] * nbn[c2]))
+    return 0.5 * (Kt + Kt.T)
+
+
+def dense_G_fast(rs, Tc):
+    """G_t = sum_z w_z sum_{d,e} (B_c[d] T_c)(z) (B_c2[e] T_c2)(z)^T  (x)  P_c^T S^{de}(z) P_c2, with the
+    cross-section matrices S^{de}(z) = sum_{a,b} G_{a,d}^T diag(W_ab(z)) G_{b,e} (same algebra as apply_G)."""
+    P = torch.cat(rs.Pi, 1).double()                                        # (nm, sum k)
+    GP = {}
+    for (a_, d), (rows, cols, Gm) in rs.Ga.items():
+        full = torch.zeros(rs.nX, Gm.shape[1], dtype=torch.float64); full[rows] = Gm.double()
+        GP[(a_, d)] = full @ P[cols]                                        # (nX, sum k)
+    wP = [w.double() for w in rs.wP]
+    W = {(0, 0): wP[0], (0, 1): wP[2], (1, 0): wP[2], (1, 1): wP[1]}           # h_a = sum_b W_ab g_b
+    S = {}
+    for (a_, d), Ga_ in GP.items():
+        for (b_, e), Gb_ in GP.items():
+            term = torch.einsum("xi,zx,xj->zij", Ga_, W[(a_, b_)], Gb_)
+            S[(d, e)] = term if (d, e) not in S else S[(d, e)] + term
+    kc, nbn = rs.k, [T.shape[1] for T in Tc]
+    ko = _offsets(kc); off = _offsets([k * nb for k, nb in zip(kc, nbn)])
+    Bt = [torch.einsum("dzf,fj->dzj", B.double(), torch.as_tensor(T)) for B, T in zip(rs.B, Tc)]
+    wz = rs.wz.double(); Gt = np.zeros((off[-1], off[-1]))
+    for c in range(len(kc)):
+        for c2 in range(len(kc)):
+            blk = 0.0
+            for (d, e), Sde in S.items():
+                Sc = Sde[:, ko[c]:ko[c + 1], ko[c2]:ko[c2 + 1]]
+                blk = blk + torch.einsum("z,zij,zf,zg->ifjg", wz, Sc, Bt[c][d], Bt[c2][e])
+            Gt[off[c]:off[c + 1], off[c2]:off[c2 + 1]] = blk.reshape(kc[c] * nbn[c], kc[c2] * nbn[c2]).numpy()
+    return 0.5 * (Gt + Gt.T)
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("op"); ap.add_argument("--tol", type=float, default=0.05); ap.add_argument("--tau", type=float, default=1e-12)
+    ap.add_argument("--slow", action="store_true"); ap.add_argument("--compare", action="store_true")
     ap.add_argument("--threads", type=int, default=1); ap.add_argument("--out", default="results/certify")
     a = ap.parse_args(); torch.set_num_threads(a.threads)
     op = opio.load(a.op); d = epinn.prepare(op); rs = d.rs
@@ -72,8 +136,16 @@ def main():
             rows.append(flat(dual_to_new(apply(new_to_old(unflat_new(I))))))
         A = torch.cat(rows, 0).numpy(); return 0.5 * (A + A.T)
 
-    t = time.perf_counter(); Kt = dense(rs.apply_K); res["t_dense_K"] = time.perf_counter() - t
-    t = time.perf_counter(); Gt = dense(rs.apply_G); res["t_dense_G"] = time.perf_counter() - t
+    if a.slow:
+        t = time.perf_counter(); Kt = dense(rs.apply_K); res["t_dense_K"] = time.perf_counter() - t
+        t = time.perf_counter(); Gt = dense(rs.apply_G); res["t_dense_G"] = time.perf_counter() - t
+    else:
+        t = time.perf_counter(); Kt = dense_K_fast(rs, Tc); res["t_dense_K"] = time.perf_counter() - t
+        t = time.perf_counter(); Gt = dense_G_fast(rs, Tc); res["t_dense_G"] = time.perf_counter() - t
+    if a.compare:
+        Ks, Gs = dense(rs.apply_K), dense(rs.apply_G)
+        res["fast_vs_slow_K"] = float(np.abs(Ks - Kt).max() / np.abs(Ks).max())
+        res["fast_vs_slow_G"] = float(np.abs(Gs - Gt).max() / np.abs(Gs).max()); del Ks, Gs
     t = time.perf_counter(); Lk = sla.cholesky(Kt, lower=True); res["t_chol_K"] = time.perf_counter() - t
     # project the check's vectors (K-orthogonal projection) and Rayleigh-Ritz in the kept space
     KX = flat(dual_to_new(rs.apply_K(X))).numpy().T                        # T^T K q  (nt x 8)
@@ -83,8 +155,9 @@ def main():
     mu = float(y @ Gt @ y); r = Gt @ y - mu * (Kt @ y)
     eta_K = float(np.sqrt(r @ sla.cho_solve((Lk, True), r)) / mu)
     sigma = mu * (1 + eta_K)
-    t = time.perf_counter(); _, D, _ = sla.ldl(Gt - sigma * Kt, lower=True); res["t_ldl"] = time.perf_counter() - t
-    n_above = int((np.linalg.eigvalsh(D) > 0).sum())
+    t = time.perf_counter(); n_above = n_positive(Gt - sigma * Kt); res["t_ldl"] = time.perf_counter() - t
+    if a.compare:
+        _, D, _ = sla.ldl(Gt - sigma * Kt, lower=True); res["ldl_check"] = int((np.linalg.eigvalsh(D) > 0).sum()) == n_above; del D
     res.update(N=1 / mu, eta_K=eta_K, n_above_sigma=n_above, certified=n_above == 0,
                N_lower=1 / sigma if n_above == 0 else None,
                N_err_pct=100 * (1 / mu / op.lam_full - 1),
@@ -93,8 +166,7 @@ def main():
     mu2 = float(w[-2]); res["mu2_ritz_N"] = 1 / mu2; r2 = (eta_K * mu) ** 2
     for frac in (0.5, 0.25, 0.1):
         rho = mu - frac * (mu - mu2)
-        t = time.perf_counter(); _, D2, _ = sla.ldl(Gt - rho * Kt, lower=True); res["t_ldl_temple"] = time.perf_counter() - t
-        cnt = int((np.linalg.eigvalsh(D2) > 0).sum())
+        t = time.perf_counter(); cnt = n_positive(Gt - rho * Kt); res["t_ldl_temple"] = time.perf_counter() - t
         if cnt == 1:
             lam_up = mu + r2 / (mu - rho)
             res.update(temple_rho_frac=frac, temple_count=cnt, N_lower_temple=1 / lam_up,
