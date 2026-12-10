@@ -180,3 +180,9 @@ Valid small points:
   "modes of the nearest labelled design, copied", "design-specific GBT matrices K and G".
 * Reviewer point on the SmoothL1 placement: it is inline text, renders correctly; no change.
 * 37 (Scopus / WoS search) stays for the paper.
+
+38. (10 Dec, pending) Eq. (7) text: "nothing (0)" is not academic. Replace by: rho = 0 imposes no kinematic condition
+    at that end (natural boundary condition, satisfied through the energy); rho = 1 vanishing amplitude (q = 0);
+    rho = 2 vanishing amplitude and slope (q = q' = 0, clamped). Example for SS ends from operators.py: restrained
+    conventional modes zero/zero, axial mode zero at one end only (removes rigid-body motion), shear and Mindlin
+    modes free/free.
