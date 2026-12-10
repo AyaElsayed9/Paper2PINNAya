@@ -2834,3 +2834,4 @@ important ML figures.
     38fd357d32eb (9937 -> 7378): +0.61 % / -6.1 %, 34 s;  +0.18 % / -2.5 %, 38 s
     All six certified (0 eigenvalues above sigma; Temple count 1). Certificate = 5-15 x the check (1-5 s);
     dense G_t is still the largest part (8-26 s).
+- 2026-12-10 21:15: report: sentence 'The search used web search engines ... not exhaustive' removed (Aya). Scopus / Web of Science search to be done with her access (browser not connected yet).
