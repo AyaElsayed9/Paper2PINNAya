@@ -2799,3 +2799,23 @@ important ML figures.
     Gram matrix of the functions (values and two derivatives) x number of cross-section modes gives 2020-2502
     (1e-14) to 3041-3764 (1e-8) directions, the same as the dense whitened K (1845-2293 to 2910-3504). So the
     removal can be done per class on small n_f x n_f matrices, keeping the Kronecker structure.
+- 2026-12-10 evening, certified two-sided bound for the FINAL answer of the check (scripts/certify_final.py,
+  results/certify/final_*.json):
+  * Check as in the tool (8 random vectors, M^-1 preconditioner) until eta <= tol; then the near-dependent
+    longitudinal functions are removed per class (Gram matrix of the normalised functions, values + 2 derivatives,
+    eigenvalues < 1e-12 * max dropped; 0.001 s); dense K_t, G_t in the kept space; Rayleigh-Ritz of the check's
+    vectors; eta_K with Cholesky of K_t; LDL^T inertia of G_t - sigma K_t; plus Temple's inequality
+    (mu <= lambda_1 <= mu + ||r||^2_{K^-1}/(mu - rho), valid when the inertia at rho < mu shows exactly one
+    eigenvalue above rho; rho = mu - 0.5 (mu - mu_2)).
+  * 3f61e143a4d4 (n 7527 -> 4728 kept): tol 0.05: 16 it, N +0.27 % vs full GBT, eta_K 0.049, certified,
+    lower bound -4.4 % (Temple -5.4 %). tol 0.01: 25 it, N +0.12 %, eta_K 0.031, lower -2.9 % (Temple -2.2 %).
+  * 0847a9b10dfd (n 7527 -> 5358 kept): tol 0.05: 11 it, N +0.28 %, eta_K 0.053, lower -4.8 % (Temple -9.8 %).
+    tol 0.01: 21 it, N +0.06 %, eta_K 0.026, lower -2.5 % (Temple -2.5 %).
+  * All four certified (0 eigenvalues above sigma; Temple count 1). So the reduced-model N_cr is proven to lie in
+    a band of width 2.3-2.9 % (tol 0.01) or 4.4-5 % (tol 0.05) below the reported N; the reported N itself is only
+    0.06-0.28 % above full GBT. The bound is honest but much wider than the true error (it is linear in the
+    residual; Temple becomes quadratic only when the gap to the second load is large).
+  * Cost: check 1-2 s, certificate 64-88 s, of which dense G 52-73 s (column by column through apply_G). Not yet
+    cheap enough for every design; possible only as an occasional audit. Third design (n 9937) killed by the memory
+    limit (3.8 GB); the label processes of the convergence study were NOT affected (checked). Will be repeated
+    after the study.
