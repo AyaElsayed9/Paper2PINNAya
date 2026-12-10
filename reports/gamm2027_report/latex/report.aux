@@ -77,34 +77,33 @@
 \citation{goodfellow}
 \citation{elfwing}
 \citation{p2inn}
-\citation{leecarlberg}
 \newlabel{eq:whiten}{{11}{7}{One set of coordinates for every design}{equation.3.11}{}}
 \@writefile{toc}{\contentsline {subsection}{\numberline {3.3}The network}{7}{subsection.3.3}\protected@file@percent }
 \newlabel{eq:scale}{{12}{7}{The network}{equation.3.12}{}}
 \newlabel{eq:enc}{{13}{7}{The network}{equation.3.13}{}}
 \newlabel{eq:head}{{14}{7}{The network}{equation.3.14}{}}
-\newlabel{eq:dec}{{15}{7}{The network}{equation.3.15}{}}
+\citation{leecarlberg}
 \citation{parlett}
 \citation{lobpcg}
-\@writefile{lof}{\contentsline {figure}{\numberline {3}{\ignorespaces Flowchart of the framework. Top: offline training of one network per lay-up and side condition. The design inputs are mapped to $[-1,1]$; the encoder gives a design code, from which the load head predicts the three lowest loads (instant answer) and the function decoder the eight candidate modes in the shared reduced space. Rayleigh--Ritz with the GBT operators of the design and one GBT eigen-step give the target modes and loads of each fit (Eqs.~\eqref  {eq:ritz8}--\eqref  {eq:losshyb}); labels add GBT modes and loads in the hybrid case. Bottom: online use. The trained network gives the instant answer and the starting modes; LOBPCG iterations in the shared space give an upper bound and the error estimate $\eta $, until $\eta $ is below the tolerance; full GBT is the fallback.}}{8}{figure.caption.5}\protected@file@percent }
-\newlabel{fig:tool}{{3}{8}{Flowchart of the framework. Top: offline training of one network per lay-up and side condition. The design inputs are mapped to $[-1,1]$; the encoder gives a design code, from which the load head predicts the three lowest loads (instant answer) and the function decoder the eight candidate modes in the shared reduced space. Rayleigh--Ritz with the GBT operators of the design and one GBT eigen-step give the target modes and loads of each fit (Eqs.~\eqref {eq:ritz8}--\eqref {eq:losshyb}); labels add GBT modes and loads in the hybrid case. Bottom: online use. The trained network gives the instant answer and the starting modes; LOBPCG iterations in the shared space give an upper bound and the error estimate $\eta $, until $\eta $ is below the tolerance; full GBT is the fallback}{figure.caption.5}{}}
-\newlabel{eq:ritz8}{{16}{8}{The network}{equation.3.16}{}}
-\@writefile{toc}{\contentsline {subsection}{\numberline {3.4}Training}{8}{subsection.3.4}\protected@file@percent }
 \citation{engd}
 \citation{deepritz}
 \citation{spin}
 \citation{golub}
+\newlabel{eq:dec}{{15}{8}{The network}{equation.3.15}{}}
+\newlabel{eq:ritz8}{{16}{8}{The network}{equation.3.16}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {3.4}Training}{8}{subsection.3.4}\protected@file@percent }
+\newlabel{eq:res}{{17}{8}{Training}{equation.3.17}{}}
+\newlabel{eq:loss}{{18}{8}{Training}{equation.3.18}{}}
 \citation{adam}
 \citation{sgdr}
 \citation{polyak}
 \citation{swa}
-\citation{goodfellow}
-\newlabel{eq:res}{{17}{9}{Training}{equation.3.17}{}}
-\newlabel{eq:loss}{{18}{9}{Training}{equation.3.18}{}}
+\@writefile{lof}{\contentsline {figure}{\numberline {3}{\ignorespaces Flowchart of the framework. Top: offline training of one network per lay-up and side condition. The design inputs are mapped to $[-1,1]$; the encoder gives a design code, from which the load head predicts the three lowest loads (instant answer) and the function decoder the eight candidate modes in the shared reduced space. Rayleigh--Ritz with the GBT operators of the design and one GBT eigen-step give the target modes and loads of each fit (Eqs.~\eqref  {eq:ritz8}--\eqref  {eq:losshyb}); labels add GBT modes and loads in the hybrid case. Bottom: online use. The trained network gives the instant answer and the starting modes; LOBPCG iterations in the shared space give an upper bound and the error estimate $\eta $, until $\eta $ is below the tolerance; full GBT is the fallback.}}{9}{figure.caption.5}\protected@file@percent }
+\newlabel{fig:tool}{{3}{9}{Flowchart of the framework. Top: offline training of one network per lay-up and side condition. The design inputs are mapped to $[-1,1]$; the encoder gives a design code, from which the load head predicts the three lowest loads (instant answer) and the function decoder the eight candidate modes in the shared reduced space. Rayleigh--Ritz with the GBT operators of the design and one GBT eigen-step give the target modes and loads of each fit (Eqs.~\eqref {eq:ritz8}--\eqref {eq:losshyb}); labels add GBT modes and loads in the hybrid case. Bottom: online use. The trained network gives the instant answer and the starting modes; LOBPCG iterations in the shared space give an upper bound and the error estimate $\eta $, until $\eta $ is below the tolerance; full GBT is the fallback}{figure.caption.5}{}}
 \newlabel{eq:losshyb}{{19}{9}{Training}{equation.3.19}{}}
 \newlabel{eq:adam}{{20}{9}{Training}{equation.3.20}{}}
 \newlabel{eq:lr}{{21}{9}{Training}{equation.3.21}{}}
-\newlabel{eq:ema}{{22}{9}{Training}{equation.3.22}{}}
+\citation{goodfellow}
 \citation{lobpcg}
 \citation{lobpcg}
 \citation{parlett}
@@ -112,7 +111,7 @@
 \citation{lobpcg}
 \citation{mac}
 \citation{spearman}
-\citation{deepens}
+\newlabel{eq:ema}{{22}{10}{Training}{equation.3.22}{}}
 \newlabel{eq:select}{{23}{10}{Training}{equation.3.23}{}}
 \@writefile{toc}{\contentsline {subsection}{\numberline {3.5}The check and its error estimate}{10}{subsection.3.5}\protected@file@percent }
 \newlabel{eq:lobpcg1}{{24}{10}{The check and its error estimate}{equation.3.24}{}}
@@ -121,11 +120,12 @@
 \@writefile{toc}{\contentsline {subsection}{\numberline {3.6}How errors are measured}{10}{subsection.3.6}\protected@file@percent }
 \newlabel{eq:err}{{27}{10}{How errors are measured}{equation.3.27}{}}
 \newlabel{eq:mac}{{28}{10}{How errors are measured}{equation.3.28}{}}
-\newlabel{eq:spearman}{{29}{10}{How errors are measured}{equation.3.29}{}}
+\citation{deepens}
 \citation{conformal}
 \citation{gp}
 \citation{sklearn}
 \citation{gp}
+\newlabel{eq:spearman}{{29}{11}{How errors are measured}{equation.3.29}{}}
 \newlabel{eq:ens}{{30}{11}{How errors are measured}{equation.3.30}{}}
 \newlabel{eq:conformal}{{31}{11}{How errors are measured}{equation.3.31}{}}
 \newlabel{eq:kernel}{{32}{11}{How errors are measured}{equation.3.32}{}}
@@ -133,33 +133,33 @@
 \newlabel{eq:breakeven}{{34}{11}{How errors are measured}{equation.3.34}{}}
 \@writefile{toc}{\contentsline {section}{\numberline {4}How the method developed}{11}{section.4}\protected@file@percent }
 \newlabel{sec:dev}{{4}{11}{How the method developed}{section.4}{}}
-\@writefile{toc}{\contentsline {paragraph}{Coordinates}{11}{paragraph*.8}\protected@file@percent }
 \citation{kyfan}
 \citation{spin}
 \citation{adam}
 \citation{lbfgs}
+\@writefile{lof}{\contentsline {figure}{\numberline {4}{\ignorespaces (a) Phases of the machine-learning work, 22 October to 23 November 2026 (in the intervals, work continued on the GBT paper). (b) Mean error against full GBT of every network test, in the order in which it was run. All values are for unseen designs, except the first bar, which is the error on the 8--32 training panels themselves. Bars show the spread over designs or lay-ups.}}{12}{figure.caption.6}\protected@file@percent }
+\newlabel{fig:history}{{4}{12}{(a) Phases of the machine-learning work, 22 October to 23 November 2026 (in the intervals, work continued on the GBT paper). (b) Mean error against full GBT of every network test, in the order in which it was run. All values are for unseen designs, except the first bar, which is the error on the 8--32 training panels themselves. Bars show the spread over designs or lay-ups}{figure.caption.6}{}}
+\@writefile{toc}{\contentsline {paragraph}{Coordinates}{12}{paragraph*.8}\protected@file@percent }
+\@writefile{toc}{\contentsline {paragraph}{Convergence problems of the first network}{12}{paragraph*.9}\protected@file@percent }
+\newlabel{eq:loss0}{{35}{12}{Convergence problems of the first network}{equation.4.35}{}}
 \citation{deepens}
 \citation{conformal}
 \citation{gp}
 \citation{prnn}
-\@writefile{lof}{\contentsline {figure}{\numberline {4}{\ignorespaces (a) Phases of the machine-learning work, 22 October to 23 November 2026 (in the intervals, work continued on the GBT paper). (b) Mean error against full GBT of every network test, in the order in which it was run. All values are for unseen designs, except the first bar, which is the error on the 8--32 training panels themselves. Bars show the spread over designs or lay-ups.}}{12}{figure.caption.6}\protected@file@percent }
-\newlabel{fig:history}{{4}{12}{(a) Phases of the machine-learning work, 22 October to 23 November 2026 (in the intervals, work continued on the GBT paper). (b) Mean error against full GBT of every network test, in the order in which it was run. All values are for unseen designs, except the first bar, which is the error on the 8--32 training panels themselves. Bars show the spread over designs or lay-ups}{figure.caption.6}{}}
-\@writefile{toc}{\contentsline {paragraph}{Convergence problems of the first network}{12}{paragraph*.9}\protected@file@percent }
-\newlabel{eq:loss0}{{35}{12}{Convergence problems of the first network}{equation.4.35}{}}
 \citation{huber}
 \@writefile{lot}{\contentsline {table}{\numberline {3}{\ignorespaces Main attempts and what they showed (mean errors on unseen designs unless stated).}}{13}{table.caption.7}\protected@file@percent }
 \newlabel{tab:lessons}{{3}{13}{Main attempts and what they showed (mean errors on unseen designs unless stated)}{table.caption.7}{}}
 \@writefile{toc}{\contentsline {paragraph}{Data instead of physics}{13}{paragraph*.10}\protected@file@percent }
-\@writefile{toc}{\contentsline {paragraph}{Labels for suspicious designs}{13}{paragraph*.11}\protected@file@percent }
-\@writefile{toc}{\contentsline {paragraph}{Physics, data or both}{13}{paragraph*.12}\protected@file@percent }
 \citation{gboost}
 \citation{sklearn}
 \citation{mac}
 \@writefile{lot}{\contentsline {table}{\numberline {4}{\ignorespaces Physics, data or both: periodic cell, 32 unseen designs, identical training settings (4 November).}}{14}{table.caption.13}\protected@file@percent }
 \newlabel{tab:loss}{{4}{14}{Physics, data or both: periodic cell, 32 unseen designs, identical training settings (4 November)}{table.caption.13}{}}
+\@writefile{toc}{\contentsline {paragraph}{Labels for suspicious designs}{14}{paragraph*.11}\protected@file@percent }
+\@writefile{toc}{\contentsline {paragraph}{Physics, data or both}{14}{paragraph*.12}\protected@file@percent }
 \@writefile{toc}{\contentsline {paragraph}{One network for all lay-ups}{14}{paragraph*.14}\protected@file@percent }
 \@writefile{toc}{\contentsline {paragraph}{One network per lay-up}{14}{paragraph*.15}\protected@file@percent }
-\@writefile{toc}{\contentsline {paragraph}{What the network adds to the check}{14}{paragraph*.16}\protected@file@percent }
+\@writefile{toc}{\contentsline {paragraph}{What the network adds to the check}{15}{paragraph*.16}\protected@file@percent }
 \@writefile{toc}{\contentsline {section}{\numberline {5}Results}{15}{section.5}\protected@file@percent }
 \@writefile{toc}{\contentsline {subsection}{\numberline {5.1}Comparison with Paper 1}{15}{subsection.5.1}\protected@file@percent }
 \@writefile{toc}{\contentsline {subsection}{\numberline {5.2}The eight networks}{15}{subsection.5.2}\protected@file@percent }

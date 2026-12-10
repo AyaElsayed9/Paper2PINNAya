@@ -2758,3 +2758,8 @@ important ML figures.
   on a short panel and wave/spline overlap). The report's "x^T K x ~ ||x~||^2 for every design" is therefore too
   strong -> pending comment 40. Two other designs did not finish (killed, memory/time). Logic check of the report:
   pending comments 39-51.
+- 2026-12-10: comments 39-51 applied (circular upper-bound sentence, whitening paragraph with the measured spectrum
+  and the near-dependent dictionary directions, "practically never negative", fixed-basis claim, "would have to",
+  untested explanation marked as likely, correct reason for equal 12-step errors, "no GBT buckling solution", GP as
+  fast as the network for the load, Abaqus "within the validated range", "for the four lay-ups considered", bias
+  evidence). 41 dropped: e = ratio x 100 % is the same quantity as eta, so eta >= e is consistent. 25 pages.

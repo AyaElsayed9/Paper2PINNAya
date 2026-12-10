@@ -1,4 +1,4 @@
-This is pdfTeX, Version 3.141592653-2.6-1.40.25 (TeX Live 2023/Debian) (preloaded format=pdflatex 2026.11.19)  10 DEC 2026 12:20
+This is pdfTeX, Version 3.141592653-2.6-1.40.25 (TeX Live 2023/Debian) (preloaded format=pdflatex 2026.11.19)  10 DEC 2026 12:52
 entering extended mode
  restricted \write18 enabled.
  %&-line parsing enabled.
@@ -980,7 +980,7 @@ LaTeX Font Info:    Font shape `T1/phv/m/n' will be
 (Font)              scaled to size 4.49997pt on input line 56.
 )
 [8] [9] [10]
-<fig_history.pdf, id=374, 388.75984pt x 288.54489pt>
+<fig_history.pdf, id=371, 388.75984pt x 288.54489pt>
 File: fig_history.pdf Graphic file (type pdf)
 <use fig_history.pdf>
 Package pdftex.def Info: fig_history.pdf  used on input line 352.
@@ -991,44 +991,45 @@ Underfull \hbox (badness 3907) in paragraph at lines 377--377
  []
 
 [11] [12 <./fig_history.pdf>] [13] [14]
-<fig_curves.pdf, id=442, 378.21301pt x 162.3817pt>
+<fig_curves.pdf, id=440, 378.21301pt x 162.3817pt>
 File: fig_curves.pdf Graphic file (type pdf)
 <use fig_curves.pdf>
 Package pdftex.def Info: fig_curves.pdf  used on input line 443.
 (pdftex.def)             Requested size: 460.93466pt x 197.90962pt.
-<fig_experts.pdf, id=445, 408.64464pt x 199.36346pt>
+ [15]
+<fig_experts.pdf, id=453, 408.64464pt x 199.36346pt>
 File: fig_experts.pdf Graphic file (type pdf)
 <use fig_experts.pdf>
 Package pdftex.def Info: fig_experts.pdf  used on input line 453.
 (pdftex.def)             Requested size: 460.93466pt x 224.8826pt.
-<fig_training.pdf, id=447, 383.39676pt x 183.03325pt>
+ [16 <./fig_curves.pdf> <./fig_experts.pdf>]
+<fig_training.pdf, id=495, 383.39676pt x 183.03325pt>
 File: fig_training.pdf Graphic file (type pdf)
 <use fig_training.pdf>
 Package pdftex.def Info: fig_training.pdf  used on input line 462.
 (pdftex.def)             Requested size: 460.93466pt x 220.0605pt.
- [15] [16 <./fig_curves.pdf> <./fig_experts.pdf>]
-<fig_parity.pdf, id=496, 386.96303pt x 162.43771pt>
+<fig_parity.pdf, id=498, 386.96303pt x 162.43771pt>
 File: fig_parity.pdf Graphic file (type pdf)
 <use fig_parity.pdf>
 Package pdftex.def Info: fig_parity.pdf  used on input line 471.
 (pdftex.def)             Requested size: 460.93466pt x 193.49907pt.
-<fig_errmap.pdf, id=497, 408.55382pt x 159.5143pt>
+<fig_errmap.pdf, id=499, 408.55382pt x 159.5143pt>
 File: fig_errmap.pdf Graphic file (type pdf)
 <use fig_errmap.pdf>
 Package pdftex.def Info: fig_errmap.pdf  used on input line 478.
 (pdftex.def)             Requested size: 460.93466pt x 179.97398pt.
-<fig_modes.pdf, id=499, 401.69325pt x 197.76418pt>
+<fig_modes.pdf, id=501, 401.69325pt x 197.76418pt>
 File: fig_modes.pdf Graphic file (type pdf)
 <use fig_modes.pdf>
 Package pdftex.def Info: fig_modes.pdf  used on input line 487.
 (pdftex.def)             Requested size: 460.93466pt x 226.93211pt.
  [17 <./fig_training.pdf>] [18 <./fig_parity.pdf> <./fig_errmap.pdf>]
-<fig_check.pdf, id=566, 388.75984pt x 171.01369pt>
+<fig_check.pdf, id=567, 388.75984pt x 171.01369pt>
 File: fig_check.pdf Graphic file (type pdf)
 <use fig_check.pdf>
 Package pdftex.def Info: fig_check.pdf  used on input line 504.
 (pdftex.def)             Requested size: 460.93466pt x 202.7651pt.
-<fig_iters.pdf, id=568, 244.14363pt x 134.92438pt>
+<fig_iters.pdf, id=569, 244.14363pt x 134.92438pt>
 File: fig_iters.pdf Graphic file (type pdf)
 <use fig_iters.pdf>
 Package pdftex.def Info: fig_iters.pdf  used on input line 513.
@@ -1070,11 +1071,11 @@ Package rerunfilecheck Info: File `report.out' has not changed.
 (rerunfilecheck)             Checksum: 91EF89117EFA1F576E6414DA158EA48F;4329.
  ) 
 Here is how much of TeX's memory you used:
- 28245 strings out of 476106
- 519683 string characters out of 5793932
- 1976975 words of memory out of 5000000
+ 28242 strings out of 476106
+ 519656 string characters out of 5793932
+ 1978975 words of memory out of 5000000
  48993 multiletter control sequences out of 15000+600000
- 664375 words of font info for 564 fonts, out of 8000000 for 9000
+ 664236 words of font info for 562 fonts, out of 8000000 for 9000
  59 hyphenation exceptions out of 8191
  84i,14n,87p,1873b,1045s stack positions out of 10000i,1000n,20000p,200000b,200000s
 </usr/share/texlive/texmf-dist/fonts/type1/public/amsfonts/cm/cmbsy10.pfb></u
@@ -1092,10 +1093,10 @@ mf-dist/fonts/type1/urw/helvetic/uhvb8a.pfb></usr/share/texlive/texmf-dist/font
 s/type1/urw/helvetic/uhvr8a.pfb></usr/share/texlive/texmf-dist/fonts/type1/urw/
 palatino/uplb8a.pfb></usr/share/texlive/texmf-dist/fonts/type1/urw/palatino/upl
 r8a.pfb></usr/share/texlive/texmf-dist/fonts/type1/urw/palatino/uplri8a.pfb>
-Output written on report.pdf (25 pages, 760962 bytes).
+Output written on report.pdf (25 pages, 762383 bytes).
 PDF statistics:
- 794 PDF objects out of 1000 (max. 8388607)
- 680 compressed objects within 7 object streams
+ 795 PDF objects out of 1000 (max. 8388607)
+ 681 compressed objects within 7 object streams
  165 named destinations out of 1000 (max. 500000)
  109852 words of extra memory for PDF output out of 128383 (max. 10000000)
 

@@ -216,3 +216,4 @@ Valid small points:
 50. Conclusion 3 / Sec 4 "one network per lay-up ... resolves this" -> "for the four lay-ups considered".
 51. Sec 4 "+4.47 % ... so the bias is a property of physics-only training" - two networks; add the mechanism and the
     319 of 320 designs of Fig. 5a as the evidence.
+    39-51 APPLIED 10 Dec (41 not needed: e is defined with x100 %, i.e. as a fraction like eta, so eta >= e is consistent).
