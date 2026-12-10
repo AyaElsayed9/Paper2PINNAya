@@ -254,3 +254,9 @@ docs/eta_bound_draft.tex), with the measured table: three designs, all certified
 +0.06 to +0.18 % above full GBT and the proven lower bound is 2.2-2.5 % below N; certificate 11-38 s versus 1-5 s
 for the check. State clearly that the bound is for the reduced model only, and that it is much wider than the
 actual error.
+
+## 55 (10 Dec 2026, Web of Science search): literature paragraph of the report
+Add Lu et al., Structures 76 (2025) 109016 (PINN + Rayleigh-Ritz for local buckling of CFS columns, GBTUL as the
+reference, transfer learning) and Ullah & Qabur, MBDSM 54(1) (2026), and state how ours differs: GBT energy in the
+loss, one network for a whole design space (shared GBT space), and the GBT eigen-iteration check with a residual
+bound. Search details in docs/LITERATURE_RB.md. The "not exhaustive" sentence was removed (Aya); Scopus still to do.

@@ -32,3 +32,33 @@ new here is the combination (i) GBT as the high-fidelity model, (ii) one reduced
 changes (mesh-consistent nodal POD + fixed longitudinal dictionary, no affine parameter dependence required),
 (iii) a certified two-sided bound in that space (Rayleigh-Ritz + residual bound + inertia), (iv) learned starting
 vectors and an instant estimate, with an honest comparison against GP / nearest-neighbour / random starts.
+
+## Web of Science Core Collection search (10 Dec 2026, TU Darmstadt access via VPN)
+Q1 TS=("generalized/generalised beam theory") AND TS=(neural network* OR machine learning OR deep learning OR
+physics-informed OR PINN* OR surrogate* OR data-driven OR reduced order OR reduced basis): 13 hits, none uses machine
+learning (matches come from "reduced order"/"semi-discretized" in classical GBT papers). Closest: Pires & Goncalves,
+Reduced order models for the buckling and vibration analyses of pultruded FRP angle section columns, Eng. Struct. 311
+(2024).
+Q2 TS=(thin-walled OR stiffened panel* OR stringer* OR cold-formed) AND TS=(buckling) AND TS=(physics-informed OR PINN*
+OR physics-guided OR physics-constrained): 91 hits (many only via "pinned"). Relevant:
+  * Lu, Ren, Wu, Yang, Li, Deep Rayleigh-Ritz method for elastic local buckling analysis of cold-formed steel columns,
+    Structures 76 (2025) 109016, doi 10.1016/j.istruc.2025.109016. PINN builds the Rayleigh-Ritz trial function for
+    local buckling of CFS columns; plate-interaction terms in the loss; errors within 2.5 % vs GBTUL (GBT used only as
+    the REFERENCE); transfer learning for speed. CLOSEST WORK - must be cited and contrasted.
+  * Ullah & Qabur, A Rayleigh-Ritz gradient-enhanced PINN framework for elastic eigenvalue buckling of thin plates,
+    Mech. Based Des. Struct. Mach. 54(1) (2026).
+  * PIANN for axial buckling of thin-walled cylinders, AIAA J (2020).
+  * Elsayed, Kharghani, ..., Mittelstedt, hybrid PINN for local buckling of stiffened composite panels, Compos.
+    Struct. 399 (2026) = Paper 1.
+Q3 TS=(physics-informed OR neural network* OR deep learning OR machine learning) AND TS=(buckling) AND TS=(eigenvalue*
+OR eigenproblem* OR Rayleigh-Ritz OR Ritz method OR energy method): 60 hits; plate deep-energy / PINN methods for
+plates (2021-2026), Sajid et al. physics-constrained surrogates for laminated plates, J. Compos. Sci. 10(11) (2026);
+no GBT physics, no shared space over designs, no solver check of the network answer.
+Q4 TS=(reduced basis OR reduced-order model* OR model order reduction) AND TS=(buckling OR linear stability OR
+generalized eigenvalue*) AND TS=(error bound* OR a posteriori OR certif* OR error estimat*): 13 hits, none gives a
+certified two-sided bound of a buckling load (Koiter / imperfection reduced models dominate).
+Q5 network as starting vector / warm start of an eigensolver in structural mechanics: 4 hits, none in structures.
+Conclusion: the claim "no work uses GBT as the physics in the loss, builds a shared GBT space over many designs, or
+checks the network answer with a GBT eigen-iteration and residual" holds in WoS; Lu et al. (2025) must be added as
+the closest PINN + Rayleigh-Ritz work on thin-walled members (GBT only as reference, one column at a time + transfer
+learning). Scopus: TU Darmstadt licence exists, but the personal Elsevier sign-in blocks it; not searched yet.
