@@ -225,3 +225,12 @@ Valid small points:
     final networks and the physics-only instant load also at 28-30, i.e. both still improving at 30 (step A:
     physics-only validation head 5.2 -> 4.8 % from outer 20 to 30). State this; optionally run 60 outer steps for
     one or two networks.
+
+53. (10 Dec, pending, found while preparing the convergence study) The validation reference is NOT full GBT:
+    train_epinn.py sets va.lam_full = N_ritz[0] of the label (400 LOBPCG iterations, 108 s each). So every network,
+    also the physics-only one, uses 32 LABELS for weight selection (256 over the eight networks, 7.6 h in total,
+    0.95 h per network), not "32 full GBT solutions (about 6 min per network)". Recomputed (cost_study summary +
+    expert_tables label times): physics-only network offline 26.1 h (was 18.5 h), break-even vs full GBT
+    2800-5800 designs (was 1900-4400), vs random start 13,300-35,900 (was 9000-25,000); 120-label network offline
+    52.6 h (was 45.0 h), break-even 5500-10,000 vs full GBT (was 4700-8600), 24,500-52,000 vs random
+    (was 21,000-45,000). Fix Sec 3.4, Table 2 "Reference", Sec 5.4 text and Table 6 (and "+256").

@@ -2777,3 +2777,5 @@ important ML figures.
   solver step l_z -> l_x, Adam moments written as running averages of grad J (m_t, v_t of Kingma-Ba named),
   update counter n_upd, SiLU written without a dummy variable (varsigma removed), POD nodal vector u removed.
   No nomenclature table (Aya). Flowchart updated. 26 pages.
+- 2026-12-10: found that validation uses labels (N_ritz, 108 s each), not full GBT; cost recomputed -> pending comment 53. Convergence study started (logs/run_convergence.sh, runs/conv/): rebuilt cross-ply symmetry operators reproduce the stored full GBT loads (max 0.0005 %, print rounding).
+  scripts/train_epinn.py: physics mode no longer loads training labels (they were never used in physics mode; only validation labels are needed). Pipeline restarted 14:38.

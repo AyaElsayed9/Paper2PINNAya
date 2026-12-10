@@ -121,7 +121,7 @@ def main():
         ev_idx = sorted(oracle)[:a.n_eval_train] or ev_idx
         print(f"{len(oracle)} oracle designs (full GBT), gamma = {a.gamma}", flush=True)
     exact = None
-    if a.exact:
+    if a.exact and a.mode != "physics":                        # physics mode never uses training labels
         exact = []
         nl = len(tr.files) if a.n_labels is None else a.n_labels
         assert a.n_labels is None or a.mode == "hybrid", "--n-labels is for the hybrid mode"
