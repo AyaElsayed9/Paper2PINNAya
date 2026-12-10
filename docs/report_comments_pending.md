@@ -217,3 +217,11 @@ Valid small points:
 51. Sec 4 "+4.47 % ... so the bias is a property of physics-only training" - two networks; add the mechanism and the
     319 of 320 designs of Fig. 5a as the evidence.
     39-51 APPLIED 10 Dec (41 not needed: e is defined with x100 %, i.e. as a fraction like eta, so eta >= e is consistent).
+
+52. (10 Dec, pending) Sec 3.4 "Training runs for 30 outer steps" has no justification. Fact (RESEARCH_LOG 26 Oct,
+    4 Nov; runs/experts/*.log): 30 was a time budget (about 1.5-3 h per network) fixed on 26 Oct and kept for
+    comparable runs; no convergence study of the number of outer steps was done. With labels the instant load is
+    best at evaluation 16-30 (step A: 8-10, then overfits); the modes are chosen at evaluation 28-30 in almost all
+    final networks and the physics-only instant load also at 28-30, i.e. both still improving at 30 (step A:
+    physics-only validation head 5.2 -> 4.8 % from outer 20 to 30). State this; optionally run 60 outer steps for
+    one or two networks.
