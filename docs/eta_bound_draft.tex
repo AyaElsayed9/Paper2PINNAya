@@ -1,0 +1,32 @@
+% Draft (10 Dec 2026): rigorous residual bound and inertia check for Section 3.5 of the report.
+% Notation of the report: G q = mu K q, N = 1/mu, reduced model after removal of near-dependent directions.
+
+\paragraph{A rigorous error bound.}
+Let $\mathbf K$ be symmetric positive definite and $\mathbf G$ symmetric, and let $(\mu_j,\mathbf q_j)$ be the eigenpairs of
+$\mathbf G\mathbf q_j=\mu_j\mathbf K\mathbf q_j$, with $\mathbf q_i^{\mathsf T}\mathbf K\mathbf q_j=\delta_{ij}$, where $\delta_{ij}$ is the Kronecker delta.
+For a trial vector $\mathbf q$ with $\mathbf q^{\mathsf T}\mathbf K\mathbf q=1$, Rayleigh quotient $\mu=\mathbf q^{\mathsf T}\mathbf G\mathbf q$ and residual
+$\mathbf r=\mathbf G\mathbf q-\mu\mathbf K\mathbf q$, write $\mathbf q=\sum_j c_j\mathbf q_j$ with $\sum_j c_j^2=1$. Then
+$\mathbf r=\sum_j c_j(\mu_j-\mu)\mathbf K\mathbf q_j$ and
+\begin{equation}
+\lVert\mathbf r\rVert_{\mathbf K^{-1}}^2=\mathbf r^{\mathsf T}\mathbf K^{-1}\mathbf r=\sum_j c_j^2(\mu_j-\mu)^2\ \ge\ \min_j(\mu_j-\mu)^2,
+\end{equation}
+so at least one eigenvalue lies within $\lVert\mathbf r\rVert_{\mathbf K^{-1}}$ of $\mu$ \cite{parlett}. Because
+$\lvert N-N_j\rvert/N_j=\lvert\mu_j-\mu\rvert/\mu$ for $N=1/\mu$ and $N_j=1/\mu_j$,
+\begin{equation}
+\eta_K=\frac{\lVert\mathbf r\rVert_{\mathbf K^{-1}}}{\mu}
+\end{equation}
+bounds the relative error of $N$ with respect to the \emph{nearest} buckling load of the reduced model. The estimate $\eta$ of
+Eq.~(eta) uses $\mathbf M^{-1}$ instead of $\mathbf K^{-1}$ and is therefore only an approximation of this bound.
+
+\paragraph{Inertia check.}
+The bound does not say which load is nearest: if the iteration has converged to the second mode, $\eta_K$ is small but the
+error equals the gap to the critical load. By Sylvester's law of inertia, the number of eigenvalues of the pencil larger than
+$\sigma$ equals the number of positive eigenvalues of $\mathbf G-\sigma\mathbf K$, which follows from a symmetric indefinite
+factorisation $\mathbf G-\sigma\mathbf K=\mathbf L_\sigma\mathbf D_\sigma\mathbf L_\sigma^{\mathsf T}$ as the number of positive eigenvalues of the
+block-diagonal $\mathbf D_\sigma$ \cite{golub,parlett}. With $\sigma=\mu+\lVert\mathbf r\rVert_{\mathbf K^{-1}}=\mu(1+\eta_K)$: if this number is zero,
+no eigenvalue exceeds $\sigma$, hence $\mu_{\max}\le\sigma$ and, together with the Rayleigh--Ritz bound $\mu\le\mu_{\max}$,
+\begin{equation}
+\frac{N}{1+\eta_K}\ \le\ \Ncr\ \le\ N
+\end{equation}
+for the critical load $\Ncr$ of the reduced model. This is a certified two-sided bound; it does not include the difference
+between the reduced model and full GBT.

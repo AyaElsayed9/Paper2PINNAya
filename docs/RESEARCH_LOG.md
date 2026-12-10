@@ -2779,3 +2779,23 @@ important ML figures.
   No nomenclature table (Aya). Flowchart updated. 26 pages.
 - 2026-12-10: found that validation uses labels (N_ritz, 108 s each), not full GBT; cost recomputed -> pending comment 53. Convergence study started (logs/run_convergence.sh, runs/conv/): rebuilt cross-ply symmetry operators reproduce the stored full GBT loads (max 0.0005 %, print rounding).
   scripts/train_epinn.py: physics mode no longer loads training labels (they were never used in physics mode; only validation labels are needed). Pipeline restarted 14:38.
+- 2026-12-10 afternoon, rigorous bound and inertia check (scripts/certify_bounds.py, results/certify/):
+  * Proof written (docs/eta_bound_draft.tex): eta_K = ||r||_{K^-1}/mu bounds the relative error to the NEAREST
+    load of the reduced model; inertia of G - sigma K at sigma = mu (1 + eta_K) gives N/(1+eta_K) <= N_cr <= N.
+  * Two designs measured completely (n = 7527: 3f61e143a4d4 b_s 143 beta 0.75, 0847a9b10dfd b_s 216 beta 0.84):
+    whitened K: max 9.6-10.9, MEDIAN only 1e-6 - 6e-5, min ~0 (numerically singular). Removing directions with
+    whitened energy < tau*max: tau 1e-14 removes 1845-2293, 1e-10 2449-3031 of 7527. G on the removed directions is
+    ~0 (relative norm 3e-12 - 6e-12): no spurious loads. N_cr after removal vs full GBT: tau 1e-14 -0.003/-0.005 %,
+    1e-10 +0.034/+0.004 %, 1e-6 +0.040/+0.017 % (removal raises N_cr slightly).
+    eta (M^-1) was always larger than the rigorous eta_K (ratio about 1.6-1.8) along the iteration.
+    Inertia check at the converged vector: 0 eigenvalues above sigma (correct, confirmed by the full spectrum);
+    LDL^T of n_t = 4500-5100 took 1.0-1.4 s. But building dense G by columns took 85-94 s and the eigen-
+    decomposition for the truncation 70 s, so the rigorous path costs ~3 min per design as implemented.
+  * Third design (38fd357d32eb, n 9937) truncation numbers only (tau 1e-14: N_cr +0.034 % vs full GBT), then
+    killed by the 8 GB memory limit. Two trainings of the convergence study had been killed by the same limit
+    while these measurements ran (14:51 and 14:55); study restarted strictly sequentially at 15:46
+    (logs/run_convergence_seq.sh).
+  * The near-dependence is in the longitudinal dictionary: counting near-zero eigenvalues of the per-class
+    Gram matrix of the functions (values and two derivatives) x number of cross-section modes gives 2020-2502
+    (1e-14) to 3041-3764 (1e-8) directions, the same as the dense whitened K (1845-2293 to 2910-3504). So the
+    removal can be done per class on small n_f x n_f matrices, keeping the Kronecker structure.
