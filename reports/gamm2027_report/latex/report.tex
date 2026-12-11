@@ -59,7 +59,7 @@
 
 \vspace{4pt}
 \begin{abstract}
-\noindent This report describes the machine-learning part of the second paper of my project, from the first physics-informed network on 22 October to the cost study of 23 November 2026, including the approaches that were not successful. The physics is our periodic Generalized Beam Theory (GBT) code. It replaces both the plate model of Paper~1 and the Abaqus analyses that Paper~1 used to check suspicious answers. Every design is described in one shared reduced space, so that a single small network can learn many designs. For each lay-up and side condition a network predicts the critical buckling load and the buckling mode from the stringer pitch and the aspect ratio. The predicted modes then start a short GBT eigen-iteration, called the check, which returns an upper bound of the critical load of the reduced GBT model (within 0.5\pc{} of full GBT) together with an error estimate that needs no reference solution. With 120 labels per network (converged GBT solutions of training designs), the network's direct answer is 0.24--1.18\pc{} from full GBT on average and at most 4.92\pc{} on 320 unseen designs. The error estimate was never smaller than the true error on any of the 320 unseen designs (760 check runs, each compared with full GBT at five iteration counts); this is an observation, not a proof, and the check reached a 5\pc{} target on every design, even when it started from random vectors. A proven two-sided bound of the critical load of the reduced model, from the residual in the norm of $\mathbf K^{-1}$ and an inertia count, was demonstrated on three designs; it costs 11--38\,s per design and is about ten times wider than the actual error. Compared with simpler alternatives, the contribution of the network is smaller than expected: its main value is the instant answer, and the main contribution of the work is the residual-based GBT check.
+\noindent This report describes the machine-learning part of the second paper of my project, from the first physics-informed network on 22 October to the cost study of 23 November 2026, including the approaches that were not successful. The physics is our periodic Generalized Beam Theory (GBT) code. It replaces both the plate model of Paper~1 and the Abaqus analyses that Paper~1 used to check suspicious answers. Every design is described in one shared reduced space, so that a single small network can learn many designs. For each lay-up and side condition a network predicts the critical buckling load and the buckling mode from the stringer pitch and the aspect ratio. The predicted modes then start a short GBT eigen-iteration, called the check, which returns an upper bound of the critical load of the reduced GBT model (within 0.5\pc{} of full GBT) together with an error estimate that needs no reference solution. With 120 labels per network (converged GBT solutions of training designs), the network's direct answer is 0.24--1.18\pc{} from full GBT on average and at most 4.92\pc{} on 320 unseen designs. The error estimate was never smaller than the true error on any of the 320 unseen designs (760 check runs, each compared with full GBT at five iteration counts); this is an observation, not a proof, and the check reached a 5\pc{} target on every design, even when it started from random vectors. A proven two-sided bound of the critical load of the reduced model, from the residual in the norm of $\mathbf K^{-1}$ and an inertia count, was demonstrated on three designs; it costs 11--38\,s per design and is more than ten times wider than the actual error. Compared with simpler alternatives, the contribution of the network is smaller than expected: its main value is the instant answer, and the main contribution of the work is the residual-based GBT check.
 \end{abstract}
 
 \section{Introduction}
@@ -252,7 +252,7 @@ where $\mathbf c_i$ are the eight-component coefficient vectors, $\mu_i$ the Ray
 \end{figure}
 
 \subsection{Training}
-Training runs for 30 outer steps (Figure~\ref{fig:tool}, top). Each outer step consists of two stages, applied to all training designs. First, one GBT eigen-step, built like one LOBPCG iteration \cite{lobpcg}, improves the network's candidates: with the Ritz vectors $\mathbf q_i$ of \eqref{eq:ritz8}, their residuals and the whitened residuals
+Training runs for 30 outer steps (Figure~\ref{fig:tool}, top). This number was fixed as a time budget of about two hours per network and kept for all eight networks so that they are comparable; its effect is examined in Section~\ref{sec:outer}. Each outer step consists of two stages, applied to all training designs. First, one GBT eigen-step, built like one LOBPCG iteration \cite{lobpcg}, improves the network's candidates: with the Ritz vectors $\mathbf q_i$ of \eqref{eq:ritz8}, their residuals and the whitened residuals
 \begin{equation}
 \mathbf r_i=\mathbf G\mathbf q_i-\mu_i\mathbf K\mathbf q_i,\qquad \tilde{\mathbf r}_i=\mathbf L^{-\mathsf T}\mathbf r_i,
 \label{eq:res}
@@ -488,12 +488,12 @@ Figure~\ref{fig:experts}a shows the mean errors of the eight networks on their 4
 \label{fig:experts}
 \end{figure}
 
-Figure~\ref{fig:training} shows how the cross-ply network with symmetry sides learned. The training loss falls steadily in both cases; the two losses differ in size because the hybrid loss contains the label term. With labels the instant load reaches an error of about 2\pc{} on the validation designs after two outer steps and then remains at this level, while the training error continues to decrease; without labels it decreases slowly and remains biased high at 13\pc. The Rayleigh quotient of the predicted modes improves until the last step in both cases and ends almost the same (24 and 26\pc{} above GBT on validation).
+Figure~\ref{fig:training} shows how the cross-ply network with symmetry sides learned. The training loss falls steadily in both cases; the two losses differ in size because the hybrid loss contains the label term. With labels the instant load reaches an error of about 2\pc{} on the validation designs after two outer steps and then remains at this level, while the training error continues to decrease; without labels it decreases slowly and remains biased high at 13\pc. The Rayleigh quotient of the predicted modes improves until the last step in both cases and ends almost the same (24 and 26\pc{} above the labels of the validation designs).
 
 \begin{figure}[tbp]
 \centering
 \includegraphics[width=\textwidth]{fig_training.pdf}
-\caption{Training history of the cross-ply network, symmetry side, physics only and hybrid: (a) training loss after the fit of each outer step; (b) mean error of the instant $\Ncr$ and (c) mean error of the Rayleigh quotient of the predicted modes against full GBT, on 16 training designs and on the 32 validation designs, every second outer step. Open circles mark the weights kept (for the hybrid network the load prediction from step 16 and the modes from step 28).}
+\caption{Training history of the cross-ply network, symmetry side, physics only and hybrid: (a) training loss after the fit of each outer step; (b) mean error of the instant $\Ncr$ and (c) mean error of the Rayleigh quotient of the predicted modes on 16 training designs (against full GBT) and on the 32 validation designs (against their labels), every second outer step. Open circles mark the weights kept (for the hybrid network the load prediction from step 16 and the modes from step 28).}
 \label{fig:training}
 \end{figure}
 
@@ -521,6 +521,36 @@ Figure~\ref{fig:modes} compares the modes for one design. The network's mode has
 \caption{Critical mode of the cross-ply cell, symmetry side, $b_s=150$\,mm, $\beta=1.69$ (a point of Paper~1, Abaqus 30.84\,N/mm): full GBT, the network's mode (its lowest Rayleigh--Ritz vector) and the mode after the check. (a) Deformed cross-section where the displacement is largest; (b) out-of-plane displacement of the skin over the cell. MAC: modal assurance criterion with the GBT mode, from the in-plane displacements of all nodes along the length.}
 \label{fig:modes}
 \end{figure}
+
+\subsection{Number of outer steps}\label{sec:outer}
+For the cross-ply network with symmetry sides the training was repeated with 15 and 60 outer steps instead of 30, with the learning-rate schedule \eqref{eq:lr} stretched over the respective number of steps ($\tau_{\max}=15$, 30, 60) and all other settings unchanged (Figure~\ref{fig:outer}, Table~\ref{tab:outer}). Trained on physics alone, the network is far from converged after 30 steps: with 60 steps the mean error of the instant answer on the 40 unseen designs falls from 11.9 to 7.2\pc{} and the Rayleigh--Ritz error of the modes from 23.7 to 14.0\pc, and the retained weights are still those of the last evaluation. With 120 labels, the instant answer is already converged after 15 steps (mean error 1.12, 1.14 and 1.02\pc{} for 15, 30 and 60 steps; the maximum varies between 4.9 and 7.1\pc), whereas the modes keep improving until about 35 steps (Rayleigh--Ritz error 36.2, 24.9 and 15.6\pc). Better modes shorten the check: after five iterations its mean error falls from 1.78 to 0.86\pc, and after twelve iterations from 0.26 to 0.13\pc{} on average and from 1.09 to 0.46\pc{} at most. Each entry is a single training with one random seed, so differences of a few tenths of a per cent in the instant answer lie within the scatter of training. The networks of the other sections are therefore converged in the load prediction with labels, but not in the modes and not without labels; 60 outer steps take 3.1--3.2\,h of training instead of 1.8--1.9\,h.
+
+\begin{figure}[h]
+\centering
+\includegraphics[width=\textwidth]{fig_convergence.pdf}
+\caption{Mean error on the 32 validation designs against their labels during training of the cross-ply network with symmetry sides, for 15, 30 and 60 outer steps: (a), (c) instant answer of the network; (b), (d) Rayleigh--Ritz load of the predicted modes; (a), (b) trained on physics only; (c), (d) with 120 labels. Logarithmic vertical axes.}
+\label{fig:outer}
+\end{figure}
+
+\begin{table}[h]
+\centering\small
+\caption{Effect of the number of outer steps, cross-ply network with symmetry sides, 40 unseen designs; errors relative to full GBT. Instant answer: mean / max; Rayleigh--Ritz: mean; check: mean error after five / twelve iterations from the network's modes. Training time on two processor threads.}
+\label{tab:outer}
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}lrrrrr@{}}
+\toprule
+Training & Outer steps & Training time & Instant answer & Rayleigh--Ritz & Check 5 / 12 iterations \\
+\midrule
+Physics only & 15 & 0.8\,h & 20.0 / 59.6\pc & 124.1\pc & 3.40 / 0.42\pc \\
+ & 30 & 1.9\,h & 11.9 / 24.1\pc & 23.7\pc & 1.92 / 0.28\pc \\
+ & 60 & 3.2\,h & 7.2 / 16.9\pc & 14.0\pc & 1.60 / 0.23\pc \\
+\midrule
+120 labels & 15 & 0.8\,h & 1.12 / 5.38\pc & 36.2\pc & 2.05 / 0.29\pc \\
+ & 30 & 1.8\,h & 1.14 / 4.92\pc & 24.9\pc & 1.78 / 0.26\pc \\
+ & 60 & 3.1\,h & 1.02 / 7.14\pc & 15.6\pc & 0.86 / 0.13\pc \\
+\bottomrule
+\end{tabular}
+\end{table}
 
 \subsection{The check and its error estimate}\label{sec:checkres}
 Most of the time of a check is spent on the pre-buckling state of the new design (2.4--9.7\,s), not on the iteration. A four times coarser pre-buckling mesh reduced the time of the check to 36--53\pc{} of a full GBT solution, but for industrial lay-ups the load then dropped by up to 0.11\pc{} below full GBT, so it was no longer an upper bound; the exact pre-buckling state was therefore retained. Other savings (coarser meshes, single precision) were at most about 0.3\,s. I also tried a lower estimate based on the Kato--Temple inequality \cite{kato,temple}, which, written for the loads, reads
@@ -629,11 +659,11 @@ Both side conditions, symmetry and periodic, keep the cell width constant, as in
 \begin{enumerate}[leftmargin=*]
 \item GBT as the physics removes the RBS error of Paper~1 (0.54\pc{} against 2.53\pc{} at its Abaqus points) and makes Abaqus unnecessary within the validated range (60 periodic cases of the GBT paper and the 22 points of Paper~1); at the same points the new PINN with the check deviates by 0.38\pc{} from Abaqus.
 \item A shared reduced space gives every design the same coordinates, with a critical load at most 0.49\pc{} (0.06\pc{} on average) from full GBT over 1064 designs; this is what makes a network over many designs possible.
-\item A PINN can be trained on the GBT energy only after the conditioning problem is resolved. Without labels it learns the mode shapes but not an unbiased load; 120 labels make the instant load accurate to 0.24--1.18\pc{} on average and 4.92\pc{} at most. One network for arbitrary lay-ups levels off near 5\pc, as do purely data-driven models; for the four lay-ups considered, one small network per lay-up and side condition resolves this.
+\item A PINN can be trained on the GBT energy only after the conditioning problem is resolved. Without labels it learns the mode shapes but not an unbiased load; 120 labels make the instant load accurate to 0.24--1.18\pc{} on average and 4.92\pc{} at most. Thirty outer steps suffice for the instant load with labels, but not for the modes nor for training without labels: with 60 steps the physics-only error falls from 11.9 to 7.2\pc{} and the check after twelve iterations of the hybrid network from 1.09 to 0.46\pc{} at most. One network for arbitrary lay-ups levels off near 5\pc, as do purely data-driven models; for the four lay-ups considered, one small network per lay-up and side condition resolves this.
 \item The residual-based check replaces the $-15\pc/{+3}\pc$ physics check of Paper~1: it is an upper bound in the reduced space, independent of the order of the designs, and its error estimate, which needs no reference solution, was never below the true error on any of the 320 unseen designs (observed, not proven). It meets a 5\pc{} target on all 320 unseen designs even from a random start. In addition, the critical load of the reduced model can be enclosed by a proven two-sided bound (residual in the norm of $\mathbf K^{-1}$, inertia count, Temple's inequality), at 11--38\,s per design.
 \item Compared with simpler alternatives, the network's starting vectors save only a few iterations, and with few labels a GP predicts the load more accurately. The main contribution is therefore the GBT solver with the residual-based check; the network adds the instant answer and the mode shapes.
 \end{enumerate}
-The next steps are to choose the journal and to write the paper from this report.
+The next steps are to retrain the eight networks with 60 outer steps, to choose the journal and to write the paper from this report.
 
 \begin{thebibliography}{99}\small
 \setlength{\itemsep}{1pt}

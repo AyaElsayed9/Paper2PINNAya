@@ -268,4 +268,4 @@ results/expert_tables: 26.1 h (19.3 h), 52.6 h (19.8 h); break-even 2800-5800 / 
 (Relation to other work rewritten without any mention of a literature search; Lu 2025, Ullah & Qabur 2026,
 Fumagalli 2016, Horger 2017, Bova 2020, Sanmugadas 2025 added, all verified), third review: dz -> dx, 3800 -> 320
 designs with the rule of three (Hanley & Lippman-Hand 1983), POD snapshot range vs design range, warning for the
-8.1 % edge error. Width condition unchanged (Aya). 52 waits for the convergence study (running).
+8.1 % edge error. Width condition unchanged (Aya). 52 applied 11 Dec 03:25 with the convergence study.

@@ -29,7 +29,7 @@ for i, mode in enumerate(("physics", "hybrid")):
         A.yaxis.set_major_locator(LogLocator(subs=(1, 1.5, 2, 3, 5, 7))); A.yaxis.set_major_formatter(fmt)
         A.yaxis.set_minor_formatter(FuncFormatter(lambda v, _: ""))
         A.set_ylabel(lab)
-        A.set_title(("physics-only" if mode == "physics" else "hybrid") + ", validation designs (mean)", fontsize=9)
+        A.set_title("(" + "abcd"[2 * i + j] + ") " + ("physics-only" if mode == "physics" else "hybrid (120 labels)"), fontsize=9)
         if i == 1:
             A.set_xlabel("outer step")
 ax[0, 0].legend(frameon=False, fontsize=8)

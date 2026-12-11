@@ -70,7 +70,9 @@ Option A (7 Nov): plain data model for N_cr (GP / MLP, same 38 inputs, 1000 labe
 Rigorous two-sided bound for the final check answer works (scripts/certify_final.py): two designs, all certified,
 three designs, all six cases certified; at tol 0.01 the proven band is 2.2-2.5 % below the reported N, which is
 +0.06-0.18 % vs full GBT. Certificate 11-38 s per design (structured assembly of K, G; in-place LDL^T). Near-dependent longitudinal functions removed per class at no cost.
-Convergence study of outer steps (15/30/60) running in runs/conv/ (sequential, results expected 11 Dec morning).
+Convergence study of outer steps DONE (11 Dec 03:21): physics-only not converged at 30 (60 steps: head 7.2 vs 11.9 %),
+hybrid head converged at 15, modes until ~35 steps (check 12 it max 0.46 vs 1.09 %). Next: retrain the eight networks
+with 60 outer steps. Report updated (29 pages) with all pending comments, proven bound, related work, convergence.
 
 ## Where we stopped — open questions
 1. Break the plateau: more candidates (Ritz mixture of experts), experts per mode family or geometry range,

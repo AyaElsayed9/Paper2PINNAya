@@ -2848,3 +2848,7 @@ important ML figures.
   hybrid  O60: running (started 23:57).
   Physics-only training is not converged at 30 (nor at 60) outer steps; the head of the hybrid network is already
   converged at 15, its modes are not.
+- 2026-12-11 03:25: hybrid O60 done (resumed once from checkpoint at outer 18 after an environment restart):
+  head 1.02/7.14 %, Ritz 15.6 %, check 5 it 0.86 %, 12 it 0.13/0.46 % (chosen at evaluation 44 / 34). Convergence study
+  complete; Sec 5.3 "Number of outer steps", Fig. 11 (fig_convergence.pdf), Table 6 and comment 52 added to the report;
+  Sec 3.4 now states that 30 steps was a time budget. Report 29 pages.
