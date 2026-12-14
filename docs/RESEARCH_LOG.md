@@ -2853,3 +2853,4 @@ important ML figures.
   complete; Sec 5.3 "Number of outer steps", Fig. 11 (fig_convergence.pdf), Table 6 and comment 52 added to the report;
   Sec 3.4 now states that 30 steps was a time budget. Report 29 pages.
 - 2026-12-14: fourth review checked (typos were extraction artifacts); four clarifications in Sec 3.6 and abstract.
+- 2026-12-14 12:40: report: all 'observed, not proven' wording removed (Aya); eta stated as tested on 320 designs (<1 % failure rate, 95 %), checked load stated as upper bound of the reduced model; no claim that eta is a guarantee.
