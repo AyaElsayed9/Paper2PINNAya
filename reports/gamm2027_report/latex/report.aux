@@ -9,8 +9,6 @@
 \newlabel{eq:p1check}{{1}{1}{Where Paper 1 ended}{equation.1.1}{}}
 \citation{gbt}
 \citation{gbt}
-\citation{parlett}
-\citation{parlett}
 \@writefile{lof}{\contentsline {figure}{\numberline {1}{\ignorespaces Periodic omega-stringer cell and its critical buckling mode from GBT (``Unsym'' cell of the GBT paper \cite  {gbt}, $b_s=150$\,mm, $\beta =1.5$, simply supported ends, $N_{\mathrm  {cr}}=32.26$\,N/mm). The network is trained to predict modes of this kind.}}{2}{figure.caption.1}\protected@file@percent }
 \providecommand*\caption@xref[2]{\@setref\relax\@undefined{#1}}
 \newlabel{fig:panel}{{1}{2}{Periodic omega-stringer cell and its critical buckling mode from GBT (``Unsym'' cell of the GBT paper \cite {gbt}, $b_s=150$\,mm, $\beta =1.5$, simply supported ends, $\Ncr =32.26$\,N/mm). The network is trained to predict modes of this kind}{figure.caption.1}{}}
@@ -18,7 +16,8 @@
 \@writefile{toc}{\contentsline {subsection}{\numberline {1.3}The idea in three steps}{2}{subsection.1.3}\protected@file@percent }
 \@writefile{toc}{\contentsline {section}{\numberline {2}Background}{2}{section.2}\protected@file@percent }
 \@writefile{toc}{\contentsline {subsection}{\numberline {2.1}Buckling as an eigenvalue problem}{2}{subsection.2.1}\protected@file@percent }
-\newlabel{eq:rq}{{2}{2}{Buckling as an eigenvalue problem}{equation.2.2}{}}
+\citation{parlett}
+\citation{parlett}
 \citation{gbt}
 \citation{sc}
 \citation{sc2}
@@ -43,6 +42,7 @@
 \citation{kh25}
 \citation{kh26}
 \citation{parlett}
+\newlabel{eq:rq}{{2}{3}{Buckling as an eigenvalue problem}{equation.2.2}{}}
 \@writefile{toc}{\contentsline {subsection}{\numberline {2.2}Generalized Beam Theory}{3}{subsection.2.2}\protected@file@percent }
 \newlabel{eq:disp}{{3}{3}{Generalized Beam Theory}{equation.2.3}{}}
 \newlabel{eq:U}{{4}{3}{Generalized Beam Theory}{equation.2.4}{}}
@@ -143,11 +143,11 @@
 \newlabel{eq:spearman}{{33}{12}{How errors are measured}{equation.3.33}{}}
 \newlabel{eq:ens}{{34}{12}{How errors are measured}{equation.3.34}{}}
 \newlabel{eq:conformal}{{35}{12}{How errors are measured}{equation.3.35}{}}
-\newlabel{eq:kernel}{{36}{12}{How errors are measured}{equation.3.36}{}}
 \citation{kyfan}
 \citation{spin}
 \citation{adam}
 \citation{lbfgs}
+\newlabel{eq:kernel}{{36}{13}{How errors are measured}{equation.3.36}{}}
 \newlabel{eq:gp}{{37}{13}{How errors are measured}{equation.3.37}{}}
 \newlabel{eq:breakeven}{{38}{13}{How errors are measured}{equation.3.38}{}}
 \@writefile{toc}{\contentsline {section}{\numberline {4}How the method developed}{13}{section.4}\protected@file@percent }
@@ -159,34 +159,32 @@
 \citation{conformal}
 \citation{gp}
 \citation{prnn}
-\citation{huber}
 \@writefile{lof}{\contentsline {figure}{\numberline {4}{\ignorespaces (a) Phases of the machine-learning work, 22 October to 23 November 2026 (in the intervals, work continued on the GBT paper). (b) Mean error against full GBT of every network test, in the order in which it was run. All values are for unseen designs, except the first bar, which is the error on the 8--32 training panels themselves. Bars show the spread over designs or lay-ups.}}{14}{figure.caption.6}\protected@file@percent }
 \newlabel{fig:history}{{4}{14}{(a) Phases of the machine-learning work, 22 October to 23 November 2026 (in the intervals, work continued on the GBT paper). (b) Mean error against full GBT of every network test, in the order in which it was run. All values are for unseen designs, except the first bar, which is the error on the 8--32 training panels themselves. Bars show the spread over designs or lay-ups}{figure.caption.6}{}}
 \@writefile{toc}{\contentsline {paragraph}{Data instead of physics}{14}{paragraph*.10}\protected@file@percent }
-\@writefile{toc}{\contentsline {paragraph}{Labels for suspicious designs}{14}{paragraph*.11}\protected@file@percent }
-\citation{gboost}
-\citation{sklearn}
+\citation{huber}
 \@writefile{lot}{\contentsline {table}{\numberline {3}{\ignorespaces Main attempts and what they showed (mean errors on unseen designs unless stated).}}{15}{table.caption.7}\protected@file@percent }
 \newlabel{tab:lessons}{{3}{15}{Main attempts and what they showed (mean errors on unseen designs unless stated)}{table.caption.7}{}}
+\@writefile{toc}{\contentsline {paragraph}{Labels for suspicious designs}{15}{paragraph*.11}\protected@file@percent }
 \@writefile{toc}{\contentsline {paragraph}{Physics, data or both}{15}{paragraph*.12}\protected@file@percent }
-\@writefile{toc}{\contentsline {paragraph}{One network for all lay-ups}{15}{paragraph*.14}\protected@file@percent }
+\citation{gboost}
+\citation{sklearn}
 \citation{mac}
 \@writefile{lot}{\contentsline {table}{\numberline {4}{\ignorespaces Physics, data or both: periodic cell, 32 unseen designs, identical training settings (4 November).}}{16}{table.caption.13}\protected@file@percent }
 \newlabel{tab:loss}{{4}{16}{Physics, data or both: periodic cell, 32 unseen designs, identical training settings (4 November)}{table.caption.13}{}}
+\@writefile{toc}{\contentsline {paragraph}{One network for all lay-ups}{16}{paragraph*.14}\protected@file@percent }
 \@writefile{toc}{\contentsline {paragraph}{One network per lay-up}{16}{paragraph*.15}\protected@file@percent }
 \@writefile{toc}{\contentsline {paragraph}{What the network adds to the check}{16}{paragraph*.16}\protected@file@percent }
 \@writefile{toc}{\contentsline {section}{\numberline {5}Results}{16}{section.5}\protected@file@percent }
-\@writefile{toc}{\contentsline {subsection}{\numberline {5.1}Comparison with Paper 1}{16}{subsection.5.1}\protected@file@percent }
 \@writefile{lot}{\contentsline {table}{\numberline {5}{\ignorespaces Paper 1 PINN against the new PINN at the 22 independent Abaqus points of Paper~1 (its Table~2): error against Abaqus, mean / maximum. New PINN: cross-ply network, symmetry side, 120 labels; check stopped at $\eta \le 5\,\%$.}}{17}{table.caption.17}\protected@file@percent }
 \newlabel{tab:abq}{{5}{17}{Paper 1 PINN against the new PINN at the 22 independent Abaqus points of Paper~1 (its Table~2): error against Abaqus, mean / maximum. New PINN: cross-ply network, symmetry side, 120 labels; check stopped at $\eta \le 5\pc $}{table.caption.17}{}}
 \@writefile{lof}{\contentsline {figure}{\numberline {5}{\ignorespaces $N_{\mathrm  {cr}}$ against the aspect ratio $\beta $ at $b_s=150$, 205 and 124.25\,mm, cross-ply, symmetry side: full GBT and the new PINN on a regular grid (step 0.25), Abaqus and the Paper~1 PINN at the points of Paper~1 (its Table~2).}}{17}{figure.caption.18}\protected@file@percent }
 \newlabel{fig:curves}{{5}{17}{$\Ncr $ against the aspect ratio $\beta $ at $b_s=150$, 205 and 124.25\,mm, cross-ply, symmetry side: full GBT and the new PINN on a regular grid (step 0.25), Abaqus and the Paper~1 PINN at the points of Paper~1 (its Table~2)}{figure.caption.18}{}}
-\@writefile{toc}{\contentsline {subsection}{\numberline {5.2}The eight networks}{17}{subsection.5.2}\protected@file@percent }
-\newlabel{sec:nets}{{5.2}{17}{The eight networks}{subsection.5.2}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {5.1}Comparison with Paper 1}{17}{subsection.5.1}\protected@file@percent }
 \@writefile{lof}{\contentsline {figure}{\numberline {6}{\ignorespaces (a) Mean error of the eight networks on 40 unseen designs each (sym.: symmetry side, per.: periodic cell). Circles: instant answer of the network trained without labels (open) and with 120 labels (filled); the thin line between them is the gain from the labels. Squares: the same networks after a 12-step check (open: started from the network without labels, filled: from the network with labels). (b) Label study for the cross-ply network, symmetry side.}}{18}{figure.caption.19}\protected@file@percent }
 \newlabel{fig:experts}{{6}{18}{(a) Mean error of the eight networks on 40 unseen designs each (sym.: symmetry side, per.: periodic cell). Circles: instant answer of the network trained without labels (open) and with 120 labels (filled); the thin line between them is the gain from the labels. Squares: the same networks after a 12-step check (open: started from the network without labels, filled: from the network with labels). (b) Label study for the cross-ply network, symmetry side}{figure.caption.19}{}}
-\@writefile{toc}{\contentsline {subsection}{\numberline {5.3}Number of outer steps}{18}{subsection.5.3}\protected@file@percent }
-\newlabel{sec:outer}{{5.3}{18}{Number of outer steps}{subsection.5.3}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {5.2}The eight networks}{18}{subsection.5.2}\protected@file@percent }
+\newlabel{sec:nets}{{5.2}{18}{The eight networks}{subsection.5.2}{}}
 \@writefile{lof}{\contentsline {figure}{\numberline {7}{\ignorespaces Training history of the cross-ply network, symmetry side, physics only and hybrid: (a) training loss after the fit of each outer step; (b) mean error of the instant $N_{\mathrm  {cr}}$ and (c) mean error of the Rayleigh quotient of the predicted modes on 16 training designs (against full GBT) and on the 32 validation designs (against their labels), every second outer step. Open circles mark the weights kept (for the hybrid network the load prediction from step 16 and the modes from step 28).}}{19}{figure.caption.20}\protected@file@percent }
 \newlabel{fig:training}{{7}{19}{Training history of the cross-ply network, symmetry side, physics only and hybrid: (a) training loss after the fit of each outer step; (b) mean error of the instant $\Ncr $ and (c) mean error of the Rayleigh quotient of the predicted modes on 16 training designs (against full GBT) and on the 32 validation designs (against their labels), every second outer step. Open circles mark the weights kept (for the hybrid network the load prediction from step 16 and the modes from step 28)}{figure.caption.20}{}}
 \@writefile{lof}{\contentsline {figure}{\numberline {8}{\ignorespaces Predicted against reference $N_{\mathrm  {cr}}$. (a) Instant answer of the eight networks without and with labels and (b) after the check, against full GBT for the 320 unseen designs. (c) Error against Abaqus at the 22 points of Paper~1 for the Paper~1 PINN and the new cross-ply network (points at the same pitch are shifted slightly for visibility).}}{19}{figure.caption.21}\protected@file@percent }
@@ -195,18 +193,20 @@
 \newlabel{fig:errmap}{{9}{20}{Error against full GBT over the design space: (a) instant answer with 120 labels, (b) after the check ($\eta \le 5\pc $). The eight networks share the same 40 test geometries; each point shows the worst of the eight errors at that geometry}{figure.caption.22}{}}
 \@writefile{lof}{\contentsline {figure}{\numberline {10}{\ignorespaces Critical mode of the cross-ply cell, symmetry side, $b_s=150$\,mm, $\beta =1.69$ (a point of Paper~1, Abaqus 30.84\,N/mm): full GBT, the network's mode (its lowest Rayleigh--Ritz vector) and the mode after the check. (a) Deformed cross-section where the displacement is largest; (b) out-of-plane displacement of the skin over the cell. MAC: modal assurance criterion with the GBT mode, from the in-plane displacements of all nodes along the length.}}{20}{figure.caption.23}\protected@file@percent }
 \newlabel{fig:modes}{{10}{20}{Critical mode of the cross-ply cell, symmetry side, $b_s=150$\,mm, $\beta =1.69$ (a point of Paper~1, Abaqus 30.84\,N/mm): full GBT, the network's mode (its lowest Rayleigh--Ritz vector) and the mode after the check. (a) Deformed cross-section where the displacement is largest; (b) out-of-plane displacement of the skin over the cell. MAC: modal assurance criterion with the GBT mode, from the in-plane displacements of all nodes along the length}{figure.caption.23}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {5.3}Number of outer steps}{20}{subsection.5.3}\protected@file@percent }
+\newlabel{sec:outer}{{5.3}{20}{Number of outer steps}{subsection.5.3}{}}
 \citation{kato}
 \citation{temple}
 \@writefile{lof}{\contentsline {figure}{\numberline {11}{\ignorespaces Mean error on the 32 validation designs against their labels during training of the cross-ply network with symmetry sides, for 15, 30 and 60 outer steps: (a), (c) instant answer of the network; (b), (d) Rayleigh--Ritz load of the predicted modes; (a), (b) trained on physics only; (c), (d) with 120 labels. Logarithmic vertical axes.}}{21}{figure.caption.24}\protected@file@percent }
 \newlabel{fig:outer}{{11}{21}{Mean error on the 32 validation designs against their labels during training of the cross-ply network with symmetry sides, for 15, 30 and 60 outer steps: (a), (c) instant answer of the network; (b), (d) Rayleigh--Ritz load of the predicted modes; (a), (b) trained on physics only; (c), (d) with 120 labels. Logarithmic vertical axes}{figure.caption.24}{}}
 \@writefile{lot}{\contentsline {table}{\numberline {6}{\ignorespaces Effect of the number of outer steps, cross-ply network with symmetry sides, 40 unseen designs; errors relative to full GBT. Instant answer: mean / max; Rayleigh--Ritz: mean; check: mean error after five / twelve iterations from the network's modes. Training time on two processor threads.}}{21}{table.caption.25}\protected@file@percent }
 \newlabel{tab:outer}{{6}{21}{Effect of the number of outer steps, cross-ply network with symmetry sides, 40 unseen designs; errors relative to full GBT. Instant answer: mean / max; Rayleigh--Ritz: mean; check: mean error after five / twelve iterations from the network's modes. Training time on two processor threads}{table.caption.25}{}}
-\@writefile{toc}{\contentsline {subsection}{\numberline {5.4}The check and its error estimate}{21}{subsection.5.4}\protected@file@percent }
-\newlabel{sec:checkres}{{5.4}{21}{The check and its error estimate}{subsection.5.4}{}}
-\newlabel{eq:kt}{{40}{21}{The check and its error estimate}{equation.5.40}{}}
 \citation{hanley}
-\@writefile{lof}{\contentsline {figure}{\numberline {12}{\ignorespaces (a) Median error against the iteration of the check for different starting vectors, 320 unseen designs. (b) Error estimate $\eta $ against the true error after five iterations, 640 checks; the shaded region, where the estimate would be too small, is empty.}}{22}{figure.caption.26}\protected@file@percent }
-\newlabel{fig:check}{{12}{22}{(a) Median error against the iteration of the check for different starting vectors, 320 unseen designs. (b) Error estimate $\eta $ against the true error after five iterations, 640 checks; the shaded region, where the estimate would be too small, is empty}{figure.caption.26}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {5.4}The check and its error estimate}{22}{subsection.5.4}\protected@file@percent }
+\newlabel{sec:checkres}{{5.4}{22}{The check and its error estimate}{subsection.5.4}{}}
+\newlabel{eq:kt}{{40}{22}{The check and its error estimate}{equation.5.40}{}}
+\@writefile{lof}{\contentsline {figure}{\numberline {12}{\ignorespaces (a) Median error against the iteration of the check for different starting vectors, 320 unseen designs. (b) Error estimate $\eta $ against the true error after five iterations, 640 checks; the shaded region, where the estimate would be too small, is empty.}}{23}{figure.caption.26}\protected@file@percent }
+\newlabel{fig:check}{{12}{23}{(a) Median error against the iteration of the check for different starting vectors, 320 unseen designs. (b) Error estimate $\eta $ against the true error after five iterations, 640 checks; the shaded region, where the estimate would be too small, is empty}{figure.caption.26}{}}
 \@writefile{lof}{\contentsline {figure}{\numberline {13}{\ignorespaces Iterations of the check until $\eta \le 5\,\%$ for four starting vectors, 320 unseen designs of the eight networks.}}{23}{figure.caption.27}\protected@file@percent }
 \newlabel{fig:iters}{{13}{23}{Iterations of the check until $\eta \le 5\pc $ for four starting vectors, 320 unseen designs of the eight networks}{figure.caption.27}{}}
 \@writefile{lot}{\contentsline {table}{\numberline {7}{\ignorespaces Proven two-sided bound \eqref  {eq:twosided}, \eqref  {eq:temple} for three cross-ply designs with symmetry sides. $n$: unknowns of the shared space before and after removal of the near-dependent functions; errors relative to full GBT; ``lower'': the larger of the two proven lower bounds of $N_{\mathrm  {cr}}$ of the reduced model; time: proven bound only.}}{23}{table.caption.28}\protected@file@percent }
@@ -231,10 +231,10 @@
 \newlabel{tab:scope}{{9}{25}{Scope of Paper 1 and Paper 2}{table.caption.30}{}}
 \@writefile{toc}{\contentsline {subsection}{\numberline {6.3}Scope compared with Paper 1}{25}{subsection.6.3}\protected@file@percent }
 \@writefile{toc}{\contentsline {subsection}{\numberline {6.4}Limitations}{25}{subsection.6.4}\protected@file@percent }
-\@writefile{toc}{\contentsline {section}{\numberline {7}Conclusions and next steps}{25}{section.7}\protected@file@percent }
 \bibcite{p1}{1}
 \bibcite{raissi}{2}
 \bibcite{gbt}{3}
+\@writefile{toc}{\contentsline {section}{\numberline {7}Conclusions and next steps}{26}{section.7}\protected@file@percent }
 \bibcite{parlett}{4}
 \bibcite{hanley}{5}
 \bibcite{bunchkaufman}{6}

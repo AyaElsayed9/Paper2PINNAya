@@ -269,3 +269,9 @@ results/expert_tables: 26.1 h (19.3 h), 52.6 h (19.8 h); break-even 2800-5800 / 
 Fumagalli 2016, Horger 2017, Bova 2020, Sanmugadas 2025 added, all verified), third review: dz -> dx, 3800 -> 320
 designs with the rule of three (Hanley & Lippman-Hand 1983), POD snapshot range vs design range, warning for the
 8.1 % edge error. Width condition unchanged (Aya). 52 applied 11 Dec 03:25 with the convergence study.
+
+## Fourth review (14 Dec 2026) - checked and applied
+All listed typos (eq. 2, N_crj, eq. 9, eq. 21 0.99, eq. 23 theta bar, eq. 24 tau, +-2 sigma_2, "The limit of eta",
+"swe sweep") are NOT in the source or PDF: artifacts of the reviewer's text extraction. Applied (Aya: "do the edits"):
+middle step in eq. (28); note that rho is only a practical choice and Temple is used only when the count confirms
+it; mu, r, N of the projected vector; non-independence and the 95 % / 1 % statement in the abstract.
