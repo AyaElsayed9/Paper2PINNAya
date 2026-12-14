@@ -2854,3 +2854,4 @@ important ML figures.
   Sec 3.4 now states that 30 steps was a time budget. Report 29 pages.
 - 2026-12-14: fourth review checked (typos were extraction artifacts); four clarifications in Sec 3.6 and abstract.
 - 2026-12-14 12:40: report: all 'observed, not proven' wording removed (Aya); eta stated as tested on 320 designs (<1 % failure rate, 95 %), checked load stated as upper bound of the reduced model; no claim that eta is a guarantee.
+- 2026-12-14 13:02: report: 'Two rules were fixed from the start' sentence removed (Aya); PINN point folded into goal (1).
