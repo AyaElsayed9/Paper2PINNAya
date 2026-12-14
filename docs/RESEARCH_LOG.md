@@ -2856,3 +2856,4 @@ important ML figures.
 - 2026-12-14 12:40: report: all 'observed, not proven' wording removed (Aya); eta stated as tested on 320 designs (<1 % failure rate, 95 %), checked load stated as upper bound of the reduced model; no claim that eta is a guarantee.
 - 2026-12-14 13:02: report: 'Two rules were fixed from the start' sentence removed (Aya); PINN point folded into goal (1).
 - 2026-12-14 15:35: report: 30 outer steps stated as sufficient for the 5 % target; retraining with 60 removed from next steps (Aya).
+- 2026-12-14 15:40: report Sec 5.4: old Kato-Temple attempt (eq. kt, 14 %/2.9 %, 'not a guarantee', 'one-sided result') removed because it contradicted the certified Temple bound of Sec 3.6; replaced by one sentence (tool reports N and eta; proven bound evaluated separately); repeated pointer removed; unused Kato reference removed (Aya).

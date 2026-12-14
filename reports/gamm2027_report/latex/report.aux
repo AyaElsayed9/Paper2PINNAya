@@ -195,23 +195,20 @@
 \newlabel{fig:modes}{{10}{20}{Critical mode of the cross-ply cell, symmetry side, $b_s=150$\,mm, $\beta =1.69$ (a point of Paper~1, Abaqus 30.84\,N/mm): full GBT, the network's mode (its lowest Rayleigh--Ritz vector) and the mode after the check. (a) Deformed cross-section where the displacement is largest; (b) out-of-plane displacement of the skin over the cell. MAC: modal assurance criterion with the GBT mode, from the in-plane displacements of all nodes along the length}{figure.caption.23}{}}
 \@writefile{toc}{\contentsline {subsection}{\numberline {5.3}Number of outer steps}{20}{subsection.5.3}\protected@file@percent }
 \newlabel{sec:outer}{{5.3}{20}{Number of outer steps}{subsection.5.3}{}}
-\citation{kato}
-\citation{temple}
 \@writefile{lof}{\contentsline {figure}{\numberline {11}{\ignorespaces Mean error on the 32 validation designs against their labels during training of the cross-ply network with symmetry sides, for 15, 30 and 60 outer steps: (a), (c) instant answer of the network; (b), (d) Rayleigh--Ritz load of the predicted modes; (a), (b) trained on physics only; (c), (d) with 120 labels. Logarithmic vertical axes.}}{21}{figure.caption.24}\protected@file@percent }
 \newlabel{fig:outer}{{11}{21}{Mean error on the 32 validation designs against their labels during training of the cross-ply network with symmetry sides, for 15, 30 and 60 outer steps: (a), (c) instant answer of the network; (b), (d) Rayleigh--Ritz load of the predicted modes; (a), (b) trained on physics only; (c), (d) with 120 labels. Logarithmic vertical axes}{figure.caption.24}{}}
 \@writefile{lot}{\contentsline {table}{\numberline {6}{\ignorespaces Effect of the number of outer steps, cross-ply network with symmetry sides, 40 unseen designs; errors relative to full GBT. Instant answer: mean / max; Rayleigh--Ritz: mean; check: mean error after five / twelve iterations from the network's modes. Training time on two processor threads.}}{21}{table.caption.25}\protected@file@percent }
 \newlabel{tab:outer}{{6}{21}{Effect of the number of outer steps, cross-ply network with symmetry sides, 40 unseen designs; errors relative to full GBT. Instant answer: mean / max; Rayleigh--Ritz: mean; check: mean error after five / twelve iterations from the network's modes. Training time on two processor threads}{table.caption.25}{}}
 \citation{hanley}
+\@writefile{lof}{\contentsline {figure}{\numberline {12}{\ignorespaces (a) Median error against the iteration of the check for different starting vectors, 320 unseen designs. (b) Error estimate $\eta $ against the true error after five iterations, 640 checks; the shaded region, where the estimate would be too small, is empty.}}{22}{figure.caption.26}\protected@file@percent }
+\newlabel{fig:check}{{12}{22}{(a) Median error against the iteration of the check for different starting vectors, 320 unseen designs. (b) Error estimate $\eta $ against the true error after five iterations, 640 checks; the shaded region, where the estimate would be too small, is empty}{figure.caption.26}{}}
 \@writefile{toc}{\contentsline {subsection}{\numberline {5.4}The check and its error estimate}{22}{subsection.5.4}\protected@file@percent }
 \newlabel{sec:checkres}{{5.4}{22}{The check and its error estimate}{subsection.5.4}{}}
-\newlabel{eq:kt}{{40}{22}{The check and its error estimate}{equation.5.40}{}}
-\@writefile{toc}{\contentsline {subsection}{\numberline {5.5}Cost of a 5\,\% target}{22}{subsection.5.5}\protected@file@percent }
-\@writefile{lof}{\contentsline {figure}{\numberline {12}{\ignorespaces (a) Median error against the iteration of the check for different starting vectors, 320 unseen designs. (b) Error estimate $\eta $ against the true error after five iterations, 640 checks; the shaded region, where the estimate would be too small, is empty.}}{23}{figure.caption.26}\protected@file@percent }
-\newlabel{fig:check}{{12}{23}{(a) Median error against the iteration of the check for different starting vectors, 320 unseen designs. (b) Error estimate $\eta $ against the true error after five iterations, 640 checks; the shaded region, where the estimate would be too small, is empty}{figure.caption.26}{}}
 \@writefile{lof}{\contentsline {figure}{\numberline {13}{\ignorespaces Iterations of the check until $\eta \le 5\,\%$ for four starting vectors, 320 unseen designs of the eight networks.}}{23}{figure.caption.27}\protected@file@percent }
 \newlabel{fig:iters}{{13}{23}{Iterations of the check until $\eta \le 5\pc $ for four starting vectors, 320 unseen designs of the eight networks}{figure.caption.27}{}}
 \@writefile{lot}{\contentsline {table}{\numberline {7}{\ignorespaces Proven two-sided bound \eqref  {eq:twosided}, \eqref  {eq:temple} for three cross-ply designs with symmetry sides. $n$: unknowns of the shared space before and after removal of the near-dependent functions; errors relative to full GBT; ``lower'': the larger of the two proven lower bounds of $N_{\mathrm  {cr}}$ of the reduced model; time: proven bound only.}}{23}{table.caption.28}\protected@file@percent }
 \newlabel{tab:cert}{{7}{23}{Proven two-sided bound \eqref {eq:twosided}, \eqref {eq:temple} for three cross-ply designs with symmetry sides. $n$: unknowns of the shared space before and after removal of the near-dependent functions; errors relative to full GBT; ``lower'': the larger of the two proven lower bounds of $\Ncr $ of the reduced model; time: proven bound only}{table.caption.28}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {5.5}Cost of a 5\,\% target}{23}{subsection.5.5}\protected@file@percent }
 \citation{mojtabaei}
 \citation{shinkim}
 \citation{petrolo}
@@ -237,9 +234,9 @@
 \bibcite{parlett}{4}
 \bibcite{hanley}{5}
 \bibcite{bunchkaufman}{6}
-\@writefile{toc}{\contentsline {section}{\numberline {7}Conclusions and next steps}{26}{section.7}\protected@file@percent }
 \bibcite{sc}{7}
 \bibcite{sc2}{8}
+\@writefile{toc}{\contentsline {section}{\numberline {7}Conclusions and next steps}{26}{section.7}\protected@file@percent }
 \bibcite{scshear}{9}
 \bibcite{kh25}{10}
 \bibcite{kh26}{11}
@@ -274,15 +271,14 @@
 \bibcite{prnn}{40}
 \bibcite{huber}{41}
 \bibcite{gboost}{42}
-\bibcite{kato}{43}
-\bibcite{temple}{44}
-\bibcite{mojtabaei}{45}
-\bibcite{petrolo}{46}
-\bibcite{engelstad}{47}
-\bibcite{lu2025}{48}
-\bibcite{ullah2026}{49}
-\bibcite{fumagalli}{50}
-\bibcite{horger}{51}
-\bibcite{bova}{52}
-\bibcite{sanmugadas}{53}
+\bibcite{temple}{43}
+\bibcite{mojtabaei}{44}
+\bibcite{petrolo}{45}
+\bibcite{engelstad}{46}
+\bibcite{lu2025}{47}
+\bibcite{ullah2026}{48}
+\bibcite{fumagalli}{49}
+\bibcite{horger}{50}
+\bibcite{bova}{51}
+\bibcite{sanmugadas}{52}
 \gdef \@abspage@last{29}
