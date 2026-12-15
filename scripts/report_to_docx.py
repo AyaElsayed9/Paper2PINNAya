@@ -165,11 +165,20 @@ def postprocess(raw, out):
             tp.append(E("tblW", w=TEXTW, type="dxa")); tp.append(E("jc", val="center"))
             lay = E("tblLayout", type="fixed"); tp.append(lay)
             cm = E("tblCellMar"); cm.append(E("left", w=0, type="dxa")); cm.append(E("right", w=0, type="dxa")); tp.append(cm)
+            nb = E("tblBorders")
+            for side in ("top", "left", "bottom", "right", "insideH", "insideV"):
+                nb.append(E(side, val="nil"))
+            tp.append(nb)
+            tp.append(E("tblLook", val="0000", firstRow=0, lastRow=0, firstColumn=0, lastColumn=0, noHBand=1, noVBand=1))
             grid = child(tbl, "tblGrid"); wid = [700, TEXTW - 1400, 700]
             for w_ in wid: grid.append(E("gridCol", w=w_))
             tr = E("tr"); tbl.append(tr)
             for ci, w_ in enumerate(wid):
-                tc = E("tc"); tcp = child(tc, "tcPr"); tcp.append(E("tcW", w=w_, type="dxa")); tcp.append(E("vAlign", val="center"))
+                tc = E("tc"); tcp = child(tc, "tcPr"); tcp.append(E("tcW", w=w_, type="dxa"))
+                cb = E("tcBorders")
+                for side in ("top", "left", "bottom", "right"):
+                    cb.append(E(side, val="nil"))
+                tcp.append(cb); tcp.append(E("vAlign", val="center"))
                 pp = E("p"); pr = child(pp, "pPr")
                 put(pr, E("spacing", before=60, after=60), ORDER_P)
                 put(pr, E("jc", val=["left", "center", "right"][ci]), ORDER_P)

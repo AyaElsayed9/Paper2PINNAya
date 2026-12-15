@@ -2860,3 +2860,4 @@ important ML figures.
 - 2026-12-15: Word version of the report (scripts/report_to_docx.py: pandoc, numbering from report.aux, figures and TikZ flowchart as PNG, references numbered as in the PDF).
 - 2026-12-15 08:50: Word version replaced by an exact copy of the PDF (each page as an A4 image; scripts/report_pdf_to_docx.py), because Aya wants no difference at all between PDF and Word.
 - 2026-12-15 09:05: Word version is again an editable file (Aya), now styled like the PDF: Palatino 11 pt, A4 with the PDF margins, title block, headings, bold figure/table labels, booktabs-like tables, references with hanging indent, footer with name and page number, equation numbers at the right margin (borderless table); passes the OOXML validation. Page breaks and equation fonts (Cambria Math) necessarily differ from the PDF.
+- 2026-12-15 09:00: Word: lines under the equations removed (default table style drew a border under the first row of the equation tables).
