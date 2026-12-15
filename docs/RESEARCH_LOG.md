@@ -2857,3 +2857,4 @@ important ML figures.
 - 2026-12-14 13:02: report: 'Two rules were fixed from the start' sentence removed (Aya); PINN point folded into goal (1).
 - 2026-12-14 15:35: report: 30 outer steps stated as sufficient for the 5 % target; retraining with 60 removed from next steps (Aya).
 - 2026-12-14 15:40: report Sec 5.4: old Kato-Temple attempt (eq. kt, 14 %/2.9 %, 'not a guarantee', 'one-sided result') removed because it contradicted the certified Temple bound of Sec 3.6; replaced by one sentence (tool reports N and eta; proven bound evaluated separately); repeated pointer removed; unused Kato reference removed (Aya).
+- 2026-12-15: Word version of the report (scripts/report_to_docx.py: pandoc, numbering from report.aux, figures and TikZ flowchart as PNG, references numbered as in the PDF).
