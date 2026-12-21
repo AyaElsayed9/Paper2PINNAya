@@ -275,3 +275,27 @@ All listed typos (eq. 2, N_crj, eq. 9, eq. 21 0.99, eq. 23 theta bar, eq. 24 tau
 "swe sweep") are NOT in the source or PDF: artifacts of the reviewer's text extraction. Applied (Aya: "do the edits"):
 middle step in eq. (28); note that rho is only a practical choice and Temple is used only when the count confirms
 it; mu, r, N of the projected vector; non-independence and the 95 % / 1 % statement in the abstract.
+
+## Review by Dr. Navid Kharghani (Paper2-NK-review.docx, comments dated 15 and 21 Dec 2026) - 26 comments
+Checked by Claude on 22 Dec 2026. Full comment texts are in the docx (uploaded by Aya). Verdict per comment:
+ERRORS IN OUR REPORT (confirmed):
+- #48 Table 7 vs "eta = 1.6-1.8 eta_K": CORRECT. results/certify/final_*.json: eta_K/eta = 1.15-1.47 (tol 0.05) and
+  2.6-3.6 (tol 0.01), i.e. eta_K > eta. The 1.6-1.8 came from scripts/certify_bounds.py (unpreconditioned LOBPCG,
+  uncleaned space) and was wrongly attributed to these runs. Fix: correct the sentence; run a few LOBPCG steps in the
+  cleaned space before the bound; more designs (one coupled lay-up, one near a mode transition).
+- #47 statistics: CORRECT that the 8 networks share the same 40 geometries (Fig. 9 caption). Rule of three with 40
+  geometries: ~7.5 %, not ~1 %. Present eta as an indicator, not a guarantee (this is the wording Aya removed on 14 Dec).
+- #60 S_ss sentence: our Limitations say removing S_ss "approximates a cell that is free to widen"; GBT paper Sec. 3.5:
+  omitting S_ss is NOT conservative (+15 % for Sym1). Sentence must be corrected. End-load sensitivity (-8.7..-15.8 %)
+  to be stated.
+- #38 abstract "predicts ... the buckling mode": correct objection (MAC 0.39-0.40, 39-44 % correct half-waves).
+- #23 "natural gradient": correct, rename.
+PARTLY RIGHT / TO QUALIFY:
+- #13 symmetry sides for coupled lay-ups: physics argument correct; but RESEARCH_LOG (quasi-iso, 192 points):
+  symmetry vs periodic differ 0.20 % mean, 1.02 % max. Must be quantified for 0-rich and +-45 and with Abaqus.
+- #61 10.7 s vs 4.6 s: GBT paper 4.6 s is for bs=150, beta=1.5 cells; 10.7 s is the mean over the design space
+  (up to beta=3.5, bs=285.5). Must be measured on the same cell and stated.
+OTHER: #11 (beta=0.72 explain), #15 (non-conforming space), #16 (apply Gram clean-up globally), #17, #19 (seeds),
+#20, #21, #24, #25, #28, #30 (signed errors), #33 (bias built into loss; head decoupled; not label-free), #34 (Table 4
+does not support hybrid), #36 (lamination parameters), #37 (branch loads), #42 (Paper 1 comparison), #51 (label cost),
+#56 (RB/POD-Galerkin baseline), #63. See Claude's reply of 22 Dec for the proposed action per comment.
