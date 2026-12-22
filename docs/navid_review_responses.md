@@ -179,3 +179,7 @@ Verdict: correct. Numbers he quotes are those of Table 4. No data-only run with 
 Edits now: replace "The hybrid loss was therefore retained" by a neutral statement (no measurable advantage at this label count,
 one seed); no claim "physics provides the modes" for the check.
 Decisive test for the pilot: data-only vs hybrid, 10 / 40 / 120 labels, 3 seeds, periodic cross-ply, same steps, both converged.
+Evidence against an advantage with few labels (current loss, symmetry cross-ply, instant load mean error): hybrid 10 labels 10.45 %,
+20 labels 9.34 %, 120 labels 1.14 %; physics-only 11.93 %; GP 10 labels 3.32 %, 20 labels 2.29 %. Cause: the biased physics target (#33).
+So the few-label test only makes sense after the bias fix. Checked: no data-only network with few labels exists.
+Also edit the timeline row (report.tex line 404) "labels correct the predicted load; the physics provides the modes".
