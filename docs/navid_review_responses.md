@@ -172,3 +172,10 @@ labels; not compared with a GP on 32 labels.
 Edits now: Sec. 4 (line 426) "a property of physics-only training" -> of this loss; "without labels" -> "without labels in the
 loss"; hybrid head = regression on 120 labels. Retraining: bias-corrected target, consistency term, both to convergence.
 ## Comment #34 (Moderate) text read; next.
+#33: Aya continued -> accepted.
+
+## Comment #34 (Moderate) - Table 4 does not support the hybrid loss. Tag: TEXT now + small RETRAIN test (draft)
+Verdict: correct. Numbers he quotes are those of Table 4. No data-only run with few labels and no second seed exists.
+Edits now: replace "The hybrid loss was therefore retained" by a neutral statement (no measurable advantage at this label count,
+one seed); no claim "physics provides the modes" for the check.
+Decisive test for the pilot: data-only vs hybrid, 10 / 40 / 120 labels, 3 seeds, periodic cross-ply, same steps, both converged.
