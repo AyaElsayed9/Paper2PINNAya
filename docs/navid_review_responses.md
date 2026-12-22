@@ -135,3 +135,9 @@ Consequence: do NOT claim (1)-(4) as new. Cite at the loss (Sec 3.4), at R = 8 c
 Facts: subspace_fit_loss uses torch.linalg.qr of the eight vectors (double precision) and Q Q^T; the inverse in the report's
 formula is never formed. No Tikhonov term. Measured conditioning: results/candidate_conditioning.json
 (scripts/candidate_conditioning.py, 441 points per network).
+#23, #24: Aya continued -> accepted.
+
+## Comment #25 (Minor) - Eqs. (21)-(23) are standard. Tag: TEXT (draft)
+Edit: delete Eqs. (21)-(23) (Adam, cosine, weight averaging); one sentence with citations [adam], [sgdr], [polyak, swa] and a
+table of hyper-parameters; Sec. 5.3 refers to the table instead of eq:lr. Later equations are renumbered (21 -> ex 24, ...):
+use the NEW numbers in all replies to Dr. Kharghani and name the old ones in brackets.
