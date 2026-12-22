@@ -106,3 +106,9 @@ stated; every table now says one training per network and differences such as 0.
 Facts (all 8 networks): standardisation = mean 0.000, std 0.581 (b_s) and 0.577 (beta), i.e. only a factor 1.72 / 1.73 on
 xi-hat of Eq. (13). Eq. (13) is also the input of the GP, so it stays.
 Edit: delete the standardisation as a separate step; "the network receives 1.72 xi_1 and 1.73 xi_2".
+#20: Aya continued after the explanation (22 Dec 13:16) -> accepted.
+
+## Comment #21 (Minor) - ordering N1 <= N2 <= N3. Tag: TEXT now + RETRAIN (softplus) (draft)
+Facts: 101 x 101 grid over the design range, networks with 120 labels, five kept networks: N2 < N1 at 0.29 % (periodic QI)
+and 0.78 % (periodic 0-rich) of the points, never for the other three; N3 < N2 never; largest violation 0.24 %.
+N2, N3 enter only the training loss, no result of the report.
