@@ -1,0 +1,51 @@
+# Responses to the review by Dr. Navid Kharghani (Paper2-NK-review.docx)
+Worked through with Aya one comment at a time (started 22 Dec 2026). Edits are collected here and applied at the end.
+
+## 1. Comment #11 (Minor) - Sec. 2.1, "The 22 points ... except one point at beta = 0.72."
+**Comment:** "explain clearly."
+**Planned edit:** replace the sentence by:
+"The comparison with Paper 1 (Section 5.2) uses the 22 designs at which Paper 1 has Abaqus results (cross-ply skin,
+symmetry sides, simply supported ends; Paper 1, Table 2). All of them lie inside the design range of the networks except
+one design with beta = 0.72, slightly below the lower limit beta = 0.75, where the networks extrapolate; this design is
+marked in Table 5 and Figure 2."
+Plus: mark the beta = 0.72 design in Table 5 (see #42 (v)).
+**Reply to Dr. Kharghani:**
+Thank you, the sentence was too short. It now states which 22 points are meant (the Abaqus points of Paper 1, Table 2:
+cross-ply skin, symmetry sides, SS ends), what they are used for (the comparison with Paper 1 in Section 5.2), and that
+one of them (beta = 0.72) lies slightly below the lower limit beta = 0.75 of the networks, so that the networks
+extrapolate there. This design is now marked in Table 5 and Figure 2 (see also our reply to your comment on Table 5).
+
+## 2. Comment #13 (Major) - symmetry sides for lay-ups with bending-twisting coupling
+**Decision (Aya, 22 Dec): option B.** Symmetry sides only for the cross-ply skin (exact there, D16 = D26 = 0, and needed
+for the comparison with Paper 1); the three symmetry networks of the coupled lay-ups (QI, 0-rich, +-45) are dropped.
+The periodic networks are the model of a wide panel for all four lay-ups. Five networks remain.
+**Data used (verified):** full GBT, symmetry vs periodic, all 192 designs per lay-up (results/expert_tables):
+cross-ply 0.00 %; QI mean -0.10 %, range -1.01..+0.23 % (sym lower in 111, higher in 73 designs); 0-rich -0.08 %,
+-1.79..+0.76 % (122 / 63); +-45 +0.03 %, -0.10..+0.12 % (51 / 121).
+**NOT used:** the abq_sym column of manuscript/src/omega_results_V32.csv (coupled lay-ups): no symmetry jobs exist on
+Aya's laptop (only _PBC jobs), and two values coincide exactly with other cells (32.275 = Cross-ply CC 150/3,
+31.464 = Cross-ply SS 150/1.5). The GBT paper does not use this column (figs_periodic.py; figs.py only in the old
+fig3/fig4 functions). The V32 header line "omega (60 cases, symmetry sides) 0.58 %" is therefore unverified.
+**Planned edits:**
+- Sec. 2.1 / Table 2: networks = periodic sides for all four lay-ups + symmetry sides for cross-ply (5 networks);
+  sentence: for lay-ups with D16, D26 != 0 the side line is not a plane of symmetry, so only the periodic cell
+  represents the wide panel; symmetry sides are kept for the cross-ply skin, where they are exact and give the same N_cr
+  as periodic sides (0.00 % over 192 designs), for the comparison with Paper 1.
+- Equations of both side conditions (Sec. 3.2):
+  symmetry: U_X(s,x) = 0, theta(s,x) = 0, s in {s_L, s_R} (nodal: e_{X,s}^T U_k = 0, e_{theta,s}^T Theta_k = 0, every
+  mode k), as XSYMM (U1 = UR3 = 0) of the Abaqus models; UR2 (drilling) has no GBT counterpart.
+  periodic: U_X(s_L) - U_X(s_R) = 0, U_Y(s_L) - U_Y(s_R) = 0, theta(s_L) - theta(s_R) = 0 (GBT paper).
+- All results recomputed for 5 networks (200 test designs instead of 320): abstract, Tables 3, 4?, 6, 8, Figs 9-13,
+  conclusions. Only existing per-network results are used (no retraining).
+**Reply to Dr. Kharghani:**
+Thank you, we agree. For lay-ups with D16, D26 != 0 the side line is not a plane of symmetry of the panel, so a cell
+with symmetry sides is not a part of the wide panel but a differently supported structure. (i) In GBT the symmetry
+sides were imposed as U_X = 0 and theta = 0 at both side nodes for every cross-section mode (the counterpart of
+U1 = UR3 = 0 of the Abaqus models), in the same way as the periodic conditions of the GBT paper; the report now gives
+both sets of equations. (ii) Over all 192 designs per lay-up, full GBT with symmetry sides differs from periodic sides
+by 0.00 % for cross-ply, by -0.10 % on average (-1.01 to +0.23 %) for QI, -0.08 % (-1.79 to +0.76 %) for 0-rich and
++0.03 % (-0.10 to +0.12 %) for +-45; the difference is therefore small and of both signs (the two conditions are not
+nested: symmetry fixes U_X and theta, periodic couples U_X, U_Y and theta of the two edges). (iii) Since the difference
+is small but the symmetry cell has no physical meaning for coupled lay-ups, we removed the three coupled symmetry
+networks. Symmetry sides are kept only for the cross-ply skin, where they are exact (identical to periodic sides) and
+needed for the comparison with the Abaqus results of Paper 1. All results are now given for the remaining five networks.
