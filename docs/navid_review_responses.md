@@ -90,3 +90,10 @@ We have not tested a fixed whitening; we mention it as a possible simplification
   directions with eigenvalue < 1e-12 of the largest are dropped.
 - N of the check vs N of the same vector after the Gram clean-up: equal within 1e-5 % (6 runs, results/certify/final_*).
 - Aya: no retraining -> clean-up not applied to labels/training.
+
+## PLAN (22 Dec, proposed; Aya asked "gather all, then retrain at the end?"): tags TEXT / RETRAIN / ASK. One rebuild at the end,
+pilot on periodic cross-ply first; width decision (#60) before any new labels. Tags so far: #11 TEXT, #13 TEXT (option B),
+#15 #16 #17 TEXT now + RETRAIN.
+## Comment #19 (Moderate) - network size, two checkpoints, seeds. Tag: TEXT + RETRAIN (draft reply, Aya to confirm)
+Facts: 522,723 trainable parameters: encoder 198,144 (38 %), decoder 323,808 (62 %), load head 771. Selection every second
+outer step, plain and averaged weights: about 30 candidates, 32 validation designs, 2 checkpoints. One seed per network.
