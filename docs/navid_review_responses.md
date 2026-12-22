@@ -97,3 +97,12 @@ pilot on periodic cross-ply first; width decision (#60) before any new labels. T
 ## Comment #19 (Moderate) - network size, two checkpoints, seeds. Tag: TEXT + RETRAIN (draft reply, Aya to confirm)
 Facts: 522,723 trainable parameters: encoder 198,144 (38 %), decoder 323,808 (62 %), load head 771. Selection every second
 outer step, plain and averaged weights: about 30 candidates, 32 validation designs, 2 checkpoints. One seed per network.
+#19: Aya confirmed (22 Dec 13:06), incl. at least three seeds for the paper. Reply: 522,723 trainable parameters (38 % encoder,
+62 % decoder, 771 load head), no weight decay; two checkpoints chosen among ~30 candidates on 32 validation designs, now
+stated; every table now says one training per network and differences such as 0.36 vs 0.38 % are not interpreted; paper:
+>= 3 seeds with mean and spread, smaller encoder and weight decay for the load path tested.
+
+## Comment #20 (Minor) - two input scalings in sequence. Tag: TEXT now; one scaling in the code if retrained (draft)
+Facts (all 8 networks): standardisation = mean 0.000, std 0.581 (b_s) and 0.577 (beta), i.e. only a factor 1.72 / 1.73 on
+xi-hat of Eq. (13). Eq. (13) is also the input of the GP, so it stays.
+Edit: delete the standardisation as a separate step; "the network receives 1.72 xi_1 and 1.73 xi_2".
