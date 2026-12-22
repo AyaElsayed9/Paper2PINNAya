@@ -160,3 +160,15 @@ Computed: scripts/signed_errors.py -> results/signed_errors.json (reproduces the
 Five kept networks: with 120 labels signed mean +0.01..+0.14 % (no bias); physics only +5.8..+11.9 %, above full GBT for
 199 of 200 designs (pure bias) -> feeds #33.
 Edit: Eq. (31) signed; main tables: mean and 5 %/95 % quantiles next to mean |e|; same for Ritz and check when rebuilt.
+#30: Aya continued -> accepted.
+
+## Comment #33 (Major) - bias built into the physics-only loss; load head not linked to the modes. Tag: TEXT now + RETRAIN (draft)
+Verdict: correct on all three points. Code: ritz_ng_target -> logN target = Rayleigh-Ritz load of one eigen-step (upper bound);
+logN and the modes are separate outputs of the same encoder.
+Test without retraining: one constant factor per network from the 32 validation labels (already used for selection), physics-only,
+five networks, 40 test designs, mean |e|: cross-ply per 11.52 -> 3.38, QI 6.70 -> 2.19, 0-rich 8.57 -> 3.04, +-45 5.80 -> 3.13,
+cross-ply sym 11.93 -> 2.98 %; max 8.1..16.7 %. So about 1/2 to 3/4 of the error is a constant offset. Diagnostic only: it uses
+labels; not compared with a GP on 32 labels.
+Edits now: Sec. 4 (line 426) "a property of physics-only training" -> of this loss; "without labels" -> "without labels in the
+loss"; hybrid head = regression on 120 labels. Retraining: bias-corrected target, consistency term, both to convergence.
+## Comment #34 (Moderate) text read; next.
