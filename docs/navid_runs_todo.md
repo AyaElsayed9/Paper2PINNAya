@@ -26,3 +26,15 @@ D3 (#34) data-only vs hybrid, 10/40/120 labels, 3 seeds, periodic cross-ply = 18
 D4 repeat: 200 test designs, GP and other starts, Abaqus points of Paper 1, check, bound, cost table, figures
 Rough time at 4.6 h labels per network (152 x 108 s) and 2 h per training of 30 steps: D1 ~11 h; all ~130 h (physics-only
 at 60 steps). The earlier ~53 h counted only one variant per lay-up and 30 steps.
+
+# REDUCED PLAN (22 Dec, 14:50, proposed after Aya: "is all this important?"; not yet confirmed)
+Correction of the ~130 h estimate: (a) uninterrupted 30-step trainings took 0.6-1.1 h (logs), not 2 h; (b) labels stay valid if width and
+space stay the same; cross-ply symmetry has operators, loads and modes of all 152 labels and 40 test designs on disk (checked).
+For the coupled lay-ups and periodic cross-ply only the loads remain (results/expert_tables); operators must be rebuilt.
+Report and replies: NO training. Paper:
+P1 pilot, cross-ply symmetry (identical to periodic, 0.00 %), physics-only 60 steps + hybrid 30 steps, C1-C5: ~3 h, no labels
+P2 if better: two more seeds of P1: ~6 h
+P3 if better: QI, 0-rich, +-45 periodic, physics-only, 60 steps, one seed: ~6 h + rebuilding operators, no new labels
+Total ~15 h. Dropped: 18 runs of #34 (state openly that no advantage is shown, as Navid allows), 3 seeds on every lay-up,
+smaller encoder, fixed whitening, conforming space. Optional: hybrid for the three coupled lay-ups, +~14 h (mode labels again).
+A changed width condition (#60) would require new labels everywhere. Replies #19, #33, #34 must promise only what is confirmed.
