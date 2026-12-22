@@ -112,3 +112,14 @@ Edit: delete the standardisation as a separate step; "the network receives 1.72 
 Facts: 101 x 101 grid over the design range, networks with 120 labels, five kept networks: N2 < N1 at 0.29 % (periodic QI)
 and 0.78 % (periodic 0-rich) of the points, never for the other three; N3 < N2 never; largest violation 0.24 %.
 N2, N3 enter only the training loss, no result of the report.
+#21: Aya continued (22 Dec 13:22) -> accepted.
+
+## Comment #23 (Moderate) - "natural gradient" is the wrong name. Tag: TEXT (draft)
+Verdict: correct (epinn.py: targets from ritz_ng_target, then Adam on the subspace fit loss; no Gram matrix of the network).
+Places: report.tex lines 210 (Sec 3.2), 260 (Sec 3.4), 401 (Table 3), 420 (Sec 4). New name: "target fitting with the
+eigensolver in the loop". Muller & Zeinhofer [engd]: remove, or keep only to say how it differs.
+New references (checked online 22 Dec): Um et al., Solver-in-the-Loop, NeurIPS 33 (2020), arXiv 2007.00016;
+NOWS: neural operator warm starts for iterative solvers, Eshaghi et al., arXiv 2511.02481;
+Deep Learning for Subspace Regression, arXiv 2509.23249 - IMPORTANT, CLOSE TO OURS: network predicts a subspace that
+initialises LOBPCG for parametric elliptic eigenproblems (App. F.6). Not found by the Web of Science search (preprint).
+Read it in full before the paper; must be cited in "Relation to other work"; warm-starting LOBPCG is not new in itself.
