@@ -123,3 +123,10 @@ NOWS: neural operator warm starts for iterative solvers, Eshaghi et al., arXiv 2
 Deep Learning for Subspace Regression, arXiv 2509.23249 - IMPORTANT, CLOSE TO OURS: network predicts a subspace that
 initialises LOBPCG for parametric elliptic eigenproblems (App. F.6). Not found by the Web of Science search (preprint).
 Read it in full before the paper; must be cited in "Relation to other work"; warm-starting LOBPCG is not new in itself.
+### Fanaskov, Trifonov, Rudikov, Muravleva, Oseledets, "Deep Learning for Subspace Regression", arXiv 2509.23249 (read 22 Dec,
+via page summaries of the whole text, two questions; Aya to read Sec. 3 and App. F.6 herself)
+SAME AS OURS: (1) network predicts a subspace, compared through its span only; (2) more vectors than targets (theirs 10->10..40,
+ours 3->8); (3) projector loss = our subspace_fit_loss up to weights and metric; (4) warm start of LOBPCG.
+DIFFERENT: purely data-driven (4000 labelled samples), no solver or energy in training; standard elliptic / Schroedinger
+eigenproblems, finite differences; no error estimate or bound of the final eigenvalue; no structural mechanics or buckling.
+Consequence: do NOT claim (1)-(4) as new. Cite at the loss (Sec 3.4), at R = 8 candidates, and in "Relation to other work".
