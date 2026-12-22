@@ -49,3 +49,24 @@ nested: symmetry fixes U_X and theta, periodic couples U_X, U_Y and theta of the
 is small but the symmetry cell has no physical meaning for coupled lay-ups, we removed the three coupled symmetry
 networks. Symmetry sides are kept only for the cross-ply skin, where they are exact (identical to periodic sides) and
 needed for the comparison with the Abaqus results of Paper 1. All results are now given for the remaining five networks.
+
+## 3. Comment #15 (Major) - shared space not a subspace of full GBT
+**Decision (Aya, 22 Dec): no rebuild, no relabelling, no retraining.** Text corrections only (level 1).
+**Data (results/expert_tables, 152 labels per network):** reduced model vs full GBT, five remaining networks (760 labels):
+-0.041 to +0.329 %; below full GBT in 149 of 760 (cross-ply periodic 77, cross-ply symmetry 70, +-45 periodic 2, QI and
+0-rich 0). The "7 of 1064, at most 0.005 %" of the report is the one-network study only; do not quote it alone.
+**Checked in the code (operators.long_classes):** SS = U_Y of all nodes zero at both ends via null space, as full GBT.
+**Planned edits:** (a) "upper bound of the reduced model" everywhere + the numbers above; (b) SS equation R a(0) = R a(a) = 0;
+(c) own POD basis per side condition; (d) quadrature not exact for sin/cos, included in the difference above; (e) conforming
+space named as future work.
+**Optional, untested, no retraining:** project the final vector of the check onto the full GBT spline space (end conditions
+kept) and evaluate its Rayleigh quotient with the full GBT matrices -> upper bound of full GBT for that answer.
+**Reply to Dr. Kharghani:**
+Thank you. (i), (ii) You are right: the dictionary is not contained in the spline space of full GBT, and the solver's
+Gauss points do not integrate it exactly. The checked load is therefore an upper bound of the reduced model only, and the
+report now says so consistently. Both effects together are small: over the 760 labels of the five networks the reduced
+model differs from full GBT by -0.04 to +0.33 %, and it lies below full GBT in 149 designs, almost all cross-ply. A
+conforming space, as you propose, would need new labels and new training; we name it as the next development step.
+(iii) The simply supported ends are imposed as in full GBT: U_Y = 0 at every end node, through the null space of the nodal
+deflections, with U_X, warping and rotations free. The description was too short; the equation is now given. (iv) Each side
+condition has its own POD basis, computed from full GBT modes with the same side condition; this is now stated.
