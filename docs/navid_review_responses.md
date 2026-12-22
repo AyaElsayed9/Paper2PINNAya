@@ -1,4 +1,5 @@
 # Responses to the review by Dr. Navid Kharghani (Paper2-NK-review.docx)
+Runs and tests collected from the comments: see docs/navid_runs_todo.md.
 Worked through with Aya one comment at a time (started 22 Dec 2026). Edits are collected here and applied at the end.
 
 ## 1. Comment #11 (Minor) - Sec. 2.1, "The 22 points ... except one point at beta = 0.72."
