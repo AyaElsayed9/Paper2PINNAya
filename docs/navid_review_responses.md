@@ -130,3 +130,8 @@ ours 3->8); (3) projector loss = our subspace_fit_loss up to weights and metric;
 DIFFERENT: purely data-driven (4000 labelled samples), no solver or energy in training; standard elliptic / Schroedinger
 eigenproblems, finite differences; no error estimate or bound of the final eigenvalue; no structural mechanics or buckling.
 Consequence: do NOT claim (1)-(4) as new. Cite at the loss (Sec 3.4), at R = 8 candidates, and in "Relation to other work".
+
+## Comment #24 (Minor) - conditioning of the projector. Tag: TEXT (draft)
+Facts: subspace_fit_loss uses torch.linalg.qr of the eight vectors (double precision) and Q Q^T; the inverse in the report's
+formula is never formed. No Tikhonov term. Measured conditioning: results/candidate_conditioning.json
+(scripts/candidate_conditioning.py, 441 points per network).

@@ -1,0 +1,66 @@
+{
+ "periodic_crossply_SS_v2_hybrid_L120": {
+  "median": 2.9724185466766357,
+  "max": 5.102460861206055
+ },
+ "periodic_crossply_SS_v2_physics_L0": {
+  "median": 3.14351487159729,
+  "max": 4.470274925231934
+ },
+ "periodic_pm45_SS_v2_hybrid_L120": {
+  "median": 2.9704387187957764,
+  "max": 4.744816780090332
+ },
+ "periodic_pm45_SS_v2_physics_L0": {
+  "median": 1.9869625568389893,
+  "max": 2.7152721881866455
+ },
+ "periodic_quasiiso_SS_v2_hybrid_L120": {
+  "median": 2.3962650299072266,
+  "max": 3.64766001701355
+ },
+ "periodic_quasiiso_SS_v2_physics_L0": {
+  "median": 2.793430805206299,
+  "max": 4.117726802825928
+ },
+ "periodic_zerorich_SS_v2_hybrid_L120": {
+  "median": 2.6270980834960938,
+  "max": 4.024380207061768
+ },
+ "periodic_zerorich_SS_v2_physics_L0": {
+  "median": 2.663749933242798,
+  "max": 3.965637445449829
+ },
+ "symmetry_crossply_SS_v2_hybrid_L120": {
+  "median": 3.402109384536743,
+  "max": 4.891499996185303
+ },
+ "symmetry_crossply_SS_v2_physics_L0": {
+  "median": 3.5640223026275635,
+  "max": 5.225457668304443
+ },
+ "symmetry_pm45_SS_v2_hybrid_L120": {
+  "median": 2.660430908203125,
+  "max": 3.9875235557556152
+ },
+ "symmetry_pm45_SS_v2_physics_L0": {
+  "median": 1.8250150680541992,
+  "max": 3.498699188232422
+ },
+ "symmetry_quasiiso_SS_v2_hybrid_L120": {
+  "median": 2.2301812171936035,
+  "max": 2.8408191204071045
+ },
+ "symmetry_quasiiso_SS_v2_physics_L0": {
+  "median": 2.2168257236480713,
+  "max": 3.2560129165649414
+ },
+ "symmetry_zerorich_SS_v2_hybrid_L120": {
+  "median": 2.3500897884368896,
+  "max": 4.038959503173828
+ },
+ "symmetry_zerorich_SS_v2_physics_L0": {
+  "median": 2.471440076828003,
+  "max": 4.092345714569092
+ }
+}
