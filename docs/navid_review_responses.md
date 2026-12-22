@@ -153,3 +153,10 @@ for the bound. If adopted: rewrite Sec. 3.6, Table 7, abstract, conclusions ("te
 run on more designs (coupled lay-up, near a mode transition, as asked in #48) before it is claimed generally.
 (ii) three models: full GBT -> shared space (difference -0.04..+0.33 %, both signs) -> cleaned shared space (a subspace of
 the shared space, so its N_cr is >= that of the shared space, up to rounding). mu > 0 required: state it.
+#28: Aya confirmed (22 Dec 13:55): use the direct inertia bound; to be run on other lay-ups at #48.
+
+## Comment #30 (Minor) - signed errors. Tag: TEXT + existing data (draft)
+Computed: scripts/signed_errors.py -> results/signed_errors.json (reproduces the reported absolute errors, e.g. 1.14 / 4.92 %).
+Five kept networks: with 120 labels signed mean +0.01..+0.14 % (no bias); physics only +5.8..+11.9 %, above full GBT for
+199 of 200 designs (pure bias) -> feeds #33.
+Edit: Eq. (31) signed; main tables: mean and 5 %/95 % quantiles next to mean |e|; same for Ritz and check when rebuilt.
