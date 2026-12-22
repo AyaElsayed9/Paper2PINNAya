@@ -81,3 +81,12 @@ recovered exactly. A single whitening for all designs, for example from the mean
 Thank you, this is correct. The unknowns q have the same meaning for every design, but q~ = Lq does not, since L is computed
 from K of each design. The report now states this, and that q is recovered exactly because L is known for the given design.
 We have not tested a fixed whitening; we mention it as a possible simplification of the learning target.
+
+## NOTE on order: in Word the 4th comment is #16 (K singular), the 5th is #17 (whitening). Order from here follows Word:
+11 13 15 16 17 19 20 21 23 24 25 28 30 33 34 36 37 38 42 47 48 51 56 60 61 63.
+#16 refers to a "comment on Eq. 9" that is not in the file Aya received.
+## Comment #16 (Major) - facts checked 22 Dec
+- Rayleigh-Ritz step (spectral.rayleigh_ritz) uses no Cholesky of V^T K V: eigen-decomposition of the 24x24 matrix,
+  directions with eigenvalue < 1e-12 of the largest are dropped.
+- N of the check vs N of the same vector after the Gram clean-up: equal within 1e-5 % (6 runs, results/certify/final_*).
+- Aya: no retraining -> clean-up not applied to labels/training.
