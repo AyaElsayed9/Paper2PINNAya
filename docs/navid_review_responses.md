@@ -70,3 +70,14 @@ conforming space, as you propose, would need new labels and new training; we nam
 (iii) The simply supported ends are imposed as in full GBT: U_Y = 0 at every end node, through the null space of the nodal
 deflections, with U_X, warping and rotations free. The description was too short; the equation is now given. (iv) Each side
 condition has its own POD basis, computed from full GBT modes with the same side condition; this is now stated.
+
+## 4. Comment #17 (Minor) - whitened coordinates depend on the design (status: proposed, Aya to confirm)
+**Verdict:** correct. L comes from the block diagonal of K of each design. No trace of a fixed-whitening test in the log.
+**Planned edit (Sec. 3.2, whitening paragraph; no retraining):** "The unknowns q have the same meaning for every design;
+the whitened coordinates q~ = L q do not, because L is computed from the matrix K of each design. The network therefore
+predicts its output in an energy metric that varies with the design. L is known before the prediction, so q = L^-1 q~ is
+recovered exactly. A single whitening for all designs, for example from the mean K of the training designs, was not tested."
+**Reply to Dr. Kharghani:**
+Thank you, this is correct. The unknowns q have the same meaning for every design, but q~ = Lq does not, since L is computed
+from K of each design. The report now states this, and that q is recovered exactly because L is known for the given design.
+We have not tested a fixed whitening; we mention it as a possible simplification of the learning target.
