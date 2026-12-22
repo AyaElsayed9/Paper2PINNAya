@@ -141,3 +141,15 @@ formula is never formed. No Tikhonov term. Measured conditioning: results/candid
 Edit: delete Eqs. (21)-(23) (Adam, cosine, weight averaging); one sentence with citations [adam], [sgdr], [polyak, swa] and a
 table of hyper-parameters; Sec. 5.3 refers to the table instead of eq:lr. Later equations are renumbered (21 -> ex 24, ...):
 use the NEW numbers in all replies to Dr. Kharghani and name the old ones in brackets.
+#25: Aya continued -> accepted.
+
+## Comment #28 (Minor) - proof correct; two remarks. Tag: TEXT + NEW RESULT, no retraining (draft)
+(i) leads to a much tighter bound: choose sigma = mu (1 + delta) with small delta and count eigenvalues; no residual needed.
+Test (scripts/certify_final.py, results/certify_direct, 3 designs x 2 tolerances), proven width delta, old -> new:
+tol 0.01: 2.2-2.6 % -> 0.1 / 0.1 / 0.2 %;  tol 0.05: 4.6-6.7 % -> 0.5 / 0.5 / 1.0 %.
+Control: at sigma = mu (1 - 1e-4) the count is 1 in all six runs, so the count resolves the critical eigenvalue.
+Valid for the cleaned shared space, in floating-point arithmetic. Makes eta_K (and the wrong sentence of #48) unnecessary
+for the bound. If adopted: rewrite Sec. 3.6, Table 7, abstract, conclusions ("ten times wider" no longer true). Should be
+run on more designs (coupled lay-up, near a mode transition, as asked in #48) before it is claimed generally.
+(ii) three models: full GBT -> shared space (difference -0.04..+0.33 %, both signs) -> cleaned shared space (a subspace of
+the shared space, so its N_cr is >= that of the shared space, up to rounding). mu > 0 required: state it.

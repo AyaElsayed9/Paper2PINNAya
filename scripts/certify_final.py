@@ -162,6 +162,16 @@ def main():
                N_lower=1 / sigma if n_above == 0 else None,
                N_err_pct=100 * (1 / mu / op.lam_full - 1),
                N_lower_err_pct=100 * (1 / sigma / op.lam_full - 1) if n_above == 0 else None)
+    # Direct inertia bound (Navid #28 i): the count alone proves mu_max <= sigma, so sigma may be taken as close to mu as
+    # the count allows. Control: at sigma = mu (1 - 1e-4) at least one eigenvalue must be counted (mu <= mu_max).
+    scan = {}; t = time.perf_counter()
+    scan["-0.0001"] = n_positive(Gt - mu * (1 - 1e-4) * Kt)
+    for dl in (0.02, 0.01, 0.005, 0.002, 0.001, 0.0005):
+        c_ = n_positive(Gt - mu * (1 + dl) * Kt); scan[str(dl)] = c_
+        if c_:
+            break
+        res["direct_delta"] = dl; res["N_lower_direct_err_pct"] = 100 * (1 / (mu * (1 + dl)) / op.lam_full - 1)
+    res["direct_scan"] = scan; res["t_direct_scan"] = time.perf_counter() - t
     # Temple bound: if exactly one eigenvalue lies above rho (rho < mu), then mu <= lambda_1 <= mu + ||r||^2 / (mu - rho)
     mu2 = float(w[-2]); res["mu2_ritz_N"] = 1 / mu2; r2 = (eta_K * mu) ** 2
     for frac in (0.5, 0.25, 0.1):
