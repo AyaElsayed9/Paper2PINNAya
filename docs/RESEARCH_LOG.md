@@ -2869,3 +2869,8 @@ important ML figures.
 The 38 inputs already contain 24 lamination parameters. GP, 598 industrial designs, 6-fold CV, mean |e|: random folds 0.76 % (38 inputs),
 0.85 % (geometry + lamination parameters), 1.51 % (ply angles); unseen skin sequences 1.01 / 1.21 / 11.7 %. Limits: GP only, stringer
 sequences seen, all skin sequences share the same A matrix. `scripts/layup_generalisation.py`, `results/layup_generalisation.json`.
+
+## 24 Dec 2026 - comment #37: Matern kernel and half-wave branches (existing labels, no network training)
+Matern 5/2 instead of RBF: GP with 120 labels 0.04-0.27 % mean (was 0.04-0.69 %). Branch model N(b_s, a/m), minimum over m: cross-ply 0.12 % mean with 10
+labels (single GP 3.31 %, network with 120 labels 1.14 %), m correct 40/40. First version without a filter for mixed modes failed. Fails for 0-rich
+(7.97 %), helps QI (0.79 -> 0.35 %, small cross-validation). Details in docs/navid_review_responses.md.

@@ -41,3 +41,7 @@ A changed width condition (#60) would require new labels everywhere. Replies #19
 
 After #36 (24 Dec): no new run needed (GP test on unseen skin sequences done, existing labels). Optional, future: one network for all
 industrial lay-ups with whole sequences held out.
+After #37 (24 Dec):
+- No training: replace the GP baseline by Matern 5/2 (Tables, cost study).
+- Optional, no training: full GBT modes for the coupled lay-ups (about 10.7 s per design, 120 designs = ~20 min per lay-up) to test the branch model there.
+- Before the pilot: decide whether the network predicts N(b_s, a/m) and takes the minimum over m (0-rich needs care, mixed modes).

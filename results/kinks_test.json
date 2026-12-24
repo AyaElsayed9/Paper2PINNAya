@@ -1,0 +1,443 @@
+{
+ "periodic_crossply_SS_v2|10|RBF": {
+  "mean": 3.314,
+  "max": 18.318,
+  "bias": -0.057,
+  "cov2": 62.5
+ },
+ "periodic_crossply_SS_v2|10|Matern52": {
+  "mean": 3.25,
+  "max": 17.818,
+  "bias": -0.1,
+  "cov2": 70.0
+ },
+ "periodic_crossply_SS_v2|10|Matern32": {
+  "mean": 3.204,
+  "max": 17.705,
+  "bias": -0.07,
+  "cov2": 72.5
+ },
+ "periodic_crossply_SS_v2|20|RBF": {
+  "mean": 2.292,
+  "max": 14.871,
+  "bias": -0.457,
+  "cov2": 60.0
+ },
+ "periodic_crossply_SS_v2|20|Matern52": {
+  "mean": 2.225,
+  "max": 13.489,
+  "bias": -0.463,
+  "cov2": 55.0
+ },
+ "periodic_crossply_SS_v2|20|Matern32": {
+  "mean": 2.163,
+  "max": 12.349,
+  "bias": -0.485,
+  "cov2": 60.0
+ },
+ "periodic_crossply_SS_v2|40|RBF": {
+  "mean": 1.311,
+  "max": 5.176,
+  "bias": -0.067,
+  "cov2": 97.5
+ },
+ "periodic_crossply_SS_v2|40|Matern52": {
+  "mean": 0.988,
+  "max": 4.356,
+  "bias": -0.02,
+  "cov2": 95.0
+ },
+ "periodic_crossply_SS_v2|40|Matern32": {
+  "mean": 1.01,
+  "max": 4.436,
+  "bias": -0.08,
+  "cov2": 97.5
+ },
+ "periodic_crossply_SS_v2|120|RBF": {
+  "mean": 0.479,
+  "max": 3.755,
+  "bias": 0.069,
+  "cov2": 97.5
+ },
+ "periodic_crossply_SS_v2|120|RBF|split": {
+  "beta_lt2": 0.743,
+  "beta_ge2": 0.263,
+  "n_lt2": 18
+ },
+ "periodic_crossply_SS_v2|120|Matern52": {
+  "mean": 0.265,
+  "max": 3.135,
+  "bias": 0.08,
+  "cov2": 95.0
+ },
+ "periodic_crossply_SS_v2|120|Matern32": {
+  "mean": 0.34,
+  "max": 4.904,
+  "bias": 0.116,
+  "cov2": 95.0
+ },
+ "periodic_quasiiso_SS_v2|10|RBF": {
+  "mean": 1.076,
+  "max": 5.005,
+  "bias": 0.078,
+  "cov2": 82.5
+ },
+ "periodic_quasiiso_SS_v2|10|Matern52": {
+  "mean": 0.902,
+  "max": 3.424,
+  "bias": 0.103,
+  "cov2": 95.0
+ },
+ "periodic_quasiiso_SS_v2|10|Matern32": {
+  "mean": 0.895,
+  "max": 3.234,
+  "bias": 0.061,
+  "cov2": 80.0
+ },
+ "periodic_quasiiso_SS_v2|20|RBF": {
+  "mean": 0.643,
+  "max": 3.4,
+  "bias": 0.107,
+  "cov2": 95.0
+ },
+ "periodic_quasiiso_SS_v2|20|Matern52": {
+  "mean": 0.574,
+  "max": 3.446,
+  "bias": 0.088,
+  "cov2": 97.5
+ },
+ "periodic_quasiiso_SS_v2|20|Matern32": {
+  "mean": 0.585,
+  "max": 3.349,
+  "bias": 0.085,
+  "cov2": 97.5
+ },
+ "periodic_quasiiso_SS_v2|40|RBF": {
+  "mean": 0.66,
+  "max": 3.019,
+  "bias": 0.088,
+  "cov2": 95.0
+ },
+ "periodic_quasiiso_SS_v2|40|Matern52": {
+  "mean": 0.565,
+  "max": 2.749,
+  "bias": 0.146,
+  "cov2": 92.5
+ },
+ "periodic_quasiiso_SS_v2|40|Matern32": {
+  "mean": 0.614,
+  "max": 3.474,
+  "bias": 0.097,
+  "cov2": 87.5
+ },
+ "periodic_quasiiso_SS_v2|120|RBF": {
+  "mean": 0.468,
+  "max": 2.385,
+  "bias": 0.071,
+  "cov2": 95.0
+ },
+ "periodic_quasiiso_SS_v2|120|RBF|split": {
+  "beta_lt2": 0.689,
+  "beta_ge2": 0.286,
+  "n_lt2": 18
+ },
+ "periodic_quasiiso_SS_v2|120|Matern52": {
+  "mean": 0.206,
+  "max": 1.116,
+  "bias": 0.092,
+  "cov2": 92.5
+ },
+ "periodic_quasiiso_SS_v2|120|Matern32": {
+  "mean": 0.229,
+  "max": 1.281,
+  "bias": 0.099,
+  "cov2": 90.0
+ },
+ "periodic_zerorich_SS_v2|10|RBF": {
+  "mean": 1.288,
+  "max": 3.938,
+  "bias": 0.243,
+  "cov2": 100.0
+ },
+ "periodic_zerorich_SS_v2|10|Matern52": {
+  "mean": 1.325,
+  "max": 4.043,
+  "bias": 0.251,
+  "cov2": 100.0
+ },
+ "periodic_zerorich_SS_v2|10|Matern32": {
+  "mean": 1.485,
+  "max": 4.745,
+  "bias": -0.005,
+  "cov2": 80.0
+ },
+ "periodic_zerorich_SS_v2|20|RBF": {
+  "mean": 1.13,
+  "max": 4.807,
+  "bias": -0.108,
+  "cov2": 95.0
+ },
+ "periodic_zerorich_SS_v2|20|Matern52": {
+  "mean": 1.092,
+  "max": 5.005,
+  "bias": -0.125,
+  "cov2": 95.0
+ },
+ "periodic_zerorich_SS_v2|20|Matern32": {
+  "mean": 1.061,
+  "max": 4.683,
+  "bias": -0.135,
+  "cov2": 95.0
+ },
+ "periodic_zerorich_SS_v2|40|RBF": {
+  "mean": 0.675,
+  "max": 3.155,
+  "bias": 0.057,
+  "cov2": 97.5
+ },
+ "periodic_zerorich_SS_v2|40|Matern52": {
+  "mean": 0.586,
+  "max": 3.538,
+  "bias": 0.093,
+  "cov2": 97.5
+ },
+ "periodic_zerorich_SS_v2|40|Matern32": {
+  "mean": 0.666,
+  "max": 3.952,
+  "bias": 0.11,
+  "cov2": 92.5
+ },
+ "periodic_zerorich_SS_v2|120|RBF": {
+  "mean": 0.692,
+  "max": 2.687,
+  "bias": 0.067,
+  "cov2": 97.5
+ },
+ "periodic_zerorich_SS_v2|120|RBF|split": {
+  "beta_lt2": 1.151,
+  "beta_ge2": 0.317,
+  "n_lt2": 18
+ },
+ "periodic_zerorich_SS_v2|120|Matern52": {
+  "mean": 0.142,
+  "max": 0.844,
+  "bias": 0.087,
+  "cov2": 95.0
+ },
+ "periodic_zerorich_SS_v2|120|Matern32": {
+  "mean": 0.153,
+  "max": 1.214,
+  "bias": 0.096,
+  "cov2": 97.5
+ },
+ "periodic_pm45_SS_v2|10|RBF": {
+  "mean": 1.631,
+  "max": 14.166,
+  "bias": 0.203,
+  "cov2": 90.0
+ },
+ "periodic_pm45_SS_v2|10|Matern52": {
+  "mean": 1.471,
+  "max": 13.234,
+  "bias": 0.217,
+  "cov2": 90.0
+ },
+ "periodic_pm45_SS_v2|10|Matern32": {
+  "mean": 1.515,
+  "max": 15.022,
+  "bias": 0.209,
+  "cov2": 85.0
+ },
+ "periodic_pm45_SS_v2|20|RBF": {
+  "mean": 0.479,
+  "max": 5.732,
+  "bias": -0.036,
+  "cov2": 85.0
+ },
+ "periodic_pm45_SS_v2|20|Matern52": {
+  "mean": 0.427,
+  "max": 6.446,
+  "bias": -0.043,
+  "cov2": 85.0
+ },
+ "periodic_pm45_SS_v2|20|Matern32": {
+  "mean": 0.621,
+  "max": 10.646,
+  "bias": -0.161,
+  "cov2": 95.0
+ },
+ "periodic_pm45_SS_v2|40|RBF": {
+  "mean": 0.072,
+  "max": 0.597,
+  "bias": 0.035,
+  "cov2": 82.5
+ },
+ "periodic_pm45_SS_v2|40|Matern52": {
+  "mean": 0.09,
+  "max": 0.907,
+  "bias": 0.037,
+  "cov2": 85.0
+ },
+ "periodic_pm45_SS_v2|40|Matern32": {
+  "mean": 0.124,
+  "max": 1.309,
+  "bias": 0.031,
+  "cov2": 97.5
+ },
+ "periodic_pm45_SS_v2|120|RBF": {
+  "mean": 0.04,
+  "max": 0.172,
+  "bias": 0.04,
+  "cov2": 55.0
+ },
+ "periodic_pm45_SS_v2|120|RBF|split": {
+  "beta_lt2": 0.071,
+  "beta_ge2": 0.015,
+  "n_lt2": 18
+ },
+ "periodic_pm45_SS_v2|120|Matern52": {
+  "mean": 0.04,
+  "max": 0.184,
+  "bias": 0.039,
+  "cov2": 72.5
+ },
+ "periodic_pm45_SS_v2|120|Matern32": {
+  "mean": 0.049,
+  "max": 0.251,
+  "bias": 0.041,
+  "cov2": 95.0
+ },
+ "symmetry_crossply_SS_v2|10|RBF": {
+  "mean": 3.314,
+  "max": 18.317,
+  "bias": -0.057,
+  "cov2": 62.5
+ },
+ "symmetry_crossply_SS_v2|10|Matern52": {
+  "mean": 3.25,
+  "max": 17.816,
+  "bias": -0.1,
+  "cov2": 70.0
+ },
+ "symmetry_crossply_SS_v2|10|Matern32": {
+  "mean": 2.598,
+  "max": 12.154,
+  "bias": 0.329,
+  "cov2": 95.0
+ },
+ "symmetry_crossply_SS_v2|20|RBF": {
+  "mean": 2.293,
+  "max": 14.872,
+  "bias": -0.456,
+  "cov2": 60.0
+ },
+ "symmetry_crossply_SS_v2|20|Matern52": {
+  "mean": 2.225,
+  "max": 13.49,
+  "bias": -0.463,
+  "cov2": 55.0
+ },
+ "symmetry_crossply_SS_v2|20|Matern32": {
+  "mean": 2.163,
+  "max": 12.35,
+  "bias": -0.485,
+  "cov2": 60.0
+ },
+ "symmetry_crossply_SS_v2|40|RBF": {
+  "mean": 1.311,
+  "max": 5.177,
+  "bias": -0.066,
+  "cov2": 97.5
+ },
+ "symmetry_crossply_SS_v2|40|Matern52": {
+  "mean": 0.989,
+  "max": 4.355,
+  "bias": -0.019,
+  "cov2": 95.0
+ },
+ "symmetry_crossply_SS_v2|40|Matern32": {
+  "mean": 1.01,
+  "max": 4.435,
+  "bias": -0.079,
+  "cov2": 97.5
+ },
+ "symmetry_crossply_SS_v2|120|RBF": {
+  "mean": 0.479,
+  "max": 3.755,
+  "bias": 0.07,
+  "cov2": 97.5
+ },
+ "symmetry_crossply_SS_v2|120|RBF|split": {
+  "beta_lt2": 0.742,
+  "beta_ge2": 0.264,
+  "n_lt2": 18
+ },
+ "symmetry_crossply_SS_v2|120|Matern52": {
+  "mean": 0.265,
+  "max": 3.138,
+  "bias": 0.081,
+  "cov2": 95.0
+ },
+ "symmetry_crossply_SS_v2|120|Matern32": {
+  "mean": 0.34,
+  "max": 4.905,
+  "bias": 0.117,
+  "cov2": 95.0
+ },
+ "symmetry_crossply_SS_v2|10|collapse RBF": {
+  "mean": 1.529,
+  "max": 23.309,
+  "bias": -1.261,
+  "points": 19,
+  "m_right": 34
+ },
+ "symmetry_crossply_SS_v2|10|collapse Matern52": {
+  "mean": 0.84,
+  "max": 9.366,
+  "bias": -0.558,
+  "points": 19,
+  "m_right": 35
+ },
+ "symmetry_crossply_SS_v2|20|collapse RBF": {
+  "mean": 3.045,
+  "max": 35.545,
+  "bias": -2.861,
+  "points": 40,
+  "m_right": 34
+ },
+ "symmetry_crossply_SS_v2|20|collapse Matern52": {
+  "mean": 0.959,
+  "max": 13.714,
+  "bias": -0.864,
+  "points": 40,
+  "m_right": 35
+ },
+ "symmetry_crossply_SS_v2|40|collapse RBF": {
+  "mean": 22.102,
+  "max": 50.872,
+  "bias": -22.1,
+  "points": 80,
+  "m_right": 11
+ },
+ "symmetry_crossply_SS_v2|40|collapse Matern52": {
+  "mean": 1.153,
+  "max": 9.954,
+  "bias": -1.128,
+  "points": 80,
+  "m_right": 30
+ },
+ "symmetry_crossply_SS_v2|120|collapse RBF": {
+  "mean": 26.004,
+  "max": 78.588,
+  "bias": -26.0,
+  "points": 237,
+  "m_right": 16
+ },
+ "symmetry_crossply_SS_v2|120|collapse Matern52": {
+  "mean": 21.506,
+  "max": 46.612,
+  "bias": -21.498,
+  "points": 237,
+  "m_right": 13
+ }
+}

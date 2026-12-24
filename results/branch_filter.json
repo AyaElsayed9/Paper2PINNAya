@@ -1,0 +1,154 @@
+{
+ "10|RBF|validation": {
+  "mean": 0.13,
+  "max": 1.86,
+  "bias": 0.066,
+  "points": 18,
+  "m_right": 0
+ },
+ "10|RBF|test": {
+  "mean": 0.117,
+  "max": 1.132,
+  "bias": 0.025,
+  "points": 18,
+  "m_right": 40
+ },
+ "10|Matern52|validation": {
+  "mean": 0.215,
+  "max": 2.398,
+  "bias": -0.01,
+  "points": 18,
+  "m_right": 0
+ },
+ "10|Matern52|test": {
+  "mean": 0.168,
+  "max": 1.303,
+  "bias": -0.019,
+  "points": 18,
+  "m_right": 40
+ },
+ "10|single RBF|validation": {
+  "mean": 3.313,
+  "max": 14.233,
+  "bias": 0.245
+ },
+ "10|single Matern52|validation": {
+  "mean": 3.235,
+  "max": 14.399,
+  "bias": 0.15
+ },
+ "20|RBF|validation": {
+  "mean": 0.049,
+  "max": 0.683,
+  "bias": 0.032,
+  "points": 37,
+  "m_right": 0
+ },
+ "20|RBF|test": {
+  "mean": 0.074,
+  "max": 0.822,
+  "bias": 0.033,
+  "points": 37,
+  "m_right": 40
+ },
+ "20|Matern52|validation": {
+  "mean": 0.079,
+  "max": 1.531,
+  "bias": 0.059,
+  "points": 37,
+  "m_right": 0
+ },
+ "20|Matern52|test": {
+  "mean": 0.08,
+  "max": 1.231,
+  "bias": 0.055,
+  "points": 37,
+  "m_right": 40
+ },
+ "20|single RBF|validation": {
+  "mean": 2.254,
+  "max": 14.588,
+  "bias": -0.236
+ },
+ "20|single Matern52|validation": {
+  "mean": 2.155,
+  "max": 13.787,
+  "bias": -0.213
+ },
+ "40|RBF|validation": {
+  "mean": 0.089,
+  "max": 2.455,
+  "bias": 0.079,
+  "points": 72,
+  "m_right": 0
+ },
+ "40|RBF|test": {
+  "mean": 0.012,
+  "max": 0.062,
+  "bias": 0.001,
+  "points": 72,
+  "m_right": 40
+ },
+ "40|Matern52|validation": {
+  "mean": 0.081,
+  "max": 1.965,
+  "bias": 0.064,
+  "points": 72,
+  "m_right": 0
+ },
+ "40|Matern52|test": {
+  "mean": 0.034,
+  "max": 0.537,
+  "bias": 0.012,
+  "points": 72,
+  "m_right": 40
+ },
+ "40|single RBF|validation": {
+  "mean": 1.795,
+  "max": 8.879,
+  "bias": 0.256
+ },
+ "40|single Matern52|validation": {
+  "mean": 1.509,
+  "max": 9.664,
+  "bias": 0.352
+ },
+ "120|RBF|validation": {
+  "mean": 0.091,
+  "max": 2.551,
+  "bias": 0.082,
+  "points": 213,
+  "m_right": 0
+ },
+ "120|RBF|test": {
+  "mean": 0.012,
+  "max": 0.051,
+  "bias": 0.0,
+  "points": 213,
+  "m_right": 40
+ },
+ "120|Matern52|validation": {
+  "mean": 0.09,
+  "max": 2.477,
+  "bias": 0.082,
+  "points": 213,
+  "m_right": 0
+ },
+ "120|Matern52|test": {
+  "mean": 0.013,
+  "max": 0.065,
+  "bias": 0.002,
+  "points": 213,
+  "m_right": 40
+ },
+ "120|single RBF|validation": {
+  "mean": 0.517,
+  "max": 4.432,
+  "bias": -0.068
+ },
+ "120|single Matern52|validation": {
+  "mean": 0.465,
+  "max": 5.715,
+  "bias": -0.089
+ }
+}

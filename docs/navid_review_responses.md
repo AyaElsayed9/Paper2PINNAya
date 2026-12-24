@@ -198,3 +198,22 @@ mean / max |e| %, designs above 5 %:
 Limits: GP, not the network; the stringer sequences were seen; all 24 skin sequences have the same (quasi-isotropic) A matrix, so
 only three D parameters vary; the four lay-ups of the report are not all in this set (0-rich has < 10 % 90-degree plies).
 Edits: Sec. 4 list the 38 inputs; correct "I did not test any lay-up that none of the networks was trained on" by adding the GP test.
+#36: Aya continued (24 Dec) -> accepted.
+
+## Comment #37 (Moderate) - kinks of the load surface; Matern kernel; branch loads. Tag: TEXT + NEW RESULTS, no retraining (draft)
+Verdict: correct physically; both suggestions tested on existing labels (scripts/kinks_test.py, branch_filter.py, branch_coupled.py; results/*.json).
+(i) Kernel, 120 labels, mean |e| RBF -> Matern 5/2: cross-ply 0.48 -> 0.27, QI 0.47 -> 0.21, 0-rich 0.69 -> 0.14, +-45 0.04 -> 0.04 % (periodic;
+cross-ply symmetry as periodic). With Matern the GP is more accurate than the network with 120 labels (about 1.2 / 0.6 / 0.7 / 0.3 / 1.1 %) for all
+five networks. 2-sigma coverage with 10 / 20 labels, cross-ply: RBF 62.5 / 60, Matern 5/2 70 / 55, Matern 3/2 72.5 / 60 (periodic) -> mainly few labels.
+(ii) Branch model: all branches as ONE smooth function N(b_s, a/m), N_cr = min over m. Cross-ply (symmetry), test designs, mean / max:
+  10 labels 3.31 / 18.3 -> 0.12 / 1.1 %;  20: 2.29 / 14.9 -> 0.07 / 0.8;  40: 1.31 / 5.2 -> 0.01 / 0.06;  120: 0.48 / 3.8 -> 0.01 / 0.05 %; m correct in
+  40/40. Validation (32 designs): 0.13 / 0.05 / 0.09 / 0.09 % mean, max up to 2.6 % (one design at the edge, b_s 284.8, beta 0.88).
+  HONEST: the first version (all three modes) got worse with more labels (bias -22 %): mixed second/third modes. Fixed with share of one harmonic
+  >= 0.9; the filter was added after seeing that failure.
+  Other lay-ups: label modes no longer stored; 4-fold CV on the 40 test designs, lowest mode only (30 designs train), mean RBF single -> branch: QI 0.79 -> 0.35;
+  +-45 0.39 -> 0.33; cross-ply 2.44 -> 0.83 (max 12 -> 30 %, extrapolation); 0-rich 1.05 -> 7.97 % (FAILS: modes mix half-waves, share down to 0.70).
+Kinks and errors: +-45 has m = 1 in all 40 test designs (no kinks) and the smallest errors - supports him. Network error is not larger near a tie of two
+half-wave numbers (gap < 2 %): cross-ply 0.77 vs 1.24 %, QI 0.50 vs 0.65, 0-rich 0.61 vs 0.70 -> kinks do not explain the network errors alone.
+Edits: GP baseline -> Matern 5/2 in all tables; Eq. (36); statement "for six of the eight networks" -> all five; add branch result as cross-ply finding.
+CONSEQUENCE: for the instant load of the cross-ply panel, a GP with 10 labels and this physics beats our network with 120 labels by ~10x.
+Pilot retraining on cross-ply should be reconsidered: put a/m into the network, or leave the load to this model. Decide after all comments.
