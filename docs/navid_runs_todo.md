@@ -38,3 +38,6 @@ P3 if better: QI, 0-rich, +-45 periodic, physics-only, 60 steps, one seed: ~6 h 
 Total ~15 h. Dropped: 18 runs of #34 (state openly that no advantage is shown, as Navid allows), 3 seeds on every lay-up,
 smaller encoder, fixed whitening, conforming space. Optional: hybrid for the three coupled lay-ups, +~14 h (mode labels again).
 A changed width condition (#60) would require new labels everywhere. Replies #19, #33, #34 must promise only what is confirmed.
+
+After #36 (24 Dec): no new run needed (GP test on unseen skin sequences done, existing labels). Optional, future: one network for all
+industrial lay-ups with whole sequences held out.

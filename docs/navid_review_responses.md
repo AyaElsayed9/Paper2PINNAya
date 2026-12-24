@@ -184,3 +184,17 @@ Evidence against an advantage with few labels (current loss, symmetry cross-ply,
 20 labels 9.34 %, 120 labels 1.14 %; physics-only 11.93 %; GP 10 labels 3.32 %, 20 labels 2.29 %. Cause: the biased physics target (#33).
 So the few-label test only makes sense after the bias fix. Checked: no data-only network with few labels exists.
 Also edit the timeline row (report.tex line 404) "labels correct the predicted load; the physics provides the modes".
+#34: Aya continued (24 Dec) -> accepted. Reduced plan of runs: she continued without an explicit yes; ask before any run.
+
+## Comment #36 (Moderate) - lamination parameters instead of 38 ply-angle inputs. Tag: TEXT + NEW RESULT, no retraining (draft)
+FACT: the 38 inputs ARE lamination parameters already (designspace.features, epinn.design_inputs): b_s, beta (2), end/side flags (2),
+12 lamination parameters for skin and 12 for stringer (24), 4 closed-form loads, 6 wave quantities. The report never says so -> our
+omission. So the levelling-off near 5 % is NOT caused by a ply-angle encoding; it comes from the random general lay-ups
+(GP at 1000 labels: industrial 0.77 %, general 8.74 %). Thickness is constant (t_ply, ply numbers fixed), so not an input.
+NEW TEST (scripts/layup_generalisation.py, results/layup_generalisation.json; existing labels, 598 industrial designs, GP, 6-fold CV),
+mean / max |e| %, designs above 5 %:
+  random folds:          38 inputs 0.76 / 12.4 (4);  geometry + LP 0.85 / 13.1 (5);  geometry + ply angles 1.51 / 13.1 (44)
+  unseen skin sequences: 38 inputs 1.01 / 14.4 (5);  geometry + LP 1.21 / 13.1 (17); geometry + ply angles 11.7 / 188 (188)
+Limits: GP, not the network; the stringer sequences were seen; all 24 skin sequences have the same (quasi-isotropic) A matrix, so
+only three D parameters vary; the four lay-ups of the report are not all in this set (0-rich has < 10 % 90-degree plies).
+Edits: Sec. 4 list the 38 inputs; correct "I did not test any lay-up that none of the networks was trained on" by adding the GP test.

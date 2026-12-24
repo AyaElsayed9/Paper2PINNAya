@@ -2864,3 +2864,8 @@ important ML figures.
 - 2026-12-22: Navid's review (26 comments) checked; #48 confirmed as an error of the report (eta_K > eta in Table 7 runs), #47, #60 sentence, #38, #23 confirmed; details in report_comments_pending.md.
 - 2026-12-22: manuscript/src/omega_results_V32.csv, column abq_sym for Sym1/Sym2/Unsym: no symmetry Abaqus jobs on Aya's laptop (only _PBC); 32.275 and 31.464 coincide exactly with other cells -> unverified, never to be used (file left unchanged; GBT paper does not use it). V32 header '60 symmetry cases 0.58 %' unverified. Navid #13: option B (symmetry only cross-ply, 5 networks).
 - 2026-12-22: direct inertia bound (Navid #28 i): sigma = mu(1+delta), count 0 -> proven width 0.1-0.2 % (tol 0.01) and 0.5-1.0 % (tol 0.05) instead of 2.2-6.7 %; results/certify_direct. Old results in results/certify unchanged.
+
+## 24 Dec 2026 - comment #36: lamination parameters and unseen lay-ups (existing labels, no training of networks)
+The 38 inputs already contain 24 lamination parameters. GP, 598 industrial designs, 6-fold CV, mean |e|: random folds 0.76 % (38 inputs),
+0.85 % (geometry + lamination parameters), 1.51 % (ply angles); unseen skin sequences 1.01 / 1.21 / 11.7 %. Limits: GP only, stringer
+sequences seen, all skin sequences share the same A matrix. `scripts/layup_generalisation.py`, `results/layup_generalisation.json`.

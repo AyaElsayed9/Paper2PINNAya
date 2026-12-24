@@ -1,0 +1,52 @@
+{
+ "n": 598,
+ "skins": 24,
+ "random | 38 inputs (lamination parameters + closed-form)": {
+  "inputs": 19,
+  "mean": 0.7622422796069149,
+  "p95": 2.4197741949945835,
+  "max": 12.36460407834623,
+  "bias": 0.08727267668913752,
+  "above5": 4
+ },
+ "random | geometry + lamination parameters": {
+  "inputs": 9,
+  "mean": 0.8488897364621428,
+  "p95": 2.7055205819914065,
+  "max": 13.066318273114842,
+  "bias": 0.08633021172064474,
+  "above5": 5
+ },
+ "random | geometry + ply angles": {
+  "inputs": 32,
+  "mean": 1.5114000251641362,
+  "p95": 6.308222824394477,
+  "max": 13.14843990609258,
+  "bias": 0.20451349540091165,
+  "above5": 44
+ },
+ "unseen skin sequences | 38 inputs (lamination parameters + closed-form)": {
+  "inputs": 19,
+  "mean": 1.0110456939587151,
+  "p95": 3.0851011050415518,
+  "max": 14.411853694774734,
+  "bias": 0.053509237840291435,
+  "above5": 5
+ },
+ "unseen skin sequences | geometry + lamination parameters": {
+  "inputs": 9,
+  "mean": 1.205539496821672,
+  "p95": 4.302119680230563,
+  "max": 13.095451297490989,
+  "bias": 0.39848631885947416,
+  "above5": 17
+ },
+ "unseen skin sequences | geometry + ply angles": {
+  "inputs": 32,
+  "mean": 11.710637088176465,
+  "p95": 63.39850230260886,
+  "max": 187.6465054996951,
+  "bias": 3.1836241782919537,
+  "above5": 188
+ }
+}
