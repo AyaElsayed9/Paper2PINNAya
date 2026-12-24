@@ -241,3 +241,22 @@ Nuance: the Paper 1 PINN is trained separately for every panel (3.31 h for 144 p
 counterpart of the instant answer is its MLP surrogate, whose errors against Abaqus at these points we do not have. -> three-level table, not one column.
 AYA TO CONFIRM: that none of the 22 Paper 1 values used the Abaqus data term (Navid writes "Paper 1 none").
 Edits: Table 5 by level, 21 points + beta 0.72 marked and excluded from the means; text sentence on the 18 points; Conclusion 1 (GBT vs RBS plate model = physics).
+#42, Aya's decision (24 Dec, 21:11): build the comparison with Paper 1 on the DIFFERENT PHYSICS of the two models (RBS plate model vs GBT); this is the main message and the
+main table (21 points: 2.62 / 10.80 vs 0.52 / 0.97 %; tight pitch, 3 points: 10.59 vs 0.93 %). The instant answer and the check follow as a short second part, with the
+sentences Navid asked for (they stay: no labels 13.2 %, 18 points 1.83 vs 1.29 %). Her answer on the data: "only from Abaqus", read as: the only data source of Paper 1 was
+Abaqus (flagged panels). So do not write that Paper 1 used no labels at all; write "Abaqus data only for flagged panels".
+Revised reply #42: Thank you, I agree with all five points. The comparison is now based on the physics, because this is the real difference between the two papers: the RBS
+plate model against GBT. At the 21 points inside the design range the mean error against Abaqus decreases from 2.6 % to 0.5 %, and at the tight pitch from 10.6 % to 0.9 %.
+The instant answers and the check are now compared separately. There I say clearly that the network without labels is much worse than Paper 1 (13.2 %), and that away from the
+tight pitch the network with labels is also less accurate (1.83 % against 1.29 %). The point beta = 0.72 is marked and not included in the mean values.
+
+## Comment #47 (Major 2) - eta is an indicator, not a guarantee. Tag: TEXT + NEW RESULTS, no training (draft)
+All four points correct. (4): 40 geometries -> 1 - 0.05^(1/40) = 7.2 % (rule of three 7.5 %), not 1 %. Five networks = still the same 40 geometries.
+scripts/eta_stats.py, results/eta_stats.json (five networks, 5 starts, 1000 runs, vs full GBT): at the stop eta <= 5 %: e mean 0.30, max 2.10 %, no exception; <= 2 %: mean 0.13,
+max 0.56 %, none. Smallest eta/e: 2.2 (5 %), 3.1 (2 %). By gap < 1 % / 1-5 % / >= 5 %: smallest 2.7 / 2.2 / 6.3 at 5 % -> margin smaller for close loads, as he says.
+EXCEPTIONS EXIST: before the stop, e > eta in 233 of 11467 iterations, all in the first iterations (0-2) from random or copied starts and with eta > 0.6. "never below" is only true
+for the network starts / after the stop -> state it. Half-wave number wrong after 12 steps in 2 of 200 (gaps 0.03 and 0.34 %).
+Inertia check near half-wave changes, cross-ply symmetry, results/certify_direct (de66f5c6f5ed gap 0.60 %, b64d432bc2a5 0.74 %, 56516139d383 1.85 %, 68b848e527d2 2.44 %): all 4 certified at 5 % and 1 %;
+proven width 0.5 % (tol 5 %) and 0.1-0.2 % (tol 1 %); error vs GBT 0.30-0.47 / 0.07-0.10 %; eta_K/eta 1.1-1.5 / 2.6-3.9. With the 3 earlier designs: 7 of 7.
+Cost 10-90 s per design with dense matrices, up to 5.4 GB; three long panels (n up to 14367) did not run within the 6.5 GB limit -> sparse LDL needed. NOT cheap yet.
+Lehmann-Goerisch / Knyazev not tried.

@@ -2881,3 +2881,6 @@ metric of the training loss only 13 / 24 %. MAC with skin deflection only = MAC 
 
 ## 24 Dec 2026 - comment #42: Paper 1 comparison by levels
 21 points in range vs Abaqus: Paper 1 PINN 2.62 %, full GBT 0.52 %, network without labels 13.2 %, with 120 labels 1.82 %, branch GP (120 labels) 0.52 %, check 0.34-0.38 %. `scripts/paper1_levels.py`.
+
+## 24 Dec 2026 - comment #47: eta as an indicator, inertia check at half-wave changes
+1000 runs, 200 designs (40 geometries): no exception at the stop (5 % and 2 %), but e > eta in 233 early iterations of random/copied starts (eta > 0.6). Inertia bound certified at 4 cross-ply designs with gaps 0.6-2.4 % at 5 % and 1 % tolerance. Dense version fails on long panels for memory. `scripts/eta_stats.py`, `results/certify_direct`.
