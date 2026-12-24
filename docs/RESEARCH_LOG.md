@@ -2874,3 +2874,7 @@ sequences seen, all skin sequences share the same A matrix. `scripts/layup_gener
 Matern 5/2 instead of RBF: GP with 120 labels 0.04-0.27 % mean (was 0.04-0.69 %). Branch model N(b_s, a/m), minimum over m: cross-ply 0.12 % mean with 10
 labels (single GP 3.31 %, network with 120 labels 1.14 %), m correct 40/40. First version without a filter for mixed modes failed. Fails for 0-rich
 (7.97 %), helps QI (0.79 -> 0.35 %, small cross-validation). Details in docs/navid_review_responses.md.
+
+## 24 Dec 2026 - comment #38: how much of the mode lies in the network's span
+Cross-ply symmetry, 32 validation designs: 8 candidates contain 52 % (physics) / 51 % (hybrid) of mode 1 in the energy metric (random 0.2 %); in the whitened
+metric of the training loss only 13 / 24 %. MAC with skin deflection only = MAC with all nodes (3 decimals). `scripts/principal_angles.py`.

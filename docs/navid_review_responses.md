@@ -217,3 +217,15 @@ half-wave numbers (gap < 2 %): cross-ply 0.77 vs 1.24 %, QI 0.50 vs 0.65, 0-rich
 Edits: GP baseline -> Matern 5/2 in all tables; Eq. (36); statement "for six of the eight networks" -> all five; add branch result as cross-ply finding.
 CONSEQUENCE: for the instant load of the cross-ply panel, a GP with 10 labels and this physics beats our network with 120 labels by ~10x.
 Pilot retraining on cross-ply should be reconsidered: put a/m into the network, or leave the load to this model. Decide after all comments.
+## STYLE OF ALL REPLIES (Aya, 24 Dec): shorter, simple wording, first person ("I"), so that they read as written by her. Shorten the earlier ones too when assembling.
+#37: Aya continued (24 Dec) -> accepted.
+
+## Comment #38 (Major 2) - the network does not predict the buckling mode. Tag: TEXT + NEW RESULT now, RETRAIN optional (draft)
+Verdict: correct; abstract, Sec. 1.3, Fig. 1 caption to be corrected: "a starting subspace". Five kept networks (200 designs): half-wave number correct
+34 % (no labels) / 36 % (120 labels), uneven: +-45 36/40, cross-ply periodic 2/40; after 12 check steps 198/200. Mean MAC 0.39 / 0.41.
+NEW (scripts/principal_angles.py, results/principal_angles.json; cross-ply symmetry, 32 validation designs), exact energy (K) metric, physics / hybrid:
+  part of mode 1 inside the 8-vector span 52 / 51 % (angle 44 / 45 deg); principal angles to modes 1-3: 36, 44, 53 / 37, 45, 54 deg; random 88 deg.
+  -> his explanation is only part: Rayleigh-Ritz would pick the mode out of the span, but the span holds only half of it. An ordered term alone is not enough.
+  -> the training loss measures the span in the whitened coordinates (block diagonal of K): there only 13 / 24 % instead of 52 / 51 %, i.e. the loss metric differs
+     strongly from the true energy. If retrained: use the exact K metric (or clean-up #16 first).
+  MAC in-plane, all nodes vs skin deflection w only: identical to 3 decimals on average (0.272 / 0.313). Use w everywhere, as in the GBT paper.
