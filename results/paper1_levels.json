@@ -1,0 +1,450 @@
+{
+ "Paper 1 PINN vs Abaqus": {
+  "all": {
+   "n": 22,
+   "mean": 2.53,
+   "max": 10.8,
+   "signed": 0.9
+  },
+  "in range": {
+   "n": 21,
+   "mean": 2.62,
+   "max": 10.8,
+   "signed": 0.92
+  },
+  "tight in range": {
+   "n": 3,
+   "mean": 10.59,
+   "max": 10.8,
+   "signed": 10.59
+  },
+  "tight": {
+   "n": 4,
+   "mean": 8.08,
+   "max": 10.8,
+   "signed": 8.08
+  },
+  "other": {
+   "n": 18,
+   "mean": 1.29,
+   "max": 3.54,
+   "signed": -0.69
+  }
+ },
+ "full GBT vs Abaqus": {
+  "all": {
+   "n": 22,
+   "mean": 0.53,
+   "max": 0.97,
+   "signed": -0.53
+  },
+  "in range": {
+   "n": 21,
+   "mean": 0.52,
+   "max": 0.97,
+   "signed": -0.52
+  },
+  "tight in range": {
+   "n": 3,
+   "mean": 0.93,
+   "max": 0.97,
+   "signed": -0.93
+  },
+  "tight": {
+   "n": 4,
+   "mean": 0.89,
+   "max": 0.97,
+   "signed": -0.89
+  },
+  "other": {
+   "n": 18,
+   "mean": 0.46,
+   "max": 0.95,
+   "signed": -0.46
+  }
+ },
+ "network, no labels vs Abaqus": {
+  "all": {
+   "n": 22,
+   "mean": 14.26,
+   "max": 36.59,
+   "signed": 13.98
+  },
+  "in range": {
+   "n": 21,
+   "mean": 13.2,
+   "max": 22.64,
+   "signed": 12.91
+  },
+  "tight in range": {
+   "n": 3,
+   "mean": 19.57,
+   "max": 22.64,
+   "signed": 19.57
+  },
+  "tight": {
+   "n": 4,
+   "mean": 23.83,
+   "max": 36.59,
+   "signed": 23.83
+  },
+  "other": {
+   "n": 18,
+   "mean": 12.14,
+   "max": 19.93,
+   "signed": 11.8
+  }
+ },
+ "network, 120 labels vs Abaqus": {
+  "all": {
+   "n": 22,
+   "mean": 1.78,
+   "max": 6.44,
+   "signed": -1.03
+  },
+  "in range": {
+   "n": 21,
+   "mean": 1.82,
+   "max": 6.44,
+   "signed": -1.04
+  },
+  "tight in range": {
+   "n": 3,
+   "mean": 1.76,
+   "max": 2.27,
+   "signed": -1.76
+  },
+  "tight": {
+   "n": 4,
+   "mean": 1.56,
+   "max": 2.27,
+   "signed": -1.56
+  },
+  "other": {
+   "n": 18,
+   "mean": 1.83,
+   "max": 6.44,
+   "signed": -0.92
+  }
+ },
+ "check from no-label net vs Abaqus": {
+  "all": {
+   "n": 22,
+   "mean": 0.33,
+   "max": 0.67,
+   "signed": -0.07
+  },
+  "in range": {
+   "n": 21,
+   "mean": 0.34,
+   "max": 0.67,
+   "signed": -0.08
+  },
+  "tight in range": {
+   "n": 3,
+   "mean": 0.46,
+   "max": 0.55,
+   "signed": -0.46
+  },
+  "tight": {
+   "n": 4,
+   "mean": 0.37,
+   "max": 0.55,
+   "signed": -0.32
+  },
+  "other": {
+   "n": 18,
+   "mean": 0.32,
+   "max": 0.67,
+   "signed": -0.01
+  }
+ },
+ "check from 120-label net vs Abaqus": {
+  "all": {
+   "n": 22,
+   "mean": 0.38,
+   "max": 1.19,
+   "signed": -0.01
+  },
+  "in range": {
+   "n": 21,
+   "mean": 0.38,
+   "max": 1.19,
+   "signed": -0.0
+  },
+  "tight in range": {
+   "n": 3,
+   "mean": 0.74,
+   "max": 1.19,
+   "signed": 0.05
+  },
+  "tight": {
+   "n": 4,
+   "mean": 0.62,
+   "max": 1.19,
+   "signed": -0.03
+  },
+  "other": {
+   "n": 18,
+   "mean": 0.33,
+   "max": 0.64,
+   "signed": -0.01
+  }
+ },
+ "branch GP, 120 labels vs Abaqus": {
+  "all": {
+   "n": 22,
+   "mean": 0.52,
+   "max": 0.95,
+   "signed": -0.52
+  },
+  "in range": {
+   "n": 21,
+   "mean": 0.52,
+   "max": 0.95,
+   "signed": -0.52
+  },
+  "tight in range": {
+   "n": 3,
+   "mean": 0.9,
+   "max": 0.95,
+   "signed": -0.9
+  },
+  "tight": {
+   "n": 4,
+   "mean": 0.82,
+   "max": 0.95,
+   "signed": -0.82
+  },
+  "other": {
+   "n": 18,
+   "mean": 0.45,
+   "max": 0.92,
+   "signed": -0.45
+  }
+ },
+ "Paper 1 PINN vs full GBT": {
+  "all": {
+   "n": 22,
+   "mean": 2.84,
+   "max": 11.79,
+   "signed": 1.45
+  },
+  "in range": {
+   "n": 21,
+   "mean": 2.92,
+   "max": 11.79,
+   "signed": 1.46
+  },
+  "tight in range": {
+   "n": 3,
+   "mean": 11.63,
+   "max": 11.79,
+   "signed": 11.63
+  },
+  "tight": {
+   "n": 4,
+   "mean": 9.05,
+   "max": 11.79,
+   "signed": 9.05
+  },
+  "other": {
+   "n": 18,
+   "mean": 1.46,
+   "max": 4.28,
+   "signed": -0.24
+  }
+ },
+ "full GBT vs full GBT": {
+  "all": {
+   "n": 22,
+   "mean": 0.0,
+   "max": 0.0,
+   "signed": 0.0
+  },
+  "in range": {
+   "n": 21,
+   "mean": 0.0,
+   "max": 0.0,
+   "signed": 0.0
+  },
+  "tight in range": {
+   "n": 3,
+   "mean": 0.0,
+   "max": 0.0,
+   "signed": 0.0
+  },
+  "tight": {
+   "n": 4,
+   "mean": 0.0,
+   "max": 0.0,
+   "signed": 0.0
+  },
+  "other": {
+   "n": 18,
+   "mean": 0.0,
+   "max": 0.0,
+   "signed": 0.0
+  }
+ },
+ "network, no labels vs full GBT": {
+  "all": {
+   "n": 22,
+   "mean": 14.84,
+   "max": 37.65,
+   "signed": 14.61
+  },
+  "in range": {
+   "n": 21,
+   "mean": 13.76,
+   "max": 23.74,
+   "signed": 13.51
+  },
+  "tight in range": {
+   "n": 3,
+   "mean": 20.7,
+   "max": 23.74,
+   "signed": 20.7
+  },
+  "tight": {
+   "n": 4,
+   "mean": 24.93,
+   "max": 37.65,
+   "signed": 24.93
+  },
+  "other": {
+   "n": 18,
+   "mean": 12.6,
+   "max": 21.07,
+   "signed": 12.31
+  }
+ },
+ "network, 120 labels vs full GBT": {
+  "all": {
+   "n": 22,
+   "mean": 1.42,
+   "max": 5.96,
+   "signed": -0.5
+  },
+  "in range": {
+   "n": 21,
+   "mean": 1.48,
+   "max": 5.96,
+   "signed": -0.52
+  },
+  "tight in range": {
+   "n": 3,
+   "mean": 0.84,
+   "max": 1.31,
+   "signed": -0.84
+  },
+  "tight": {
+   "n": 4,
+   "mean": 0.68,
+   "max": 1.31,
+   "signed": -0.68
+  },
+  "other": {
+   "n": 18,
+   "mean": 1.59,
+   "max": 5.96,
+   "signed": -0.46
+  }
+ },
+ "check from no-label net vs full GBT": {
+  "all": {
+   "n": 22,
+   "mean": 0.47,
+   "max": 0.87,
+   "signed": 0.47
+  },
+  "in range": {
+   "n": 21,
+   "mean": 0.45,
+   "max": 0.75,
+   "signed": 0.45
+  },
+  "tight in range": {
+   "n": 3,
+   "mean": 0.47,
+   "max": 0.6,
+   "signed": 0.47
+  },
+  "tight": {
+   "n": 4,
+   "mean": 0.57,
+   "max": 0.87,
+   "signed": 0.57
+  },
+  "other": {
+   "n": 18,
+   "mean": 0.44,
+   "max": 0.75,
+   "signed": 0.44
+  }
+ },
+ "check from 120-label net vs full GBT": {
+  "all": {
+   "n": 22,
+   "mean": 0.52,
+   "max": 2.18,
+   "signed": 0.52
+  },
+  "in range": {
+   "n": 21,
+   "mean": 0.52,
+   "max": 2.18,
+   "signed": 0.52
+  },
+  "tight in range": {
+   "n": 3,
+   "mean": 0.99,
+   "max": 2.18,
+   "signed": 0.99
+  },
+  "tight": {
+   "n": 4,
+   "mean": 0.87,
+   "max": 2.18,
+   "signed": 0.87
+  },
+  "other": {
+   "n": 18,
+   "mean": 0.45,
+   "max": 0.75,
+   "signed": 0.45
+  }
+ },
+ "branch GP, 120 labels vs full GBT": {
+  "all": {
+   "n": 22,
+   "mean": 0.02,
+   "max": 0.19,
+   "signed": 0.02
+  },
+  "in range": {
+   "n": 21,
+   "mean": 0.01,
+   "max": 0.05,
+   "signed": 0.01
+  },
+  "tight in range": {
+   "n": 3,
+   "mean": 0.03,
+   "max": 0.04,
+   "signed": 0.03
+  },
+  "tight": {
+   "n": 4,
+   "mean": 0.07,
+   "max": 0.19,
+   "signed": 0.07
+  },
+  "other": {
+   "n": 18,
+   "mean": 0.01,
+   "max": 0.05,
+   "signed": 0.0
+  }
+ }
+}

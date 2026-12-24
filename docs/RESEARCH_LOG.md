@@ -2878,3 +2878,6 @@ labels (single GP 3.31 %, network with 120 labels 1.14 %), m correct 40/40. Firs
 ## 24 Dec 2026 - comment #38: how much of the mode lies in the network's span
 Cross-ply symmetry, 32 validation designs: 8 candidates contain 52 % (physics) / 51 % (hybrid) of mode 1 in the energy metric (random 0.2 %); in the whitened
 metric of the training loss only 13 / 24 %. MAC with skin deflection only = MAC with all nodes (3 decimals). `scripts/principal_angles.py`.
+
+## 24 Dec 2026 - comment #42: Paper 1 comparison by levels
+21 points in range vs Abaqus: Paper 1 PINN 2.62 %, full GBT 0.52 %, network without labels 13.2 %, with 120 labels 1.82 %, branch GP (120 labels) 0.52 %, check 0.34-0.38 %. `scripts/paper1_levels.py`.

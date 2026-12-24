@@ -229,3 +229,15 @@ NEW (scripts/principal_angles.py, results/principal_angles.json; cross-ply symme
   -> the training loss measures the span in the whitened coordinates (block diagonal of K): there only 13 / 24 % instead of 52 / 51 %, i.e. the loss metric differs
      strongly from the true energy. If retrained: use the exact K metric (or clean-up #16 first).
   MAC in-plane, all nodes vs skin deflection w only: identical to 3 decimals on average (0.272 / 0.313). Use w everywhere, as in the GBT paper.
+#38: Aya continued (24 Dec) -> accepted.
+
+## Comment #42 (Moderate) - comparison with Paper 1 by levels. Tag: TEXT, numbers ready, no run (draft)
+All five points correct. scripts/paper1_levels.py, results/paper1_levels.json. 21 points (without b_s 124.25 / beta 0.72), error vs Abaqus mean / max:
+  Physics: Paper 1 PINN (RBS plate) 2.62 / 10.80; full GBT 0.52 / 0.97
+  Surrogate: network no labels 13.20 / 22.64; network 120+32 labels 1.82 / 6.44; branch GP (#37) 120 labels 0.52 / 0.95
+  Check: from label-free net 0.34 / 0.67; from 120-label net 0.38 / 1.19 (vs full GBT 0.45 / 0.75 and 0.52 / 2.18)
+  Tight pitch, 3 points: Paper 1 10.59; GBT 0.93; net 120 1.76.  Other 18: Paper 1 1.29 / 3.54; net 120 1.83 / 6.44.
+Nuance: the Paper 1 PINN is trained separately for every panel (3.31 h for 144 panels, about 80 s each), our network answers unseen panels. The Paper 1
+counterpart of the instant answer is its MLP surrogate, whose errors against Abaqus at these points we do not have. -> three-level table, not one column.
+AYA TO CONFIRM: that none of the 22 Paper 1 values used the Abaqus data term (Navid writes "Paper 1 none").
+Edits: Table 5 by level, 21 points + beta 0.72 marked and excluded from the means; text sentence on the 18 points; Conclusion 1 (GBT vs RBS plate model = physics).

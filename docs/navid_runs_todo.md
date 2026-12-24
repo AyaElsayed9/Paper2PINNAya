@@ -47,3 +47,4 @@ After #37 (24 Dec):
 - Before the pilot: decide whether the network predicts N(b_s, a/m) and takes the minimum over m (0-rich needs care, mixed modes).
 After #38 (24 Dec): C7 exact K metric in the subspace loss (with #16); C8 ordered term for mode 1. No training: principal angles for the other lay-ups (needs
 their GBT modes, same run as after #37); MAC from w in all tables.
+After #42 (24 Dec): no run.
