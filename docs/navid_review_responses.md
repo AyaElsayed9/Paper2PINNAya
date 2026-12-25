@@ -275,3 +275,17 @@ FIX = his suggestion of a few LOBPCG steps in the cleaned space, preconditioned 
 Limits: almost a direct solution of the reduced model, start vectors no longer matter; assembly + factorisation still 10-90 s, i.e. not cheaper than full GBT (about 11 s); memory on long panels.
 Extra steps not timed separately. SUPERSEDES the widths planned for #28 (0.1-1.0 %) and quoted in the reply to #47 (0.5 / 0.1-0.2 %): update both when assembling.
 Edits: delete the 1.6-1.8 sentence, new Table 7 (7 designs: before / after 2 / after 4 steps), Sec. 3.6 one paragraph, abstract and conclusion 4.
+#48: Aya continued (25 Dec) -> accepted.
+
+## Comment #51 (Moderate) - label cost. Tag: TEXT + NEW RESULT, no training (draft)
+Correct. scripts/fast_labels.py, results/fast_labels*.json: 5 cross-ply symmetry training designs (10/30/50/70/90 % of the lengths), three lowest modes:
+  old label (400 iterations)                                       56-172 s, mean 120 s for these five (108 s over all)
+  direct eigensolver (Cholesky of K, block Lanczos, 12 steps)      19.5-74 s, mean 52 s, eta_K <= 1.4e-6
+  full GBT modes projected in the K metric + 1 step with K^-1      5.9-31 s, mean 20 s, plus full GBT 10.7 s = about 30 s; loads equal to the direct solution
+  projection alone (0 steps): load +0.02 ... +0.24 % above the old label
+One thread as for the old labels (3 designs): 6 / 24 / 24 s, i.e. same level. Old labels are 0.003-0.015 % too high (not fully converged) -> negligible for the training.
+A first version of the direct solver (scipy LOBPCG from raw random vectors) did not converge.
+Break-even, five networks, designs per network, label at 108 -> 30 s: hybrid vs full GBT 6600-9700 -> 3300-4900; vs random start 36,700-50,400 -> 18,400-25,600;
+  physics-only (32 validation labels) vs full GBT 3300-5800 -> 2600-4800; vs random 18,000-36,000 -> 13,900-28,000. Conclusion unchanged: the network does not pay off as a start.
+Edits: Table 8 with 30 s only, no brackets; one sentence that the labels used here were computed with 400 iterations and that 30 s was measured on five designs; text and Conclusion.
+Limit: tested on cross-ply only; not on the coupled lay-ups.

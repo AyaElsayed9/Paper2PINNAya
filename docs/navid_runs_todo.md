@@ -50,3 +50,5 @@ their GBT modes, same run as after #37); MAC from w in all tables.
 After #42 (24 Dec): no run.
 After #47 (24 Dec): inertia check at transitions done for cross-ply (4 designs, 5 % and 1 %). Still open: coupled lay-ups (rebuild operators, #48); sparse LDL for long panels (code, no training).
 After #48 (25 Dec): A3 DONE (coupled lay-ups and mode transitions, 4 designs). Open, no training: time the extra steps separately when the cost table is redone (#51); sparse LDL for long panels.
+After #51 (25 Dec): NEW LABEL METHOD, about 30 s instead of 108 s (projection of the full GBT modes + 1 step). Labels of one network (152): ~1.3 h instead of 4.6 h.
+Consequences: optional hybrid for the three coupled lay-ups ~6-7 h (was ~14 h); if #60 changes the width condition, new labels for four lay-ups ~5 h (was ~18 h). Test first on one coupled lay-up.

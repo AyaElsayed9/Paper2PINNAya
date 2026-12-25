@@ -2887,3 +2887,6 @@ metric of the training loss only 13 / 24 %. MAC with skin deflection only = MAC 
 
 ## 25 Dec 2026 - comment #48: bound corrected and sharpened
 The sentence eta = 1.6-1.8 eta_K was wrong (eta_K/eta = 0.9-1.5 at 5 %, 2.6-5.1 at 1 %); cause is the norm, not the projection. Two further LOBPCG steps in the cleaned space with K^-1 reduce the proven width from 2.2-6.7 % to <= 0.07 %, four steps to <= 0.004 % (7 designs, 4 lay-ups, smallest gap 0.03 %). `scripts/bound_diagnosis.py`.
+
+## 25 Dec 2026 - comment #51: labels in about 30 s
+Full GBT modes projected onto the shared space (K metric) plus one K^-1 step give the converged three lowest loads in ~20 s + 10.7 s (old: 108 s, 400 iterations); 5 cross-ply designs. Break-even of the 120-label network against full GBT 3300-4900 designs (was 6600-9700). `scripts/fast_labels.py`.
