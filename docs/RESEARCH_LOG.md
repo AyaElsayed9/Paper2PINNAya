@@ -2893,3 +2893,6 @@ Full GBT modes projected onto the shared space (K metric) plus one K^-1 step giv
 
 ## 25 Dec 2026 - comment #56: reduced-basis baseline
 Global POD basis of the 120 cross-ply labels (360 vectors): load 2.3 % above full GBT before the check, 3.1 steps to 5 % (network 8.8, nearest 6.2, random 11.0); no gain in time because of the projection (8.3 s). With 30 vectors 5.9 steps, 2.4 s. `scripts/rb_baseline.py`.
+
+## 25 Dec 2026 - comment #60: truly free cell width
+Strip solver of the frozen file with free jumps (checked: 15.41 vs Abaqus 15.40 N/mm, Sym1, beta 8): N_cr rises by 2.6-6.3 % (cross-ply), 23-37 % (QI, 0-rich), 116-224 % (+-45) against constant width. Only the pre-buckling state matters (<= 0.10 %). `scripts/free_width.py`, `results/free_width.csv`.

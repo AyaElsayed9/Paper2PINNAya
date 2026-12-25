@@ -305,3 +305,20 @@ Text: claims reduced to (1) GBT energy trains the modes, the load of the 120-lab
 interpolation) -> ours: mesh-consistent cross-section basis for GBT, no affine decomposition needed; (3), (4) known tools, applied here to GBT. Novelty = combination and application, plus honest comparison.
 #56, two references to add in the "Relation to other work" section (publisher pages checked 25 Dec): Rozza, Huynh, Patera, Arch. Comput. Methods Eng. 15 (2008) 229-275,
 doi 10.1007/s11831-008-9019-9 (affine geometry); Barrault, Maday, Nguyen, Patera, C. R. Acad. Sci. Paris Ser. I 339 (2004) 667-672, doi 10.1016/j.crma.2004.08.006 (empirical interpolation).
+#56: Aya continued (25 Dec) -> accepted.
+
+## Comment #60 (Major 1) - constant cell width. Tag: TEXT + NEW RESULTS now, DECISION with Navid before any training (draft)
+He is right on all points. The frozen solver already has the free condition in its STRIP solver (OMEGA_PERIODIC_MACRO: constant jumps of U1 and U3), not in the GBT solver (raises an error).
+scripts/free_width.py, results/free_width.csv (solver file unchanged): periodic SS, b_s 150 (beta 0.75, 1.5, 3) and 285.5 (1.5, 3), four lay-ups = 20 cells.
+Check against Abaqus (existing jobs): Sym1 (= our +-45), b_s 150, beta 8: free 15.412 vs 15.396 (+0.10 %); constant width 5.2005 vs 5.222 (-0.41 %).
+Change of N_cr, free vs constant width:     cross-ply +2.6..+6.3 %; QI +25.9..+36.7; 0-rich +22.7..+35.1; +-45 +116..+224 % (factor up to 3.2, larger than his 2.6)
+Uniform end shortening vs equal line loads, constant width: cross-ply -0.1..+0.4; QI -1.3..-3.8; 0-rich -3.4..-7.8; +-45 -8.4..-14.8 % (GBT paper -8.7..-15.8 for the angle-ply cells)
+                                            free width:     cross-ply -0.1..+0.4; QI -0.3..-1.4; 0-rich -2.6..-5.4; +-45 -1.2..-4.0 %
+S_ss removed (16 Nov, GBT) vs truly free (8 cells, beta 1.5): cross-ply, QI, 0-rich within 1.1 % (lower), +-45 8.1-8.4 % lower -> in our range it was not non-conservative; the +15 % was the global mode at beta 8.
+KEY: jumps in the pre-buckling state only, buckling step with constant width: within 0.10 % of the fully free result (19 cells) -> only the pre-buckling forces change, the periodic
+buckling basis can stay. Transverse jump alone = both jumps (3 cells, <= 0.01 %). This is shown with the strip solver, NOT yet in GBT.
+The critical half-wave number changes as well (+-45: 1 -> 2..7), so networks trained for constant width cannot be reused for free width.
+Options: A constant width stays the network condition; both conditions shown in a table (20 cells), title / abstract / conclusions state the condition; no training.
+         B networks for free width: pre-buckling state in GBT (new feature, solver is frozen -> Aya must approve), validation, full GBT + labels ~5 h, training. If anything is retrained, do it here.
+Recommendation: A for the report now, ask Navid whether Paper 2 needs B; no pilot before the answer.
+Aya's standing decision of 10 Dec (keep constant width) is unchanged until she decides.

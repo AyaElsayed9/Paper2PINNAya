@@ -54,3 +54,5 @@ After #51 (25 Dec): NEW LABEL METHOD, about 30 s instead of 108 s (projection of
 Consequences: optional hybrid for the three coupled lay-ups ~6-7 h (was ~14 h); if #60 changes the width condition, new labels for four lay-ups ~5 h (was ~18 h). Test first on one coupled lay-up.
 After #56 (25 Dec): RB baseline done for cross-ply symmetry. Open, no network training: label modes of QI, 0-rich, +-45, cross-ply periodic with the new method (152 x 30 s = ~1.3 h each) -> RB row of Table 8
 for all five networks, and at the same time the branch model (#37) and principal angles (#38) for these lay-ups.
+After #60 (25 Dec): 20 cells free / constant width and line load / end shortening DONE (strip solver). B1 is the open decision: if B, order = GBT pre-buckling with free width (code + check against
+results/free_width.csv and Abaqus) -> full GBT, labels -> pilot -> rest. Do not retrain anything for constant width before this is settled.
