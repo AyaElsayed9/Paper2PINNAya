@@ -260,3 +260,18 @@ Inertia check near half-wave changes, cross-ply symmetry, results/certify_direct
 proven width 0.5 % (tol 5 %) and 0.1-0.2 % (tol 1 %); error vs GBT 0.30-0.47 / 0.07-0.10 %; eta_K/eta 1.1-1.5 / 2.6-3.9. With the 3 earlier designs: 7 of 7.
 Cost 10-90 s per design with dense matrices, up to 5.4 GB; three long panels (n up to 14367) did not run within the 6.5 GB limit -> sparse LDL needed. NOT cheap yet.
 Lehmann-Goerisch / Knyazev not tried.
+#47: Aya continued (25 Dec) -> accepted.
+
+## Comment #48 (Major 2) - Table 7 and the ratio eta/eta_K. Tag: TEXT + NEW RESULTS, no training (draft)
+He is right: the sentence "eta was 1.6-1.8 times eta_K" is WRONG (our error). The bounds of Table 7 are consistent with Eqs. (28)-(30): e.g. bs 215.8, tol 1 %: eta 0.0099,
+eta_K 0.0259, gap 5.5 % -> residual 2.52 %, Temple 2.52 %. scripts/bound_diagnosis.py, results/bound_diagnosis/*.json: 7 designs x 2 tolerances
+(cross-ply 3 = Table 7; QI 2ed0686f0e1d gap 1.50 %; 0-rich 29903c38bbaa gap 0.86 % and 5f48228f58ae gap 0.03 %; +-45 13a368181b63 gap 4.05 %; QI/0-rich near a half-wave change).
+His three explanations: (a) projection increases the residual: NO, eta of the projected vector is identical to 4 decimals. (b) gap smaller than assumed: NO for Table 7 (gaps 5.5 / 9.0 / 10.3 %,
+i.e. larger); (c) implementation: the bound is right, only the sentence was wrong. REAL cause: the norm. eta_K/eta = 0.9-1.5 (tol 5 %), 2.6-5.1 (tol 1 %) -> eta underestimates the K^-1 residual.
+FIX = his suggestion of a few LOBPCG steps in the cleaned space, preconditioned with the Cholesky factor of K that the bound needs anyway:
+  proven width before (better of residual/Temple): 2.2-4.5 % (tol 1 %), 4.1-6.7 % (tol 5 %); after 2 steps <= 0.071 %; after 4 steps <= 0.0042 %. Count 0 in all cases.
+  Independent control by the direct count: width <= 0.02 % certified for all 7. Load then -0.04 ... +0.06 % from full GBT (fixed error of the reduced space).
+  -> "ten times wider than the actual error" falls; the band is now narrower than the reduced-space error.
+Limits: almost a direct solution of the reduced model, start vectors no longer matter; assembly + factorisation still 10-90 s, i.e. not cheaper than full GBT (about 11 s); memory on long panels.
+Extra steps not timed separately. SUPERSEDES the widths planned for #28 (0.1-1.0 %) and quoted in the reply to #47 (0.5 / 0.1-0.2 %): update both when assembling.
+Edits: delete the 1.6-1.8 sentence, new Table 7 (7 designs: before / after 2 / after 4 steps), Sec. 3.6 one paragraph, abstract and conclusion 4.

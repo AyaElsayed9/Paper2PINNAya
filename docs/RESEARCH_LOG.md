@@ -2884,3 +2884,6 @@ metric of the training loss only 13 / 24 %. MAC with skin deflection only = MAC 
 
 ## 24 Dec 2026 - comment #47: eta as an indicator, inertia check at half-wave changes
 1000 runs, 200 designs (40 geometries): no exception at the stop (5 % and 2 %), but e > eta in 233 early iterations of random/copied starts (eta > 0.6). Inertia bound certified at 4 cross-ply designs with gaps 0.6-2.4 % at 5 % and 1 % tolerance. Dense version fails on long panels for memory. `scripts/eta_stats.py`, `results/certify_direct`.
+
+## 25 Dec 2026 - comment #48: bound corrected and sharpened
+The sentence eta = 1.6-1.8 eta_K was wrong (eta_K/eta = 0.9-1.5 at 5 %, 2.6-5.1 at 1 %); cause is the norm, not the projection. Two further LOBPCG steps in the cleaned space with K^-1 reduce the proven width from 2.2-6.7 % to <= 0.07 %, four steps to <= 0.004 % (7 designs, 4 lay-ups, smallest gap 0.03 %). `scripts/bound_diagnosis.py`.

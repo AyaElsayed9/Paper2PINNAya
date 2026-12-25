@@ -49,3 +49,4 @@ After #38 (24 Dec): C7 exact K metric in the subspace loss (with #16); C8 ordere
 their GBT modes, same run as after #37); MAC from w in all tables.
 After #42 (24 Dec): no run.
 After #47 (24 Dec): inertia check at transitions done for cross-ply (4 designs, 5 % and 1 %). Still open: coupled lay-ups (rebuild operators, #48); sparse LDL for long panels (code, no training).
+After #48 (25 Dec): A3 DONE (coupled lay-ups and mode transitions, 4 designs). Open, no training: time the extra steps separately when the cost table is redone (#51); sparse LDL for long panels.
