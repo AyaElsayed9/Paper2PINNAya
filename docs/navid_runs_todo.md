@@ -56,3 +56,5 @@ After #56 (25 Dec): RB baseline done for cross-ply symmetry. Open, no network tr
 for all five networks, and at the same time the branch model (#37) and principal angles (#38) for these lay-ups.
 After #60 (25 Dec): 20 cells free / constant width and line load / end shortening DONE (strip solver). B1 is the open decision: if B, order = GBT pre-buckling with free width (code + check against
 results/free_width.csv and Abaqus) -> full GBT, labels -> pilot -> rest. Do not retrain anything for constant width before this is settled.
+After #61 (25 Dec): predicted pre-buckling forces tested (cross-ply). Open, no network training: end-to-end timing; other lay-ups (10-40 pre-buckling solutions each, about 4 s per design = minutes); decision by Aya
+whether the check uses them (faster, bound only up to about 0.07 %) or keeps the solver's own state (true bound). Table 8 at eta <= 1 % for the four periodic networks (operators to rebuild).

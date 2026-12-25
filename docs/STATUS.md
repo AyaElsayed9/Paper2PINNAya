@@ -89,4 +89,4 @@ hybrid head converged at 15, modes until ~35 steps (check 12 it max 0.46 vs 1.09
 * 2026-12-09 23:00: report comments 16-33 applied after a full re-check against the log and the code (24 pages).
 * 2026-12-10: report revised after two external reviews; Table 6 now uses the actual label times (24 pages).
 
-**24 Dec 2026:** review of Dr. Kharghani's comments at 24 of 26 (#60 drafted, decision on the width open). Decisions: docs/navid_review_responses.md; runs: docs/navid_runs_todo.md.
+**24 Dec 2026:** review of Dr. Kharghani's comments at 25 of 26 (#61 drafted; #60 decided: constant width stays, stated clearly). Decisions: docs/navid_review_responses.md; runs: docs/navid_runs_todo.md.

@@ -2896,3 +2896,6 @@ Global POD basis of the 120 cross-ply labels (360 vectors): load 2.3 % above ful
 
 ## 25 Dec 2026 - comment #60: truly free cell width
 Strip solver of the frozen file with free jumps (checked: 15.41 vs Abaqus 15.40 N/mm, Sym1, beta 8): N_cr rises by 2.6-6.3 % (cross-ply), 23-37 % (QI, 0-rich), 116-224 % (+-45) against constant width. Only the pre-buckling state matters (<= 0.10 %). `scripts/free_width.py`, `results/free_width.csv`.
+
+## 25 Dec 2026 - comment #61: pre-buckling forces by POD, tighter tolerance, time of the parts
+POD + GP forces from 10 cross-ply designs change N_cr by at most 0.07 % (mean 0.02 %). Estimated check 3.4 s instead of 7.3 s (sum of parts); full GBT with the same forces about 6.3 s. At eta <= 1 % the check needs 21.6 (network) / 23.7 (random) steps. 4.6 s of the GBT paper and 10.7 s are consistent (short cell vs mean over beta 0.75-3.5).

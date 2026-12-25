@@ -322,3 +322,23 @@ Options: A constant width stays the network condition; both conditions shown in 
          B networks for free width: pre-buckling state in GBT (new feature, solver is frozen -> Aya must approve), validation, full GBT + labels ~5 h, training. If anything is retrained, do it here.
 Recommendation: A for the report now, ask Navid whether Paper 2 needs B; no pilot before the answer.
 Aya's standing decision of 10 Dec (keep constant width) is unchanged until she decides.
+#60 DECISION (Aya, 25 Dec 13:47): OPTION A. Keep the constant width, because the GBT paper uses the same condition, and state it clearly in Paper 2 (abstract, method, Table 5, conclusions).
+Table fixed / free (20 cells, strip solver, named as such) stays as a sensitivity. Free width in GBT = future work. GBT remains the solver of Paper 2; Abaqus comparison unchanged (all constant width).
+Revised reply #60: Thank you, I agree that this is the most important limitation. I keep the constant width in Paper 2, because our GBT paper and the Abaqus models use the same condition, and
+the abstract, the method section and the conclusions now state it clearly. To show its effect, I computed 20 cells with a truly free width, using our spline strip solver with free transverse and
+shear jumps. For the Sym1 cell at beta = 8 it agrees with Abaqus within 0.1 %. Compared with constant width, Ncr increases by 3-6 % for cross-ply, 23-37 % for QI and 0-rich, and 116-224 % for
++-45. The effect of uniform end shortening (up to -15 %) is given as well, and both stand next to the accuracy values. The networks are valid only for constant width. Only the pre-buckling state
+matters (the difference is at most 0.1 %), so the extension of the GBT code should be small; I name it as future work.
+
+## Comment #61 (Major 1) - fast or verified, not both. Tag: TEXT + NEW RESULTS, no training; optional code step (draft)
+Correct: Goal 5 is not met as written. scripts/time_parts61.py, prebuckling_pod.py, check_cost61.py; results/time_parts61.json, prebuckling_pod.json, check_cost61.csv.
+10.7 s vs 4.6 s: no contradiction. 4.6 s = cells with b_s 150, beta 1.5 (GBT paper); re-timed here 4.9-6.3 s for that cell. Panels with beta 3 take 9.7-13.5 s; the 10.7 s are the mean over
+beta 0.75-3.5 with three modes. For the short cell the check (about 4.5 s, sum of parts) is hardly faster than full GBT.
+Root cause (1), pre-buckling state 2.8-6.1 s: his POD idea works. POD + GP (Matern 5/2) of S_xx, S_ss, S_xs, 40 unseen cross-ply designs, change of N_cr mean / max:
+  10 training designs 0.020 / 0.067 %; 40: 0.011 / 0.043 %; 120: 0.008 / 0.032 %; prediction about 4 ms. Limits: cross-ply symmetry only; the upper bound then holds only up to this error.
+  Sum of parts (NOT an end-to-end run): check from the network 0.14 + 0.2 + 1.1 + 2.0 = about 3.4 s instead of 7.3; FAIR comparison: full GBT with the same forces would also fall, 10.7 -> about 6.3 s.
+Root cause (2), small basis: RB with 360 vectors (#56) needs 3 steps, but projecting K and G takes 8 s; milliseconds need the small matrices themselves interpolated over (b_s, beta): not tested, loses the bound.
+Tolerance, 40 designs, network / random start, steps, time of the steps, error mean / max: 5 %: 8.8 / 12.1, 2.0 / 2.8 s, 0.41 / 0.91 (network); 2 %: 14.5 / 17.4, 3.2 / 3.8 s, 0.14 / 0.54;
+  1 %: 21.6 / 23.7, 4.6 / 5.1 s, 0.06 / 0.20; 0.5 %: 31 / 33, 6.4 / 6.8 s (39 of 40 reached). -> at 1 % the network saves 2 steps (0.5 s) only; with the present fixed cost the check then costs as much as full GBT.
+Edits: Goal 5 and conclusions "partly met: instant answer without estimate, or checked answer at 68-74 % of full GBT"; column eta <= 1 % in Table 8; sentence on 4.6 / 10.7 s; POD forces as a tested improvement.
+Note: 10 Nov Aya chose the solver's own fine pre-buckling state (true bound). Using the predicted forces in the check is therefore her decision.
