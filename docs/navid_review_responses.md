@@ -303,3 +303,5 @@ three lowest modes of the labelled designs, Rayleigh-Ritz in it, 8 lowest vector
    Times come from two different runs and vary by some 10 %. RB loads never below full GBT (upper bound). Labels on cross-ply only; other lay-ups need their label modes (about 30 s each, #51).
 Text: claims reduced to (1) GBT energy trains the modes, the load of the 120-label network is a regression; (2) shared space over geometry is standard in RB (affine / empirical
 interpolation) -> ours: mesh-consistent cross-section basis for GBT, no affine decomposition needed; (3), (4) known tools, applied here to GBT. Novelty = combination and application, plus honest comparison.
+#56, two references to add in the "Relation to other work" section (publisher pages checked 25 Dec): Rozza, Huynh, Patera, Arch. Comput. Methods Eng. 15 (2008) 229-275,
+doi 10.1007/s11831-008-9019-9 (affine geometry); Barrault, Maday, Nguyen, Patera, C. R. Acad. Sci. Paris Ser. I 339 (2004) 667-672, doi 10.1016/j.crma.2004.08.006 (empirical interpolation).
