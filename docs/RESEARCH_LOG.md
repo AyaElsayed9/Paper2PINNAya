@@ -2890,3 +2890,6 @@ The sentence eta = 1.6-1.8 eta_K was wrong (eta_K/eta = 0.9-1.5 at 5 %, 2.6-5.1 
 
 ## 25 Dec 2026 - comment #51: labels in about 30 s
 Full GBT modes projected onto the shared space (K metric) plus one K^-1 step give the converged three lowest loads in ~20 s + 10.7 s (old: 108 s, 400 iterations); 5 cross-ply designs. Break-even of the 120-label network against full GBT 3300-4900 designs (was 6600-9700). `scripts/fast_labels.py`.
+
+## 25 Dec 2026 - comment #56: reduced-basis baseline
+Global POD basis of the 120 cross-ply labels (360 vectors): load 2.3 % above full GBT before the check, 3.1 steps to 5 % (network 8.8, nearest 6.2, random 11.0); no gain in time because of the projection (8.3 s). With 30 vectors 5.9 steps, 2.4 s. `scripts/rb_baseline.py`.

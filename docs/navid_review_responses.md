@@ -289,3 +289,17 @@ Break-even, five networks, designs per network, label at 108 -> 30 s: hybrid vs 
   physics-only (32 validation labels) vs full GBT 3300-5800 -> 2600-4800; vs random 18,000-36,000 -> 13,900-28,000. Conclusion unchanged: the network does not pay off as a start.
 Edits: Table 8 with 30 s only, no brackets; one sentence that the labels used here were computed with 400 iterations and that 30 s was measured on five designs; text and Conclusion.
 Limit: tested on cross-ply only; not on the coupled lay-ups.
+#51: Aya continued (25 Dec) -> accepted.
+
+## Comment #56 (Moderate) - reduced-basis positioning and baseline. Tag: TEXT + NEW RESULT, no training (draft)
+All four qualifications correct; the baseline was missing. scripts/rb_baseline.py, results/rb_baseline/: cross-ply symmetry, all 40 unseen designs, global basis = SVD of the
+three lowest modes of the labelled designs, Rayleigh-Ritz in it, 8 lowest vectors start the same check (stop eta <= 5 %).
+  labels / vectors: load of the span before the check, mean / max %; steps to 5 % (max); time RB + check
+  10 / 30: 28.1 / 101; 6.8 (12); 0.7+1.8 s     40 / 120: 6.9 / 18.2; 4.9 (10); 2.8+1.4 s
+  120 / 30: 15.3 / 48; 5.9 (10); 0.7+1.7     120 / 60: 8.9 / 21; 5.3 (10); 1.4+1.5     120 / 120: 5.7 / 15; 4.6 (9); 2.8+1.3
+  120 / 240: 3.2 / 8.2; 3.7 (8); 5.4+1.1     120 / 360: 2.3 / 7.4; 3.1 (6); 8.3+1.0
+  same designs, cost study: random 11.0 steps, 2.6 s; nearest of 10 / 120: 7.7 / 6.2 steps, 1.9 / 2.0 s; network without / with 120 labels 9.0 / 8.8 steps (start load 23.7 / 24.9 % too high), 2.0 s.
+-> The RB start is better than the network in modes and steps, also with 10 labels; in time nobody gains (projection of K and G onto many vectors costs what the steps save).
+   Times come from two different runs and vary by some 10 %. RB loads never below full GBT (upper bound). Labels on cross-ply only; other lay-ups need their label modes (about 30 s each, #51).
+Text: claims reduced to (1) GBT energy trains the modes, the load of the 120-label network is a regression; (2) shared space over geometry is standard in RB (affine / empirical
+interpolation) -> ours: mesh-consistent cross-section basis for GBT, no affine decomposition needed; (3), (4) known tools, applied here to GBT. Novelty = combination and application, plus honest comparison.
